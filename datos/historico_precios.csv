@@ -69763,3 +69763,757 @@ fecha,retailer,sku,ean,nombre,cantidad,unidad,precio_lista,precio_efectivo,mecan
 2026-12-06,Jumbo,159860,,Galletas Delicias Árbol de Navidad,,,3190,3190,
 2026-12-06,Jumbo,93263,,Galletas Perfect Choice Artisan Zapallo y Cranberries 130 g,0.13,kg,3990,3990,
 2026-12-06,Jumbo,3981,,Galletas Vino 160 g,0.16,kg,900,900,
+2026-12-08,Unimarc,3819,7801610001974,Bebida Coca Cola original 1 L,1,L,1690,1000,2 x $2.000
+2026-12-08,Unimarc,5867,7801610000571,Bebida Coca Cola original botella 591 ml,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,3280,7801620000325,Pack bebida Bilz lata 6 un de 350 ml,2.1,L,6250,4190,2 x $7.840
+2026-12-08,Unimarc,6677,7801610591994,Bebida Sprite botella 591 ml,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,90391,7801610002926,FANTA NARANJA FULL SUGAR 591 ML PET,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,83633,7801610382028,Bebida agua tónica Schweppes desechable 1.5 L,1.5,L,2390,1845,2 x $3.690
+2026-12-08,Unimarc,97634,9990000000135,Bebida Coca Cola Original Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,12571,7802100360182,Bebida Canada Dry ginger ale no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,98035,9990000000129,Bebida Fanta Naranja Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,97653,9990000000128,Bebida Sprite Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,3284,7802100330215,Bebida Orange Crush no retornable 1.5 L,1.5,L,2090,2090,
+2026-12-08,Unimarc,98046,9990000000079,Bebida Kem Piña Retornable 2 L (Incluye envase),2,L,2960,2960,
+2026-12-08,Unimarc,9838,7801620014513,Bebida Pepsi no retornable 1.5 L,1.5,L,2090,2090,
+2026-12-08,Unimarc,98026,9990000000080,Bebida Limón Soda retornable 2 L (Incluye envase),2,L,2960,2960,
+2026-12-08,Unimarc,3286,7802100340184,Bebida Limón Soda no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,98025,9990000000083,Bebida Bilz retornable  2 L (Incluye envase),2,L,2960,2960,
+2026-12-08,Unimarc,3285,7802100350183,Bebida Kem piña no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,97654,9990000000081,Bebida Pap retornable 2 L (Incluye envase),2,L,2960,2960,
+2026-12-08,Unimarc,3283,7802100300188,Bebida Pap no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,3282,7802100290168,Bebida Bilz no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,57399,7801610350904,Bebida Coca Cola zero 1 L,1,L,1690,1000,2 x $2.000
+2026-12-08,Unimarc,569,7801610650103,Bebida Coca Cola light 1 L,1,L,1690,1000,2 x $2.000
+2026-12-08,Unimarc,5871,7801610000601,Bebida Coca Cola zero botella 591 ml,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,83634,7801610383025,Bebida agua tónica Schweppes sin azúcar desechable 1.5 L,1.5,L,2390,1845,2 x $3.690
+2026-12-08,Unimarc,5869,7801610000595,Bebida Coca Cola light botella 591 ml,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,83632,7801610381021,Bebida Schweppes ginger ale sin azúcar desechable 1.5 L,1.5,L,2390,1845,2 x $3.690
+2026-12-08,Unimarc,1722,7801610591888,Bebida Sprite zero botella 591 ml,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,14276,7801610591123,Bebida Fanta sin azúcar botella 591 ml,0.591,L,1350,995,2 x $1.990
+2026-12-08,Unimarc,98036,9990000000136,Bebida Coca Cola Zero Azúcar Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,13988,7801620006860,Bebida Pepsi zero no retornable 1.5 L,1.5,L,2090,2090,
+2026-12-08,Unimarc,55293,7801620008048,Bebida Canada Dry ginger ale zero no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,98038,9990000000138,Bebida Coca Cola Light Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,3626,7801620853204,Bebida Orange Crush light no retornable 1.5 L,1.5,L,2090,2090,
+2026-12-08,Unimarc,98037,9990000000137,Bebida Sprite Zero Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,6346,7801620005306,Bebida Kem zero no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,92947,7804682784318,Bebida aloe vera zero My Way original 1 L,1,L,1950,1950,
+2026-12-08,Unimarc,3960,7801620151058,Bebida Canada Dry ginger ale light no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,6179,7801620004910,Bebida Pap zero no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,92944,7804682784325,Bebida aloe vera zero My Way original 500 ml,0.5,L,990,990,
+2026-12-08,Unimarc,6177,7801620004958,Bebida Bilz zero no retronable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,633,7801620002787,Bebida Limón Soda light no retornable 1.5 L,1.5,L,2190,2190,
+2026-12-08,Unimarc,97684,9990000000036,Bebida Fanta Zero Retornable 2 L (Incluye envase),2,L,2780,2780,
+2026-12-08,Unimarc,92946,7804682784301,Bebida aloe vera zero My Way mango 1 L,1,L,1950,1950,
+2026-12-08,Unimarc,92945,7804682784295,Bebida aloe vera zero My Way granada 1 L,1,L,1950,1950,
+2026-12-08,Unimarc,82086,7804627171517,Mix cajuna Tribu 700 g,0.7,kg,8690,8690,
+2026-12-08,Unimarc,83214,2595190000001,Maní tostado granel 200 g,1,kg,990,990,
+2026-12-08,Unimarc,96819,7802420011740,Castañas de cajú con sal Marco Polo 150gr,0.15,kg,4690,4690,
+2026-12-08,Unimarc,99730,2598827000009,Palta hass chilena Propal premadura bolsa 1 Kg,1,kg,4990,4990,
+2026-12-08,Unimarc,93865,7803403004421,Pan de molde Ideal integral tamaño XL 770 gr,0.77,kg,2990,2590,$2.590
+2026-12-08,Unimarc,86271,7891962072395,Panettone Bauducco frutas 400 g,0.4,kg,7250,5990,$5.990
+2026-12-08,Unimarc,80548,7803468003568,Pan molde Kingsbury hi low integral bolsa 500 g,0.5,kg,3590,3590,
+2026-12-08,Unimarc,86272,7891962072401,Panettone Bauducco chocolate 400 g,0.4,kg,7250,5990,$5.990
+2026-12-08,Unimarc,86269,7891962072371,Panettone Bauducco frutas 80 g,0.08,kg,1950,1650,$1.650
+2026-12-08,Unimarc,86270,7891962072388,Panettone Bauducco chocolate 80 g,0.08,kg,1950,1650,$1.650
+2026-12-08,Unimarc,98527,7807975012891,Torta selva negra especial Amada Masa 15P,,,12990,12990,
+2026-12-08,Unimarc,66313,7804664780000,Tortilla de maiz Saniito 8 un,,,2990,2990,
+2026-12-08,Unimarc,77650,7803495004361,Pan de molde blanco XL Amada Masa 750 g,0.75,kg,2590,2590,
+2026-12-08,Unimarc,89266,7804602600384,Pan hamburguesa brioche La Selecta 8 un,0.616,kg,2690,2690,
+2026-12-08,Unimarc,988,7803473002242,Tortilla mexicana Tía Rosa fajita 10 un bolsa 320 g,0.32,kg,2350,2350,
+2026-12-08,Unimarc,96624,7803403003646,Pre pizza Ideal masa clásica 2 un 315 gr,0.315,kg,1650,1650,
+2026-12-08,Unimarc,97066,7803500000494,Prepizza sin gluten No + Gluten 300 gr,0.3,kg,2750,2750,
+2026-12-08,Unimarc,90393,7896074607107,Waffle tradicional Waaw tipo americano 210 g,0.21,kg,2790,2790,
+2026-12-08,Unimarc,57684,7798120546982,Merengues blancos Macrodeli bolsa 100 g,0.1,kg,2550,2550,
+2026-12-08,Unimarc,89296,7803468005067,Pan de pascua artesanal Castaño 500gr,0.5,kg,4590,4590,
+2026-12-08,Unimarc,90349,7804623700636,Torta hoja Buenas Migas manjar rectangular 1 un,,,9890,9890,
+2026-12-08,Unimarc,85105,7803403003424,Tortillas rapiditas Ideal linaza chía 8 un,,,1790,1790,
+2026-12-08,Unimarc,75372,7807975003301,Trenza rusa Amada Masa 420 g,0.42,kg,2790,2790,
+2026-12-08,Unimarc,80008,7803500000555,Pan pita No+Gluten 6 un 260 g,0.26,kg,3850,3850,
+2026-12-08,Unimarc,89849,7803468005005,Pan de molde integral Castaño prebióticos 600 g,0.6,kg,2990,2990,
+2026-12-08,Unimarc,90254,7803495005672,Pan molde Amada Masa integral XL 750 g,0.75,kg,2690,2690,
+2026-12-08,Unimarc,63598,661596797585,Pan hot dog Dilici sin gluten 450 gr,0.45,kg,5390,5390,
+2026-12-08,Unimarc,92200,7803403004193,Gansito Marinela caja 5 un,0.25,kg,3650,3650,
+2026-12-08,Unimarc,98451,7803495006396,Pan cóctel La Selecta tapadito 300 gr,0.3,kg,2490,2490,
+2026-12-08,Unimarc,98629,7803495006532,Pan de pascua La Selecta 500 gr,0.5,kg,3290,3290,
+2026-12-08,Unimarc,85106,7803403003431,Tortillas rapiditas Ideal tomate orégano 8 un,,,1790,1790,
+2026-12-08,Unimarc,98292,7807975011788,Muffin arándanos Amada Masa 200gr,0.2,kg,2190,2190,
+2026-12-08,Unimarc,90458,7803403004018,Pan hotdog Ideal brioche artesano 370 g,0.37,kg,2890,2890,
+2026-12-08,Unimarc,89264,7804602600667,Pan de papa La Selecta para hamburguesa 8 un,0.48,kg,4350,4350,
+2026-12-08,Unimarc,91831,7804637940554,Torta de panqueque Tavelli manjar nuez 1 un,0.62,kg,16650,16650,
+2026-12-08,Unimarc,66488,7803500001002,Pan No+gluten hallulla 320 g,0.32,kg,4350,4350,
+2026-12-08,Unimarc,60963,7803495001131,Brazo de reina frambuesa chocolate Pulmahue 1 un,,,5750,5750,
+2026-12-08,Unimarc,98150,7803403005367,Galleta Pinguino Marinela 128 gr,0.128,kg,2290,2290,
+2026-12-08,Unimarc,79208,7802930005352,Yoghurt griego Quillayes protein natural pote 800 g,0.8,kg,5390,4000,$4.000
+2026-12-08,Unimarc,84909,7802920010588,Yoghurt origen Colun natural 120 g,0.12,kg,390,333.33,3 x $1.000
+2026-12-08,Unimarc,15097,7802920000992,Yoghurt Colun piña 125 g,0.125,kg,300,250,4 x $1.000
+2026-12-08,Unimarc,97577,7802900005238,Yoghurt Soprole proteina power sabor frutilla 155 gr,0.155,kg,960,750,4 x $3.000
+2026-12-08,Unimarc,97494,7802930006014,Yoghurt Quillayes proteína natural 140 gr,0.14,kg,590,500,2 x $1.000
+2026-12-08,Unimarc,7399,7802920000947,Yoghurt Colun frambuesa 125 g,0.125,kg,300,250,4 x $1.000
+2026-12-08,Unimarc,97578,7802900005245,Yoghurt Soprole proteína power sabor natural 155 gr,0.155,kg,960,750,4 x $3.000
+2026-12-08,Unimarc,84910,7802920010595,Yoghurt Colun origen sabor frutilla pote 120 g,0.12,kg,390,333.33,3 x $1.000
+2026-12-08,Unimarc,41643,7802900001414,Yoghurt Soprole Protein+ sabor natural 155 gr,0.155,kg,730,730,
+2026-12-08,Unimarc,41642,7802900001407,Yoghurt Soprole Protein+ sabor frutilla 155 gr,0.155,kg,730,730,
+2026-12-08,Unimarc,7643,7802930003921,Yoghurt Griego Quillayes sin lactosa berries 110 g,0.11,kg,620,500,2 x $1.000
+2026-12-08,Unimarc,9392,7613036471633,Pack Yoghurt Nestlé tradicional12 un de 115 g,1.38,kg,3390,2990,$2.990
+2026-12-08,Unimarc,87672,7802920011035,Yoghurt Colun origen chirimoya 120 g,0.12,kg,390,333.33,3 x $1.000
+2026-12-08,Unimarc,7840,7802920777283,Crema para batir de leche Colun 200 ml Crema de leche Colun 200 ml,0.2,L,1490,1290,$1.290
+2026-12-08,Unimarc,5074,78013322,Flan Colun vainilla pote 100 g,0.1,kg,400,312.5,4 x $1.250
+2026-12-08,Unimarc,68722,7802920009384,Yoghurt Colun protein plus sin lactosa frutilla plátano 150 g,0.15,kg,810,730,$730
+2026-12-08,Unimarc,5076,78013339,Flan Colun manjar pote 100 g,0.1,kg,400,312.5,4 x $1.250
+2026-12-08,Unimarc,7644,7802930003938,Yoghurt Griego Quillayes sin lactosa papaya 110 g,0.11,kg,620,500,2 x $1.000
+2026-12-08,Unimarc,408,7802900120016,Mantequilla Soprole con sal 125 g Mantequilla Soprole con sal pan 125 g,0.125,kg,1950,1590,$1.590
+2026-12-08,Unimarc,7300,7802900231040,Yoghurt Batifrut trozos durazno 165 g Yoghurt Soprole Batifrut sabor durazno con trozos de fruta pote 165 g,0.165,kg,730,650,2 x $1.300
+2026-12-08,Unimarc,99596,7802920012384,Yoghurt Protein Plus! 10 sabor frutilla Colun 155gr,0.155,kg,590,590,4 x $1.960
+2026-12-08,Unimarc,9391,7613036467261,Pack Yoghurt batido Nestlé berries 12 un de 115 g,1.38,kg,3390,2990,$2.990
+2026-12-08,Unimarc,99079,7802900005283,Postre snack Soprole protein sabor pistacho 130 gr,0.13,kg,800,675,2 x $1.350
+2026-12-08,Unimarc,85110,78028937,Postre del Sur Colun sabor manjar 110 g,0.11,kg,670,500,2 x $1.000
+2026-12-08,Unimarc,65348,7802900002022,Yoghurt Soprole Protein+ sabor chirimoya 155 gr,0.155,kg,730,730,
+2026-12-08,Unimarc,98014,7802910009684,Leche Loncoleche full pro blanca 1 L,1,L,2990,2990,
+2026-12-08,Unimarc,11614,7809305800000,Jalea Nestlé naranja pote 110 g,0.11,kg,370,333.33,3 x $1.000
+2026-12-08,Unimarc,7340,7802900233013,Yoghurt Gold tradicional 165 g Yoghurt Soprole Gold con trozos de frutos secos y fruta pote 165 g,0.165,kg,890,700,$700
+2026-12-08,Unimarc,11615,78093041,Jalea Nestlé guinda pote 110 g,0.11,kg,370,333.33,3 x $1.000
+2026-12-08,Unimarc,83856,7802900003401,Leche Soprole sin lactosa entera 1 L,1,L,1450,1190,$1.190
+2026-12-08,Unimarc,95754,7808709505139,Leche Surlat whey proteína descremada chocolate 1 L,1,L,3250,2850,$2.850
+2026-12-08,Unimarc,87677,7802920011059,Yoghurt Colun origen natural bolsa 900 g,0.9,kg,2390,2390,
+2026-12-08,Unimarc,68724,7802920009391,Yoghurt Colun protein plus sin lactosa vainilla 150 g,0.15,kg,810,730,$730
+2026-12-08,Unimarc,7341,7802900233112,Yoghurt Gold chocolate y almendras 165 g Yoghurt Soprole Gold chocolate y almendras 165 g,0.165,kg,890,700,$700
+2026-12-08,Unimarc,68726,7802920009407,Yoghurt Colun protein plus sin lactosa frutilla 150 g,0.15,kg,810,730,$730
+2026-12-08,Unimarc,97573,7802900005016,Leche semidescremada Soprole en simple con cacao 1 L,1,L,1690,1390,$1.390
+2026-12-08,Unimarc,99603,7802920012049,Yoghurt origen cereal frutilla y betarraga Colun 130 gr,0.13,kg,750,600,$600
+2026-12-08,Unimarc,95752,7808709505146,Leche Surlat whey proteína descremada caramelo 1 L,1,L,3250,2850,$2.850
+2026-12-08,Unimarc,65347,7802900002039,Yoghurt Soprole Protein+ sabor vainilla 155 gr,0.155,kg,730,730,
+2026-12-08,Unimarc,91769,7802900004606,Leche protein Soprole sabor cappuccino 1 L,1,L,2950,2950,
+2026-12-08,Unimarc,5967,7802920007137,Leche semidescremada Colun sabor frutilla sin tapa 1 L,1,L,1850,1650,$1.650
+2026-12-08,Unimarc,55362,7802900001704,Yoghurt Soprole Protein+ sabor maracuyá 155 gr,0.155,kg,730,730,
+2026-12-08,Unimarc,5969,7802920007168,Leche semidescremada Colun sabor vainilla sin tapa 1 L,1,L,1850,1650,$1.650
+2026-12-08,Unimarc,7732,7801420220138,Arroz Tucapel gran selección G2 1 Kg,1,kg,2150,1500,2 x $3.000
+2026-12-08,Unimarc,46,7802575004437,Pasta spaghetti N° 5 Carozzi 400 g Pasta spaghetti N°5 Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,49,7802575002235,Pasta espirales Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,35025,7798316701027,Aceite vegetal Merkat bidón 5 L,5,L,8890,8890,
+2026-12-08,Unimarc,76234,7801420002260,Arroz Nuestra Cocina G2 grano largo ancho bolsa 1 Kg,1,kg,1790,1500,2 x $3.000
+2026-12-08,Unimarc,7769,7802575006035,Pasta corbatas Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,649,7802575341136,Salsa de tomate Carozzi Toscana bolognesa 200 g,0.2,kg,990,990,3 x $2.190
+2026-12-08,Unimarc,7762,7802575004635,Pasta tallarines N° 87 Carozzi 400 g Pasta tallarines N°87 Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,7767,7802575002037,Pasta rigatoni Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,29,7802615005622,Harina Mont Blanc sin polvos 1 Kg,1,kg,1290,1030,$1.030
+2026-12-08,Unimarc,7766,7802575001832,Pasta mostaccioli Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,86430,7807975005596,Salsa de tomate italiana merkat doypack 200g,0.2,kg,390,333.33,3 x $1.000
+2026-12-08,Unimarc,7763,7802575011336,Pasta quifaros Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,87520,7802225689083,Galletas Selz cracker orégano oliva 90 g,0.09,kg,560,455,2 x $910
+2026-12-08,Unimarc,47,7802575004833,Pasta fettuccine N°88 Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,7765,7802575001030,Pasta cabello de ángel Carozzi corto 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,87519,7802225689014,Galletas Selz cracker tradicional 90 g,0.09,kg,560,455,2 x $910
+2026-12-08,Unimarc,7764,7802575001849,Pasta capellini Carozzi 400 g,0.4,kg,1050,1050,3 x $2.300
+2026-12-08,Unimarc,2888,7801420140139,Arroz Tucapel pregraneado 1 Kg,1,kg,2650,2190,$2.190
+2026-12-08,Unimarc,77481,7790070104533,Arroz Nuestra Cocina pregraneado 1 Kg,1,kg,2250,1790,$1.790
+2026-12-08,Unimarc,10777,7802640600311,Mayonesa Hellmann´s doy pack 233 g,0.233,kg,1540,1000,$1.000
+2026-12-08,Unimarc,87521,7802225689090,Galletas Selz cracker merkén 90 g,0.09,kg,560,455,2 x $910
+2026-12-08,Unimarc,98568,7802000022135,Mini Cheetos Evercrisp boliqueso 79 gr,0.079,kg,2190,1500,2 x $3.000
+2026-12-08,Unimarc,78113,7802630005294,Sopa Nuestra Cocina de caracolitos 76 g,0.076,kg,520,333.33,3 x $1.000
+2026-12-08,Unimarc,78112,7802630005287,Sopa Nuestra Cocina sabor costilla 60 g,0.06,kg,520,333.33,3 x $1.000
+2026-12-08,Unimarc,11086,7802337101121,Vinagre incoloro Traverso 500 ml,0.5,L,1350,1000,$1.000
+2026-12-08,Unimarc,87515,7802630005713,Crema Nuestra Cocina espinaca 68 g,0.068,kg,560,333.33,3 x $1.000
+2026-12-08,Unimarc,87516,7802630005737,Sopa Nuestra Cocina pollo con sémola 68 g,0.068,kg,520,333.33,3 x $1.000
+2026-12-08,Unimarc,78109,7802630005249,Crema Nuestra Cocina de choclo 79 g,0.079,kg,560,333.33,3 x $1.000
+2026-12-08,Unimarc,4132,7802575341167,Salsa de tomate Carozzi Toscana oliva 200 g,0.2,kg,990,990,3 x $2.190
+2026-12-08,Unimarc,78110,7802630005256,Crema Nuestra Cocina pollo 72 g,0.072,kg,560,333.33,3 x $1.000
+2026-12-08,Unimarc,4131,7802575341143,Salsa de tomate Carozzi Toscana al pesto 200 g,0.2,kg,990,990,3 x $2.190
+2026-12-08,Unimarc,78878,7802575341198,Salsa de tomates Toscana Carozzi vegetariana tipo bolognesa doypack 200 g,0.2,kg,990,990,3 x $2.190
+2026-12-08,Unimarc,79893,7898097960290,Fideos de arroz Nuestra Cocina 250 g,0.25,kg,2390,2000,$2.000
+2026-12-08,Unimarc,84798,8445290794918,Base para cazuela Maggi sobre 70 g,0.07,kg,910,910,4 x $2.500
+2026-12-08,Unimarc,28,7802615005523,Harina Mont Blanc con polvos 1 Kg,1,kg,1290,1030,$1.030
+2026-12-08,Unimarc,1229,7804918401651,Endulzante líquido Naturalist stevia y sucralosa 270 ml,0.27,L,3290,2390,$2.390
+2026-12-08,Unimarc,91373,7804522006167,Mix Frutisa cóctel trail doypack 700 g,0.7,kg,7790,6450,$6.450
+2026-12-08,Unimarc,98468,7802575015747,Caracoquesos 4 quesos Carozzi 296gr,0.296,kg,2150,1590,$1.590
+2026-12-08,Unimarc,86741,7807975005763,Sal fina Nuestra Cocina bolsa 1 Kg,1,kg,510,470,$470
+2026-12-08,Unimarc,96622,7804621472405,Filete de caballa Robinson Crusoe en aceite 140 gr neto - 91 gr drenado,0.091,kg,1590,1190,$1.190
+2026-12-08,Unimarc,98376,7804673160374,Arroz G1 largo ancho Los Granos 1kg,1,kg,1990,1590,$1.590
+2026-12-08,Unimarc,13369,7801930014005,Pechuga de pollo apanada Receta del Abuelo 1 un 120 g,0.12,kg,1350,1150,$1.150
+2026-12-08,Unimarc,98384,7801930002170,Hamburguesa Receta del Abuelo perfect taste 100 gr,0.1,kg,1190,960,5 x $4.800
+2026-12-08,Unimarc,14749,7801930013985,Suprema de pollo kayser Receta del Abuelo 120 g,0.12,kg,1490,1250,$1.250
+2026-12-08,Unimarc,14751,7801930014067,Escalopa de vacuno kayser Receta del Abuelo 120 g,0.12,kg,1390,1150,$1.150
+2026-12-08,Unimarc,98235,00000000888888888888,Pollo asado + Papas fritas 250 g Elaboración propia,0.25,kg,11280,11280,
+2026-12-08,Unimarc,714,7801300000065,Pasta de choclo Frutos del Maipo 1 Kg,1,kg,4290,4290,
+2026-12-08,Unimarc,87490,7801300003769,Pasta de choclo Frutos del Maipo 500 g,0.5,kg,2490,2050,$2.050
+2026-12-08,Unimarc,99326,7802408009905,Helado Mustang clásico Fruna pack 6 un de 110 ml,0.66,L,3890,3890,
+2026-12-08,Unimarc,84313,723707863753,Hielo Nuestra Cocina bolsa 2 Kg,2,kg,1590,1590,
+2026-12-08,Unimarc,801,7801220000640,Papas prefritas Minuto Verde bolsa 1 Kg,1,kg,5090,5090,
+2026-12-08,Unimarc,699,7809611701268,Choclo tierno La Crianza 400 g,0.4,kg,2350,2350,
+2026-12-08,Unimarc,99325,7802408009899,Helado palito Mora Mora Fruna pack 12 un de 65 ml,0.78,L,3190,3190,
+2026-12-08,Unimarc,92307,7801930025599,Hamburguesa de vacuno PF tradicional 10 un de 90 g,0.9,kg,7390,7390,
+2026-12-08,Unimarc,86433,7809611720467,Hamburguesa tradicional super beef 100g x 10 un,1,kg,7990,7990,
+2026-12-08,Unimarc,73636,7809611717597,Churrasco vacuno Super Beef 120 g,0.12,kg,1950,1950,
+2026-12-08,Unimarc,715,7801300000034,Porotos verdes francés Frutos del Maipo 350 g,0.35,kg,1890,1890,
+2026-12-08,Unimarc,86598,7801300003738,Champiñon laminado congelado Frutos del Maipo 350 g,0.35,kg,2350,2350,
+2026-12-08,Unimarc,12826,7801930011028,Churrasco de vacuno Receta del Abuelo 3 un bolsa 120 g,0.12,kg,2650,2650,
+2026-12-08,Unimarc,78175,7802926001757,Helado San Francisco 0% azúcar chocolate nuss 680 g,0.68,kg,6650,6650,
+2026-12-08,Unimarc,89348,8445291176973,Helado Savory sin azúcar frambuesa a la crema 1 L,1,L,5890,5890,
+2026-12-08,Unimarc,99328,7802408009929,Helado paleta Chocofru Fruna pack 12 un de 70 ml,0.84,L,4690,4690,
+2026-12-08,Unimarc,98382,7809611722720,Nuggets cubos minecraft Super Pollo 360 gr,0.36,kg,2490,2490,
+2026-12-08,Unimarc,87133,8445291178557,Helado Savory vainilla 0% azúcar 1 L,1,L,5890,5890,
+2026-12-08,Unimarc,91190,7801300003820,Papas prefritas Frutos del Maipo gajos 500 g,0.5,kg,3590,3590,
+2026-12-08,Unimarc,82021,7807975009914,Surtido de marisco Azul Profundo 500 g,0.5,kg,5090,5090,
+2026-12-08,Unimarc,4496,7801220901176,Papas duquesa Minuto Verde bolsa 500 g,0.5,kg,2890,2890,
+2026-12-08,Unimarc,90890,7801300003967,Duquesas pastelera Frutos del Maipo 350 g,0.35,kg,4150,4150,
+2026-12-08,Unimarc,34751,7801970000471,Churrasco vacuno Llanquihue 90 g,0.09,kg,1790,1790,
+2026-12-08,Unimarc,83039,7809611719966,Hamburguesa vacuno Super Beef 185 g,0.185,kg,1550,1550,
+2026-12-08,Unimarc,797,7801220801254,Mix para porotos granados Minuto Verde 500 g,0.5,kg,4190,4190,
+2026-12-08,Unimarc,74191,7801552006518,Helado Trendy oreo 1 L,1,L,6190,6190,
+2026-12-08,Unimarc,39296,7809611711083,Lomito fiesta Super Cerdo flowpack 90 g,0.09,kg,1090,1090,
+2026-12-08,Unimarc,73292,7809611703699,Hamburguesa de pollo King 50 g,0.05,kg,430,430,
+2026-12-08,Unimarc,79713,7809611719140,Salmón atlántico Aqua bits & pieces 350 g,0.35,kg,7290,7290,
+2026-12-08,Unimarc,97620,7801552008253,Helado Trendy lúcuma nuez y vainilla 1.8 L,1.8,L,5950,5950,
+2026-12-08,Unimarc,83624,7804676780005,Hamburguesa de vacuno A punto brisket 185 g,0.185,kg,2390,2390,
+2026-12-08,Unimarc,91614,7806500505235,Papel higiénico Confort doble hoja rendiplus 4 un 18 mt,,,1590,1000,2 x $2.000
+2026-12-08,Unimarc,9962,7806500509875,Papel higiénico Confort una hoja familiar 8 un 120 mt,,,15690,11490,$11.490
+2026-12-08,Unimarc,1483,7806500241430,Servilletas Nova clásica cocktail 150 un,,,1390,1000,$1.000
+2026-12-08,Unimarc,1149,7806500509752,Papel higiénico Elite doble hoja ultra suave 8 un 50 mt,,,11750,8750,$8.750
+2026-12-08,Unimarc,87997,7806500508670,Papel higiénico Confort doble hoja 40 un de 22 m,,,20990,12990,$12.990
+2026-12-08,Unimarc,88705,7805000324087,Pack Detergente líquido Omo ultra power para preparar 2 botellas 500 ml,1,L,12490,11490,$11.490
+2026-12-08,Unimarc,91004,7806500509974,Papel higiénico Elite doble hoja ultra suave 18 un 40 mt,,,20550,16950,$16.950
+2026-12-08,Unimarc,82009,7807975011061,Detergente en polvo Smart Clean aroma primavera 7 Kg,7,kg,12450,8990,$8.990
+2026-12-08,Unimarc,83457,7500435160544,Detergente líquido Ariel limpieza profunda 1.8 L,1.8,L,14390,8790,2 x $17.580
+2026-12-08,Unimarc,1479,7791290007024,Detergente líquido Omo ultra power recarga 3 L,3,L,13390,8750,$8.750
+2026-12-08,Unimarc,94029,7807975008986,Papel higiénico hoja simple NUBELIN 8x100m,,,9750,6990,$6.990
+2026-12-08,Unimarc,62340,7806500507628,Papel higiénico Confort doble hoja 24 un 22 mt,,,13290,10090,$10.090
+2026-12-08,Unimarc,82921,7806500406846,Toalla de papel Nova ultra absorb mega rollo 2 un 26 mt,,,3750,3140,$3.140
+2026-12-08,Unimarc,77274,7500435182225,Detergente líquido Ariel toque de downy 1.8 L,1.8,L,14390,8790,2 x $17.580
+2026-12-08,Unimarc,91602,6902088976588,Detergente líquido Drive expert concentrado botella 2.8 L,2.8,L,13990,11990,$11.990
+2026-12-08,Unimarc,86010,7804659300633,Servilleta cóctel nubelin 300u,,,2250,1690,$1.690
+2026-12-08,Unimarc,88947,7805525000800,Detergente lÍquido Smart Clean matic floral 5 L,5,L,8890,7990,$7.990
+2026-12-08,Unimarc,72753,7804653341267,Papel higiénico Nubelin doble hoja 12 un (50 m),,,11290,8990,$8.990
+2026-12-08,Unimarc,1585,7806810800440,Bolsa de basura Virutex mediana (70x90 cm) rollo 10 un,,,1250,1250,
+2026-12-08,Unimarc,120,30200003242,Servilletas Elite mesa 50 un,,,1150,575,2 x $1.150
+2026-12-08,Unimarc,6640,7806810800457,Bolsa de basura Virutex grande (80x110 cm) rollo 10 un,,,1850,1650,$1.650
+2026-12-08,Unimarc,1358,7506339391671,Detergente en polvo Ariel doble poder 4 Kg,4,kg,14490,12990,$12.990
+2026-12-08,Unimarc,89987,7806500406891,Toalla de papel Nova clásica 12 mt x 12 un,,,8890,6490,$6.490
+2026-12-08,Unimarc,14111,7806500509820,Papel higiénico Elite doble hoja ultra suave 4 un 50 mt,,,5990,4890,$4.890
+2026-12-08,Unimarc,94035,7807975008528,Traperos húmedos Smart Clean con ojal limón 10 un,,,2250,1790,$1.790
+2026-12-08,Unimarc,74230,7804609730602,Limpiavidrios Wyn recarga doypack 450 ml,0.45,L,1990,1000,$1.000
+2026-12-08,Unimarc,77661,7807975004131,Bolsa de basura Smart Clean baño 45 x 50 cm rollo 20 un,,,1290,1000,$1.000
+2026-12-08,Unimarc,81257,7806500406822,Toalla de papel Nova gigante doble hoja 1 un (100 m),,,6750,5250,$5.250
+2026-12-08,Unimarc,98461,7806500496922,Toalla papel clásica Mega GIGANTE Nova 100mt,,,5190,4000,$4.000
+2026-12-08,Unimarc,93192,7790520031464,Insecticida aerosol mata arañas Raid 420ml,0.42,L,5990,4690,$4.690
+2026-12-08,Unimarc,563,7806500165729,Pañuelos faciales Elite 3 cajas de 90 un,,,4290,3190,$3.190
+2026-12-08,Unimarc,84876,7807975006074,Lavalozas Smart Clean aroma limón recarga 1.5 L,1.5,L,3790,3000,$3.000
+2026-12-08,Unimarc,12250,7806500000228,Pañuelos Elite familiar pack 18 paquetes de 10 un,,,4450,3150,$3.150
+2026-12-08,Unimarc,86391,7806500406860,Toalla de papel Nova ultra gigante 70 m,,,4650,4650,
+2026-12-08,Unimarc,1669,7805000182229,Detergente líquido Omo aloe vera recarga 3 L,3,L,13390,8750,$8.750
+2026-12-08,Unimarc,14030,7806810800433,Bolsa de basura Virutex pequeña (50x70 cm) rollo 10 un,,,860,730,$730
+2026-12-08,Unimarc,91603,6902088976601,Detergente líquido Drive expert concentrado recarga 1.8 L,1.8,L,11490,8990,$8.990
+2026-12-08,Unimarc,93492,7805025698309,Quitamanchas Clorox ropa colores vivos 300 ml,0.3,L,1090,1000,2 x $2.000
+2026-12-08,Unimarc,84458,7806500512301,Papel higiénico Elite triple hoja soft & strong 12 un 40 mt,,,17250,14050,$14.050
+2026-12-08,Unimarc,55045,7790520987853,Insecticida Raid casa y jardín aerosol 420 cc Insecticida Raid casa y jardín aerosol 420 ml,0.42,L,5990,4690,$4.690
+2026-12-08,Unimarc,86739,7500435201285,Suavizante Downy brisa intenso 1 L (rinde 4L),1,L,7490,5990,$5.990
+2026-12-08,Unimarc,93493,7805025698316,Quitamanchas Clorox blanco supremo 300 ml,0.3,L,1090,1000,2 x $2.000
+2026-12-08,Unimarc,91793,7806500401551,Toalla de papel Nova clásica XL 40 mt x 1 un,,,2450,2000,$2.000
+2026-12-08,Unimarc,97570,7805000324384,Pack Detergente líquido Omo piel sensible para preparar 2 botellas 500 ml,1,L,12490,11490,$11.490
+2026-12-08,Unimarc,99005,,Detergente líquido Smart Clean matic ultra pro fresh 3 L,3,L,7490,6490,$6.490
+2026-12-08,Unimarc,84459,7806500512318,Papel higiénico Elite triple hoja soft & strong 4 un 40 mt,,,6890,4990,$4.990
+2026-12-08,Unimarc,78989,7806500406747,Toalla de papel Elite deco maxi rollo 2 un 20 mt,,,4090,3490,$3.490
+2026-12-08,Unimarc,64325,7806500512769,Papel higiénico Elite doble hoja ultra suave 4 un 25 mt,,,3490,2200,$2.200
+2026-12-08,Unimarc,94036,7807975008535,Traperos húmedos Smart Clean con ojal coco 10 un,,,2250,1790,$1.790
+2026-12-08,Unimarc,87628,7805025698279,Toallitas desinfectantes Clorox expert 80 un,,,4350,3450,$3.450
+2026-12-08,Unimarc,64307,7506339332643,Suavizante Downy brisa de verano 1 L (rinde 4L),1,L,7490,5990,$5.990
+2026-12-08,Unimarc,97571,7805000324964,Pack Detergente líquido Omo aloe vera para preparar 2 botella 500 ml,1,L,12490,11490,$11.490
+2026-12-08,Unimarc,91595,6902088976564,Detergente líquido Drive expert concentrado botella 1.8 L,1.8,L,12490,9990,$9.990
+2026-12-08,Unimarc,69434,7806500001102,Pañuelos faciales Elite disney 3 cajas 90 un,,,4250,3150,$3.150
+2026-12-08,Unimarc,84317,7806500406662,Toalla de papel Nova evolution absorb mega rollo 2 un 26 mt,,,4850,3450,$3.450
+2026-12-08,Unimarc,97921,7500435259583,Suavizante Downy verano tropical 1 L rinde 4 L,1,L,7290,5750,$5.750
+2026-12-08,Unimarc,93431,6902088982251,Detergente polvo Rinso hortensias y flores blancas 2.5 Kg,2.5,kg,5990,5290,$5.290
+2026-12-08,Unimarc,93432,6902088982268,Detergente polvo Rinso lirios y rosas 2.5 Kg,2.5,kg,5990,5290,$5.290
+2026-12-08,Unimarc,81451,7500435153850,Suavizante Downy frescor de pimavera 1 L rinde 4L,1,L,7490,5990,$5.990
+2026-12-08,Unimarc,78207,7806500225690,Servilletas Nova mesa 200 un,,,2950,2450,$2.450
+2026-12-08,Unimarc,10007,7805000315573,Detergente líquido Rinso hortensias y flores blancas recarga 2.7 L,2.7,L,7990,6990,$6.990
+2026-12-08,Unimarc,98511,7790520031495,Lustramuebles Blem multi citrus gatillo 400 ml,0.4,L,2990,2500,$2.500
+2026-12-08,Unimarc,4035,7806500226109,Servilletas Elite cocktail 200 un,,,2350,2350,
+2026-12-08,Unimarc,3536,7801230000852,Cloro Impeke tradicional 1 Kg,1,kg,1290,1100,$1.100
+2026-12-08,Unimarc,84286,7804628247747,Paño esponja Smart Clean ultra absorbente 3 un,,,2890,2500,$2.500
+2026-12-08,Unimarc,56143,7790520991539,Insecticida Baygon moscas y mosquitos aerosol 450 ml,0.45,L,3890,3330,$3.330
+2026-12-08,Unimarc,98505,7790520032089,Desodorante ambiental Glade trigger 400ml aroma jazmín breeze,0.4,L,7350,5750,$5.750
+2026-12-08,Unimarc,5516,7805040001825,Cloro gel Igenix lavanda 900 ml,0.9,L,1990,1690,$1.690
+2026-12-08,Unimarc,73482,7501071907555,Toallitas desinfectantes Clorox expert aroma fresco 30 un,,,2490,2140,$2.140
+2026-12-08,Unimarc,96429,7790520026194,Pastilla inodora Pato Purific pino 25 gr,0.025,kg,1550,1200,$1.200
+2026-12-08,Unimarc,98456,7805000324995,Detergente líquido Quickwash Odour OMO 1.18 L,1.8,L,8690,7490,$7.490
+2026-12-08,Unimarc,6710,4003790000126,Paño Vileda limpiapisos con microfibras 1 un,,,4190,3710,$3.710
+2026-12-08,Unimarc,59897,7806500224129,Servilletas Elite deco design 20 un,,,2650,2190,$2.190
+2026-12-08,Unimarc,91705,7804682784493,Limpiador crema Smart Clean tradicional 750 g,0.75,kg,2290,1990,$1.990
+2026-12-08,Unimarc,12204,7805040004307,Insecticida Moscas y Zancudos Killer 560 Cc,0.56,L,3750,3190,$3.190
+2026-12-08,Unimarc,91704,7804682784486,Limpiador crema Smart Clean limón 750 g,0.75,kg,2290,1990,$1.990
+2026-12-08,Unimarc,83547,7804628245613,Detergente en polvo Smart Clean primavera 2.7 Kg,2.7,kg,5250,4990,$4.990
+2026-12-08,Unimarc,74301,4008455438313,Limpia refrigeradores y microondas Dr. Beckmann gatillo 250 ml,0.25,L,7190,6200,$6.200
+2026-12-08,Unimarc,99575,7500435257077,Detergente líquido Ariel concentrado doble poder 650 ml,0.65,L,2290,2000,$2.000
+2026-12-08,Unimarc,85069,4008455577616,Limpiador Beckmann Tapiceria DR 400ml,0.4,L,8850,7740,$7.740
+2026-12-08,Unimarc,3191,7805025020117,Cloro Clorox frutos cítricos 950 g,0.95,kg,1750,1450,$1.450
+2026-12-08,Unimarc,4671,7790520025654,Insecticida Raid líquido eléctrico repuesto + aparato,,,8550,8550,
+2026-12-08,Unimarc,71503,7801875001306,Bolsas de aseo Clean en rollo chica 50x70 cm 10 un,,,920,790,$790
+2026-12-08,Unimarc,98497,7806810032155,Toallitas higienizantes lavanda y menta Virutex 30un,,,1050,1000,$1.000
+2026-12-08,Unimarc,10404,7805080696166,Cloro gel Clorinda lavanda 900 ml,0.9,L,1990,1990,
+2026-12-08,Unimarc,60570,7801875001801,Bolsa de basura Superior 50 cm x 65 cm rollo 10 un,,,550,550,
+2026-12-08,Unimarc,90618,7806810024488,Limpiador de baño Virutex biodegradable doypack 500 ml,0.5,L,1090,1000,$1.000
+2026-12-08,Unimarc,86427,7806810800891,Bolsa de basura Virutex con asas 50x65 cm 10 un,,,610,610,
+2026-12-08,Unimarc,93494,7805025698293,Cloro gel limpiador Clorox original doypack 650 ml,0.65,L,1250,1250,
+2026-12-08,Unimarc,50698,7804609730435,Lavalozas concentrado WYN 750 ml,0.75,L,2090,2090,
+2026-12-08,Unimarc,85939,7805525000619,Cloro gel Smart Clean limón 900 ml,0.9,L,1590,1590,
+2026-12-08,Unimarc,1190,7805045000120,Detergente líquido Popeye hipoalergénico doypack 3 L,3,L,17590,17590,
+2026-12-08,Unimarc,54612,7804609730503,Pack detergente líquido Bio Frescura 2 un de 3 L,6,L,14150,14150,
+2026-12-08,Unimarc,7501,7805025694851,Limpiador líquido aromatizante Poett frescura de lavanda 1.8 L,1.8,L,3190,3190,
+2026-12-08,Unimarc,1699,7804609730305,Detergente Bio Frescura matic líquido botella 3 L,3,L,8290,8290,
+2026-12-08,Unimarc,72851,7805025697500,Limpiador líquido aromatizante Poett alegra tu día botella 1.8 L,1.8,L,3190,3190,
+2026-12-08,Unimarc,10406,7805080696920,Cloro Clorinda ropa color 1.8 L,1.8,L,4350,4350,
+2026-12-08,Unimarc,3212,7790520030047,Insecticida Raid mata pulgas y garrapatas aerosol 390 cc Insecticida Raid mata pulgas y garrapatas aerosol 390 ml,0.39,L,5650,5650,
+2026-12-08,Unimarc,97678,7790990003664,Lavaloza Magistral ultra limón 500 ml,0.5,L,4290,4290,
+2026-12-08,Unimarc,54407,8420822121950,Quitamanchas KH-7 doypack 500 ml,0.5,L,3890,3890,
+2026-12-08,Unimarc,86219,7500435187787,Pack Detergente líquido Ariel doble poder 3.6 L,3.6,L,20750,20750,
+2026-12-08,Unimarc,17523,7805045001158,Jabón de lavar Popeye super blanco 170 g,0.17,kg,1550,1550,
+2026-12-08,Unimarc,6427,7805080695091,Cloro gel Clorinda menta 900 ml,0.9,L,1990,1990,
+2026-12-08,Unimarc,3195,7806300010021,Pack Fósforos Copihue tradicional 10 cajas,,,1950,1950,
+2026-12-08,Unimarc,96536,20800000024,Detergente cápsulas Ariel 3 en 1 power pods 57 un,,,25790,25790,
+2026-12-08,Unimarc,4679,7805050583595,Insecticida Raid eléctrico tabletas mosquitos y zancudos aparato 1 un Insecticida Raid eléctrico mosquitos y zancudos aparato tabletas 4 un,,,9150,9150,
+2026-12-08,Unimarc,12139,7806810003384,Esponja dorada Virutex orotex antibacterial 3 un,,,3650,3650,
+2026-12-08,Unimarc,93673,7805300000353,Insecticida Tanax mata insectos sin olor 560 cc,0.56,L,4490,4490,
+2026-12-08,Unimarc,91145,7805000323868,Detergente líquido Omo ultra power para preparar 500 ml,0.5,L,8390,8390,
+2026-12-08,Alvi,1310,7801610000571,Bebida Coca Cola original botella 591 ml Bebida original botella,0.591,L,1040,1040,
+2026-12-08,Alvi,1224,7801610323236,Bebida Coca Cola original desechable 3 L Bebida original desechable,3,L,2960,2960,
+2026-12-08,Alvi,1261,7801610350355,Bebida Coca Cola sin azúcar lata 350 ml Bebida sin azúcar lata,0.35,L,870,870,
+2026-12-08,Alvi,1189,7801610011195,"Bebida Coca Cola, lata 350 ml Bebida lata",0.35,L,870,870,
+2026-12-08,Alvi,1312,7801610000601,Bebida Coca Cola zero botella 591 ml Bebida coca cola sin azúcar botella,0.591,L,1040,1040,
+2026-12-08,Alvi,1259,7801610355534,Bebida Coca Cola zero desechable 3 L Bebida sin azúcar desechable,3,L,2960,2960,
+2026-12-08,Alvi,1190,7801610001264,Bebida Coca Cola original 1.5 L Bebida original desechable,1.5,L,2130,2130,
+2026-12-08,Alvi,1262,7801610350409,Bebida Coca Cola zero 1.5 L Bebida sin azúcar,1.5,L,2130,2130,
+2026-12-08,Alvi,1188,7801610005194,Bebida Sprite lata 350 ml Bebida lata,0.35,L,870,870,
+2026-12-08,Alvi,6456,7801620009373,Bebida desechable,0.6,L,1160,1160,
+2026-12-08,Alvi,1228,7801610005651,Bebida Sprite desechable 3 L Bebida desechable,3,L,2960,2960,
+2026-12-08,Alvi,1232,7801620017552,Bebida Pepsi no retornable 3 L Bebida desechable,3,L,3270,3270,
+2026-12-08,Alvi,1229,7801620001223,Bebida Kem piña no retornable 3 L Bebida desechable,3,L,3270,3270,
+2026-12-08,Alvi,1230,7801620001193,Bebida Bilz no retornable 3 L Bebida desechable,3,L,3270,3270,
+2026-12-08,Alvi,1210,7801610022122,Bebida Coca Cola Light lata 350 ml Bebida lata,0.35,L,870,870,
+2026-12-08,Alvi,10263,7804604729021,Bebida Piri sabor cola 500 ml,0.5,L,390,390,
+2026-12-08,Alvi,1231,7801620001216,Bebida Pap no retornable 3 L Bebida desechable,3,L,3270,3270,
+2026-12-08,Alvi,9583,7801620009502,Bebida desechable,0.6,L,1160,1160,
+2026-12-08,Alvi,9500,7802950002317,Bebida a base de cebada Ecco instantáneo 100 gr,0.1,kg,2710,2710,
+2026-12-08,Alvi,6700,7801610220108,Bebida Coca Cola sin azúcar lata mini 220 ml Bebida sin azúcar lata,0.22,L,690,690,
+2026-12-08,Alvi,1997,7802920009315,Leche entera sin lactosa Colun con tapa 1 L Leche entera sin lactosa con tapa,1,L,1520,1520,
+2026-12-08,Alvi,2024,7802900002268,Leche entera natural Soprole 200 ml Leche entera natural,0.2,L,460,460,
+2026-12-08,Alvi,2052,7802920005966,Leche en polvo entera instantánea bolsa,1.4,kg,13950,13950,
+2026-12-08,Alvi,2006,7802910006690,Leche descremada sin lactosa extra proteína Loncoleche 1 L Leche descremada sin lactosa extra proteína,1,L,2170,2170,
+2026-12-08,Alvi,792,7848004940105,Arroz Merkat largo delgado grado 2 1 Kg Arroz G2 largo delgado,1,kg,890,890,
+2026-12-08,Alvi,15022,7802615007848,Arroz preparado Miraflores primavera 210 g,0.21,kg,1130,1130,
+2026-12-08,Alvi,14879,7800120755582,Arroz preparado Miraflores curry 175 g,0.21,kg,1130,1130,
+2026-12-08,Alvi,14877,7802575755575,Arroz preparado Miraflores chaufán 210 g,0.21,kg,1130,1130,
+2026-12-08,Alvi,14325,7801420001553,Arroz Tucapel risotto italiano 1 Kg,1,kg,3900,3900,
+2026-12-08,Alvi,6324,7804646450273,Galletas de arroz Mizos chocolate naranja 150 g Galletas de arroz sabor naranja,0.15,kg,3440,3440,
+2026-12-08,Alvi,45,7802225630900,Galletas Dos en Uno bocaditos 300 g Galletas bocaditos membrillo,0.3,kg,2140,2140,
+2026-12-08,Alvi,15099,7802408001138,Galletas dulces Fruna sabor chocolate 500 gr,0.5,kg,1750,1750,
+2026-12-08,Jumbo,500,,Bebida Coca-Cola Zero 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,170144,,Bebida Coca-Cola Zero Cafeína Zero Azúcar 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,494,,Bebida Coca-Cola Light 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,43762,,Pack 6 un. Bebida Coca-Cola Zero Lata 350 cc,2.1,L,5990,5990,
+2026-12-08,Jumbo,113140,,Pack 3 un. Bebidas Coca-Cola Zero + Sprite 3 L,9.0,L,6890,6890,
+2026-12-08,Jumbo,65768,,Bebida Canada Dry Ginger Ale Zero 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,17485,,Bebida Pepsi Zero 3 L,3.0,L,3250,3250,
+2026-12-08,Jumbo,43763,,Pack 6 un. Bebida Coca-Cola Original 350 cc,2.1,L,5990,5990,
+2026-12-08,Jumbo,503,,Bebida Coca-Cola Zero 3 L,3.0,L,3450,3450,
+2026-12-08,Jumbo,113128,,Pack 3 un. Bebidas Coca-Cola + Fanta 3 L,9.0,L,6890,6890,
+2026-12-08,Jumbo,113135,,Pack 3 un. Bebida Coca-Cola Zero + Fanta 3 L,9.0,L,6890,6890,
+2026-12-08,Jumbo,172018,,Pack 6 un. Bebida Coca-Cola Zero Cafeína Zero Azúcar Lata 310 ml,1.86,L,5990,5990,
+2026-12-08,Jumbo,43764,,Pack 6 un. Bebida Coca-Cola Light 350 cc,2.1,L,5990,5990,
+2026-12-08,Jumbo,532,,Bebida Sprite Sin Azúcar 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,383,,Bebida Canada Dry Ginger Ale 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,65769,,Bebida Canada Dry Ginger Ale Zero 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,17486,,Bebida Crush Zero 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,489,,Bebida Canada Dry Ginger Ale Light 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,53050,,Pack 6 un. Bebida Coca-Cola Original 220 cc,1.32,L,4990,4990,
+2026-12-08,Jumbo,44218,,Pack 6 un. Bebida Sprite Sin Azúcar Lata 350 ml,2.1,L,4000,4000,
+2026-12-08,Jumbo,385,,Bebida Canada Dry Ginger Ale 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,43978,,Pack 6 un. Bebida Canada Dry Ginger Ale Lata 350 ml,2.1,L,5850,5850,
+2026-12-08,Jumbo,122399,,Pack 6 un. Bebida Fanta Pomelo Lata 350 ml,2.1,L,4000,4000,
+2026-12-08,Jumbo,44021,,Bebida Fanta Zero Pack Lata 350 cc,0.35,L,4000,4000,
+2026-12-08,Jumbo,175351,,Pack 6 un. Bebida Sprite Zero Chill Lata 250 cc,1.5,L,4000,4000,
+2026-12-08,Jumbo,513,,Bebida Kem Zero 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,511,,Bebida Inca Kola Sin Azúcar 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,122416,,Bebida Ginger Ale Schweppes Sin Azúcar 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,428,,Bebida Pap 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,512,,Bebida Kem Zero 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,431,,Bebida Pepsi 3 L,3.0,L,3250,3250,
+2026-12-08,Jumbo,520,,Bebida Pap Zero 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,397,,Bebida Crush 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,413,,Bebida Kem 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,484,,Bebida Bilz Zero 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,516,,Limón Soda Zero 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,419,,Bebida Limón Soda 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,380,,Bebida Bilz 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,486,,Bebida Bilz Zero 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,43836,,Pack 6 un. Bebida Sprite Lata 350 ml,2.1,L,4000,4000,
+2026-12-08,Jumbo,497,,Bebida Coca-Cola Light 3 L,3.0,L,3450,3450,
+2026-12-08,Jumbo,515,,Bebida Limón Soda Zero 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,48180,,Bebida 7Up Zero 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,143316,,Bebida H2Oh Limonata 2 L,2.0,L,1590,1590,
+2026-12-08,Jumbo,426,,Bebida Pap 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,172490,,Bebida Ginger Ewu Cold Brew 350 ml,0.35,L,2032,2032,
+2026-12-08,Jumbo,170064,,Bebida Schweppes Ginger Ale Zero 3 L,3.0,L,3350,3350,
+2026-12-08,Jumbo,134753,,Bebida Coca Cola retornable 3 L + Envase,3.0,L,2690,2690,
+2026-12-08,Jumbo,160341,,Bebida sin Alcohol Momentum 750 cc,0.75,L,13790,13790,
+2026-12-08,Jumbo,518,,Bebida Pap Zero 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,144365,,Bebida Fanta Naranja 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,141879,,Bebida Ginger Ale Zero 600 cc,0.6,L,1290,1290,
+2026-12-08,Jumbo,377,,Bebida 7Up 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,399,,Bebida Crush 3 L,3.0,L,3290,3290,
+2026-12-08,Jumbo,122401,,Bebida Ginger Ale Schweppes 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,154276,,Bebida Sunkist Naranja 355 ml,0.355,L,1290,1290,
+2026-12-08,Jumbo,144508,,Pack 6 un. Bebida Fanta Lata 350 cc,2.1,L,4000,4000,
+2026-12-08,Jumbo,144505,,Pack 6 un. Bebida Fanta Pomelo Lata 350 ml,2.1,L,4000,4000,
+2026-12-08,Jumbo,378,,Bebida Bilz 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,144367,,Bebida Fanta Naranja 591 ml,0.591,L,1310,1310,
+2026-12-08,Jumbo,164123,,Dr Pepper Sabor Cherry 355 ml,0.355,L,1990,1990,
+2026-12-08,Jumbo,153768,,Pack 4 un. Bebida Coca-Cola Zero Azúcar Vidrio No Retornable 300 ml,1.2,L,4990,4990,
+2026-12-08,Jumbo,168747,,Bebida Guaraná Antarctica Lata 330 cc,0.33,L,1290,1290,
+2026-12-08,Jumbo,411,,Bebida Kem 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,141870,,Bebida Ginger Ale 600 cc,0.6,L,1290,1290,
+2026-12-08,Jumbo,175195,,Bebida Sprite Zero Chill Lata 350 cc,0.35,L,1050,1050,
+2026-12-08,Jumbo,438,,Bebida Sprite Sin Azúcar 591 ml,0.591,L,1310,1310,
+2026-12-08,Jumbo,416,,Bebida Limón Soda 1.5 L,1.5,L,2190,2190,
+2026-12-08,Jumbo,144368,,Bebida Fanta Pomelo 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,149024,,Bebida Ghali Pop Berries 350 cc,0.35,L,1850,1850,
+2026-12-08,Jumbo,409,,Bebida Fanta Zero 591 cc,0.591,L,1310,1310,
+2026-12-08,Jumbo,436,,Bebida Sprite 591 ml,0.591,L,1310,1310,
+2026-12-08,Jumbo,17445,,Bebida Kem Xtreme 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,156695,,Bebida Manzana Apfelschorle 500 ml,0.5,L,1390,1390,
+2026-12-08,Jumbo,149026,,Bebida Ghali Pop Limón Frambuesa 350 cc,0.35,L,1850,1850,
+2026-12-08,Jumbo,410,,Bebida Inca Kola 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,432,,Bebida Sprite 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,506,,Bebida Crush Zero 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,510,,Bebida Fanta Zero 1.5 L,1.5,L,2290,2290,
+2026-12-08,Jumbo,29490,,Bebida 7Up 1.5 L,1.5,L,1650,1650,
+2026-12-08,Jumbo,54023,,Pack 6 un. Gaseosa Pony Malta 330 cc,1.98,L,8990,8990,
+2026-12-08,Jumbo,55918,,Bebida Pony Malta 330 cc,0.33,L,1790,1790,
+2026-12-08,Jumbo,113589,,Pack 6 un. Bebida Inca Kola 350 ml,2.1,L,4000,4000,
+2026-12-08,Jumbo,5867,,Limón Malla 1 kg,1.0,kg,1590,1590,
+2026-12-08,Jumbo,5863,,Lechuga Costina 1 un.,,,1420,1420,
+2026-12-08,Jumbo,45143,,Kiwi Exportación Granel,,,2195,2195,
+2026-12-08,Jumbo,147181,,Arándano Prize Pote 125 g,0.125,kg,2890,2890,
+2026-12-08,Jumbo,5890,,Tomate Cóctel Pote 250 g,0.25,kg,1990,1990,
+2026-12-08,Jumbo,5889,,Tomate Cherry Clamshell 500 g,0.5,kg,3390,3390,
+2026-12-08,Jumbo,69063,,Tomate Cóctel Variedades Granel,,,1358,1358,
+2026-12-08,Jumbo,75824,,Bolsa de Papas Mixtas 650 g,0.65,kg,2590,2590,
+2026-12-08,Jumbo,5830,,Apio Mata 1 un.,,,1530,1530,
+2026-12-08,Jumbo,5908,,Cebolla Granel (1 a 2 un. Aprox),,,995,995,
+2026-12-08,Jumbo,5822,,Ají Verde Granel,,,599,599,
+2026-12-08,Jumbo,5722,,Naranja Jugo Malla 3 kg,3.0,kg,7990,7990,
+2026-12-08,Jumbo,156562,,Espinaca Bolsa 280 g,0.28,kg,1290,1290,
+2026-12-08,Jumbo,5727,,Piña Calibre 7 - 1 un.,,,2830,2830,
+2026-12-08,Jumbo,5877,,Perejil 120 g,0.12,kg,790,790,
+2026-12-08,Jumbo,5724,,Naranja Malla 2 kg,2.0,kg,3690,3690,
+2026-12-08,Jumbo,5844,,Cebollín Paquete 6 un.,,,1790,1790,
+2026-12-08,Jumbo,89998,,Frambuesas Pote 70 g,0.07,kg,2250,2250,
+2026-12-08,Jumbo,5827,,Albahaca 1 un.,,,1890,1890,
+2026-12-08,Jumbo,5866,,Limón Granel (1 a 2 un. Aprox),,,1025,1025,
+2026-12-08,Jumbo,5896,,Tomate Romanita 340 g,0.34,kg,3590,3590,
+2026-12-08,Jumbo,71737,,Rabanitos Atado 8 un.,,,1450,1450,
+2026-12-08,Jumbo,119419,,Corazón Costina 3 un.,,,3650,3650,
+2026-12-08,Jumbo,99440,,Mora Pote 70 g,0.07,kg,2190,2190,
+2026-12-08,Jumbo,71873,,Mix Italiano Fresh Cut Pote 150 g,0.15,kg,2490,2490,
+2026-12-08,Jumbo,5753,,Ciruelas Dagen Sin Carozo 300 g,0.3,kg,2542,2542,
+2026-12-08,Jumbo,19061,,Champiñón Shitake 100 g,0.1,kg,1570,1570,
+2026-12-08,Jumbo,5728,,Plátano Barraganette Granel,,,995,995,
+2026-12-08,Jumbo,5790,,Mezcla Wok Agrosano Chopsuey 300 g,0.3,kg,3290,3290,
+2026-12-08,Jumbo,71783,,Pimiento Dulce 1 un.,,,1390,1390,
+2026-12-08,Jumbo,123040,,Nueces en Trozo Granel,,,1499,1499,
+2026-12-08,Jumbo,150488,,Ensalada Coleslaw Genial 300 g,0.3,kg,1490,1490,
+2026-12-08,Jumbo,19087,,Zapallo Redondo 1 un.,,,890,890,
+2026-12-08,Jumbo,73556,,Cebolla Crujiente Ligeramente Salada 80 g,0.08,kg,2490,2490,
+2026-12-08,Jumbo,123059,,Almendras Laminadas Granel,,,1899,1899,
+2026-12-08,Jumbo,18836,,Ajo 2 un.,,,1090,1090,
+2026-12-08,Jumbo,19055,,Corazones de Apio 2 un.,,,3290,3290,
+2026-12-08,Jumbo,89124,,Mix Puro Nuts 700 g,0.7,kg,8990,8990,
+2026-12-08,Jumbo,96911,,Mix Italiano Baby Leaf 200 g,0.2,kg,3210,3210,
+2026-12-08,Jumbo,112284,,Mix Frutos Secos y Semillas 700 g,0.7,kg,7990,7990,
+2026-12-08,Jumbo,88916,,Kit de Recarga Retardador de Descomposición de Vegetales 1 un.,,,3750,3750,
+2026-12-08,Jumbo,112290,,Mix Power 700 g,0.7,kg,8990,8990,
+2026-12-08,Jumbo,18882,,Uva Verde Pote 500 g,0.5,kg,2590,2590,
+2026-12-08,Jumbo,97393,,Champiñón Royal Granel,,,829,829,
+2026-12-08,Jumbo,111107,,Uva Roja Granel,,,5990,5990,
+2026-12-08,Jumbo,19020,,Papa Baby 1 kg,1.0,kg,3190,3190,
+2026-12-08,Jumbo,18847,,Hojas de Espinaca 200 g,0.2,kg,1890,1890,
+2026-12-08,Jumbo,18992,,Lechuga Fresh Cut Roble Roja 150 g,0.15,kg,2300,2300,
+2026-12-08,Jumbo,137352,,Mix Fruta Mango Frutilla Kiwi 300 g,0.3,kg,3290,3290,
+2026-12-08,Jumbo,93155,,Albahaca Orgánica 1 un.,,,2990,2990,
+2026-12-08,Jumbo,112285,,Mix Frutos del Bosque 700 g,0.7,kg,7268,7268,
+2026-12-08,Jumbo,93741,,Rapilista Rúcula Agrolam 50 g,0.05,kg,1050,1050,
+2026-12-08,Jumbo,146197,,Salad Kit César 250 g,0.25,kg,2990,2990,
+2026-12-08,Jumbo,5699,,Ensalada Repollo Blanco 300 g,0.3,kg,1870,1870,
+2026-12-08,Jumbo,99551,,Lechuga Costina Feria 1 un.,,,1360,1360,
+2026-12-08,Jumbo,153283,,Naranja Orgánica Malla 1 kg,1.0,kg,2990,2990,
+2026-12-08,Jumbo,5676,,Ensalada Lechuga Escarola 300 g,0.3,kg,2190,2190,
+2026-12-08,Jumbo,96561,,Ensalada Country Ranch 350 g,0.35,kg,3990,3990,
+2026-12-08,Jumbo,71776,,Cramberries Deshidratado 150 g,0.15,kg,2690,2690,
+2026-12-08,Jumbo,42385,,Cúrcuma 100 g,0.1,kg,1990,1990,
+2026-12-08,Jumbo,99588,,Lechuga Escarola Feria 1 un.,,,1360,1360,
+2026-12-08,Jumbo,83461,,Semillas de Zapallo 100 g,0.1,kg,1330,1330,
+2026-12-08,Jumbo,70094,,Kale 300 g,0.3,kg,1490,1490,
+2026-12-08,Jumbo,114537,,Dientes de Ajo Negro Chilote 80 g,0.08,kg,4232,4232,
+2026-12-08,Jumbo,83462,,Pistachos Sin Cáscara 100 g,0.1,kg,5990,5990,
+2026-12-08,Jumbo,112282,,Almendra Tostada Cuisine & Co 700 g,0.7,kg,12990,12990,
+2026-12-08,Jumbo,71778,,Dátiles Sin Carozo 140 g,0.14,kg,2690,2690,
+2026-12-08,Jumbo,460,,Bebida Isotónica Gatorade Frutas Tropicales Tapa Deportiva 750 cc,0.75,L,1490,1490,
+2026-12-08,Jumbo,119225,,Bebida Isotónica Powerade Frozen Blast 1.1 L,1.1,L,1290,1290,
+2026-12-08,Jumbo,459,,Bebida Isotónica Gatorade Cool Blue 750 ml,0.75,L,1490,1490,
+2026-12-08,Jumbo,141872,,Pack 4 un. Bebida Energética Red Bull Tropical 250 ml,1.0,L,5750,5750,
+2026-12-08,Jumbo,168933,,Bebida Gatorade Black Ice Edición F1 750 cc,0.75,L,1490,1490,
+2026-12-08,Jumbo,138865,,Bebida Energética Score Gorilla Zero 473 cc,0.473,L,1140,1140,
+2026-12-08,Jumbo,147533,,Bebida Energética Score Gorilla Lata 473 cc,0.473,L,1140,1140,
+2026-12-08,Jumbo,170145,,Bebida Isotónica Gatorade Limón 750 cc,0.75,L,1490,1490,
+2026-12-08,Jumbo,119248,,Bebida Isotónica Powerade Uva Zero 1.1 L,1.1,L,1290,1290,
+2026-12-08,Jumbo,153888,,Bebida Energética Rockstar Sandía Punch 500 ml,0.5,L,1490,1490,
+2026-12-08,Jumbo,91000,,Bebida Energética Monster Ultra Paradise 473 cc,0.473,L,1920,1920,
+2026-12-08,Jumbo,165279,,Bebida Vegetal NotMilk French Vanilla 1 L,1.0,L,2970,2970,
+2026-12-08,Jumbo,163361,,Bebida Energética Mr Big Tropical Botella 720 cc,0.72,L,1240,1240,
+2026-12-08,Jumbo,450,,Pack 4 un. Bebida Energética Red Bull Sin Azúcar 250 cc,1.0,L,5750,5750,
+2026-12-08,Jumbo,443,,Bebida Energética Red Bull 250 ml,0.25,L,1890,1890,
+2026-12-08,Jumbo,122334,,Pack 4 un. Bebida Energética Red Bull 250 ml,1.0,L,5750,5750,
+2026-12-08,Jumbo,147537,,Bebida Energética Score Original Lata 473 cc,0.473,L,1140,1140,
+2026-12-08,Jumbo,159430,,Bebida Vegetal OraSì Pistacho 500 cc,0.5,L,2790,2790,
+2026-12-08,Jumbo,74243,,Bebida Vegetal Vilay Almendras Sabor Original Sin Azúcar 1 L,1.0,L,2490,2490,
+2026-12-08,Jumbo,27323,,Bebida Vegetal OraSì Soya 1 L,1.0,L,3790,3790,
+2026-12-08,Jumbo,132789,,Bebida Energética Rockstar 500 ml,0.5,L,1490,1490,
+2026-12-08,Jumbo,113910,,Bebida Energética Guaraná 250 ml,0.25,L,1490,1490,
+2026-12-08,Jumbo,6737,,Leche Surlat Descremada Sin Lactosa 1 L,1.0,L,1440,1440,
+2026-12-08,Jumbo,6733,,Leche Soprole Entera Natural 1 L,1.0,L,1100,1100,
+2026-12-08,Jumbo,81879,,Leche Sin Lactosa Colun Descremada 1 L,1.0,L,1200,1200,
+2026-12-08,Jumbo,134756,,Leche Surlat Semidescremada 1 L,1.0,L,1070,1070,
+2026-12-08,Jumbo,6734,,Leche Soprole Semidescremada Natural 1 L,1.0,L,1100,1100,
+2026-12-08,Jumbo,81882,,Leche Sin Lactosa Colun Semidescremada 1 L,1.0,L,1200,1200,
+2026-12-08,Jumbo,6722,,Leche Loncoleche Semidescremada Sin Lactosa 1 L,1.0,L,1300,1300,
+2026-12-08,Jumbo,81883,,Leche Sin Lactosa Colun Entera 1 L,1.0,L,1200,1200,
+2026-12-08,Jumbo,41830,,Leche Colun Semidescremada Chocolate Receta Original 1 L,1.0,L,1690,1690,
+2026-12-08,Jumbo,121063,,Leche Surlat Proteína Descremada Sin Lactosa 1 L,1.0,L,1890,1890,
+2026-12-08,Jumbo,6721,,Leche Loncoleche Entera Sin Lactosa 1 L,1.0,L,1300,1300,
+2026-12-08,Jumbo,94824,,Leche Soprole Proteína Natural 1 L,1.0,L,2550,2550,
+2026-12-08,Jumbo,44046,,Pack 6 un. Leche Colun Semidescremada Chocolate 200 ml,1.2,L,3950,3950,
+2026-12-08,Jumbo,145,,Leche Soprole Descremada Natural 1 L,1.0,L,1100,1100,
+2026-12-08,Jumbo,155819,,Pack 6 un. Leche Colun Origen Chocolate 200 ml,1.2,L,3790,3790,
+2026-12-08,Jumbo,165030,,Leche Chocolate Soprole En Simple 200 ml,0.2,L,650,650,
+2026-12-08,Jumbo,6715,,Leche Loncoleche Descremada Sin Lactosa 1 L,1.0,L,1300,1300,
+2026-12-08,Jumbo,6752,,Leche Condensada Nestlé Azucarada Tarro 397 g,0.397,kg,2070,2070,
+2026-12-08,Jumbo,134757,,Leche Surlat Descremada 1 L,1.0,L,1070,1070,
+2026-12-08,Jumbo,44055,,Pack 6 un. Leche Colun Entera 200 ml,1.2,L,3490,3490,
+2026-12-08,Jumbo,63065,,Leche Loncoleche Extra Proteína 1 L,1.0,L,2570,2570,
+2026-12-08,Jumbo,102566,,Leche Surlat Entera Sin Lactosa 1 L,1.0,L,1440,1440,
+2026-12-08,Jumbo,102449,,Leche Soprole Entera Cremosa 1 L,1.0,L,1100,1100,
+2026-12-08,Jumbo,6732,,Leche Soprole Sin Lactosa Semidescremada 1 L,1.0,L,1490,1490,
+2026-12-08,Jumbo,169938,,Leche Descremada Protein Plus Colun 1 L,1.0,L,2590,2590,
+2026-12-08,Jumbo,151289,,Leche Colun Origen Chocolate 1 L,1.0,L,1690,1690,
+2026-12-08,Jumbo,6810,,Leche Loncoleche Semidescremada Plátano 200 ml,0.2,L,570,570,
+2026-12-08,Jumbo,168067,,Leche Loncoleche Full Proteína 1 L,1.0,L,2550,2550,
+2026-12-08,Jumbo,44057,,Pack 6 un. Leche Colun Original Chocolate 200 ml,1.2,L,3950,3950,
+2026-12-08,Jumbo,89938,,Pack 6 un. Leche Colun Sin Lactosa Descremada 200 ml,1.2,L,3490,3490,
+2026-12-08,Jumbo,44052,,Pack 6 un. Leche Colun Semidescremada Frutilla 200 cc,1.2,L,3950,3950,
+2026-12-08,Jumbo,144514,,Pack 12 un. Leche Loncoleche Entera 1 L,12.0,L,12000,12000,
+2026-12-08,Jumbo,44061,,Pack 6 un. Leche Colun Semidescremada Vainilla 200 cc,1.2,L,3950,3950,
+2026-12-08,Jumbo,165031,,Leche Chocolate Soprole En Simple 1 L,1.0,L,1750,1750,
+2026-12-08,Jumbo,151110,,Leche Soprole Proteína Cappuccino 1 L,1.0,L,2550,2550,
+2026-12-08,Jumbo,169281,,Leche Descremada +20% Proteína Surlat 1 L,1.0,L,1450,1450,
+2026-12-08,Jumbo,156694,,Leche Descremada Surlat Whey Protein Salted Caramel 1 L,1.0,L,2690,2690,
+2026-12-08,Jumbo,123051,,Leche Soprole Sin Lactosa Entera 1 L,1.0,L,1490,1490,
+2026-12-08,Jumbo,6833,,Leche Soprole Semidescremada Frutilla 200 ml,0.2,L,630,630,
+2026-12-08,Jumbo,8756,,Leche en Polvo Svelty Sin lactosa Descremada 800 g,0.8,kg,12990,12990,
+2026-12-08,Jumbo,44070,,Pack 6 un. Leche Soprole Sin Lactosa Chocolate 200 ml,1.2,L,3750,3750,
+2026-12-08,Jumbo,88557,,Leche Soprole Entera Natural 200 ml,0.2,L,630,630,
+2026-12-08,Jumbo,20462,,Leche Colun Semidescremada Vainilla 1 L,1.0,L,1690,1690,
+2026-12-08,Jumbo,65513,,Leche Soprole Proteína Chocolate 1 L,1.0,L,2550,2550,
+2026-12-08,Jumbo,44077,,Pack 6 un. Leche Surlat Descremada Sin Lactosa 1 L,6.0,L,8640,8640,
+2026-12-08,Jumbo,131306,,Leche Soprole Sin Lactosa Zerolacto Frutilla 200 ml,0.2,L,630,630,
+2026-12-08,Jumbo,20460,,Leche Colun Semidescremada Frutilla 1 L,1.0,L,1690,1690,
+2026-12-08,Jumbo,105700,,Leche Loncoleche Proteína Full Pro Vainilla 250 ml,0.25,L,1550,1550,
+2026-12-08,Jumbo,6835,,Leche Soprole Semidescremada Chocolate Requetepatitas 1 L,1.0,L,1950,1950,
+2026-12-08,Jumbo,69062,,Pack 6 un. Leche Colun Light Chocolate 200 ml,1.2,L,3790,3790,
+2026-12-08,Jumbo,144516,,Pack 12 un. Leche Loncoleche Semidescremada 1 L,12.0,L,12000,12000,
+2026-12-08,Jumbo,132687,,Leche Soprole Proteína Vainilla 1 L,1.0,L,2550,2550,
+2026-12-08,Jumbo,169285,,Leche Semidescremada +20% Proteína Surlat 1 L,1.0,L,1450,1450,
+2026-12-08,Jumbo,6834,,Leche Soprole Semidescremada Chocolate 1 L,1.0,L,1950,1950,
+2026-12-08,Jumbo,6830,,Leche Soprole Sin Lactosa Chocolate 200 ml,0.2,L,630,630,
+2026-12-08,Jumbo,169681,,Pack 6 un. Leche Soprole Sin Lactosa Plátano 200 ml,1.2,L,4090,4090,
+2026-12-08,Jumbo,111191,,Leche Loncoleche Proteína Full Pro Chocolate 250 ml,0.25,L,1550,1550,
+2026-12-08,Jumbo,53047,,Pack 6 un. Leche Colun Descremada 200 ml,1.2,L,3490,3490,
+2026-12-08,Jumbo,56696,,Pack 6 un. Leche Soprole Semidescremada Chocolate 200 ml,1.2,L,3750,3750,
+2026-12-08,Jumbo,82515,,Pack 12 un. Leche Colun Descremada Sin Lactosa 1 L,12.0,L,14400,14400,
+2026-12-08,Jumbo,137434,,Pack 6 un. Leche Semidescremada Soprole con Avena 200 ml,1.2,L,3890,3890,
+2026-12-08,Jumbo,154039,,Leche Loncoleche Full Pro Cappuccino 250 ml,0.25,L,1550,1550,
+2026-12-08,Jumbo,20461,,Leche Colun Semidescremada Manjar 1 L,1.0,L,1690,1690,
+2026-12-08,Jumbo,123727,,Leche en Polvo Nido Etapa 5+ 700 g,0.7,kg,10390,10390,
+2026-12-08,Jumbo,6811,,Leche Loncoleche Sin Lactosa Vainilla 1 L,1.0,L,2390,2390,
+2026-12-08,Jumbo,142236,,Pack 6 un. Leche Surlat Descremada Sin Lactosa 200 ml,1.2,L,3450,3450,
+2026-12-08,Jumbo,170107,,Pack 6 un. Leche Loncoleche Extra Proteína 200 ml,1.2,L,3550,3550,
+2026-12-08,Jumbo,147176,,Leche Soprole Semidescremada Natural 200 ml,0.2,L,640,640,
+2026-12-08,Jumbo,72985,,Pack 6 un. Leche Soprole Proteína Chocolate 200 ml,1.2,L,3720,3720,
+2026-12-08,Jumbo,6648,,Crema de Leche Soprole Natural Larga Vida 200 g.,0.2,kg,1290,1290,
+2026-12-08,Jumbo,168645,,Leche Soprole Avena con Manzana 200 ml,0.2,L,650,650,
+2026-12-08,Jumbo,44071,,Pack 12 un. Leche Soprole Semidescremada Chocolate Requetepatitas 1 L,12.0,L,23390,23390,
+2026-12-08,Jumbo,97698,,Pack 6 un. Leche Soprole Entera Natural 200 ml,1.2,L,3750,3750,
+2026-12-08,Jumbo,113900,,Leche en Polvo Nido Buen Día Semidescremada 700 g,0.7,kg,6950,6950,
+2026-12-08,Jumbo,56697,,Pack 6 un. Leche Soprole Semidescremada Frutilla 200 ml,1.2,L,3750,3750,
+2026-12-08,Jumbo,44028,,Pack 12 un. Leche Soprole Semidescremada Chocolate 1 L,12.0,L,23390,23390,
+2026-12-08,Jumbo,6813,,Leche Loncoleche Semidescremada Sin Lactosa Chocolate 1 L,1.0,L,2390,2390,
+2026-12-08,Jumbo,82517,,Pack 12 un. Leche Colun Entera Sin Lactosa 1 L,12.0,L,14400,14400,
+2026-12-08,Jumbo,53058,,Pack 6 un. Leche Colun Manjar 200 ml,1.2,L,3950,3950,
+2026-12-08,Jumbo,6831,,Leche Soprole Semidescremada Frutilla 1 L,1.0,L,1950,1950,
+2026-12-08,Jumbo,56710,,Pack 12 un. Leche Colun Semidescremada Chocolate Receta Original 1 L,12.0,L,20280,20280,
+2026-12-08,Jumbo,169607,,Leche Soprole Sin Lactosa Plátano 200 ml,0.2,L,690,690,
+2026-12-08,Jumbo,169274,,Leche Entera +20% Proteína Surlat 1 L,1.0,L,1450,1450,
+2026-12-08,Jumbo,132695,,Pack 6 un. Leche Soprole Proteína Vainilla 200 ml,1.2,L,3720,3720,
+2026-12-08,Jumbo,56800,,Crema de Leche Loncoleche Light 200 ml,0.2,L,1470,1470,
+2026-12-08,Jumbo,89572,,Leche en Polvo Colun Entera 900 g,0.9,kg,9190,9190,
+2026-12-08,Jumbo,125605,,Pack 6 un. Leche Surlat Entera Sin Lactosa 1 L,6.0,L,8640,8640,
+2026-12-08,Jumbo,6832,,Leche Soprole Sin Lactosa Chocolate 1 L,1.0,L,2250,2250,
+2026-12-08,Jumbo,45790,,Leche Colun Capuccino Sin Lactosa 330 cc,0.33,L,1190,1190,
+2026-12-08,Jumbo,6743,,Leche en Polvo Svelty Move+ Descremada 800 g,0.8,kg,8150,8150,
+2026-12-08,Jumbo,82516,,Pack 12 un. Leche Colun Semidescremada Sin Lactosa 1 L,12.0,L,14400,14400,
+2026-12-08,Jumbo,134760,,Pack 12 un. Leche Surlat Semidescremada 1 L,12.0,L,12840,12840,
+2026-12-08,Jumbo,168646,,Leche Soprole Avena con Manzana 1 L,1.0,L,1750,1750,
+2026-12-08,Jumbo,144538,,Pack 12 un. Leche Soprole Semidescremada Sin Lactosa 1 L,12.0,L,15000,15000,
+2026-12-08,Jumbo,56677,,Pack 12 un. Leche Loncoleche Semidescremada Sin Lactosa 1 L,12.0,L,15600,15600,
+2026-12-08,Jumbo,134639,,Crema de Leche Light 200 g,0.2,kg,1000,1000,
+2026-12-08,Jumbo,131304,,Pack 6 un. Leche Soprole Sin Lactosa Zerolacto Frutilla 200 ml,1.2,L,3750,3750,
+2026-12-08,Jumbo,147179,,Leche Soprole Sin Lactosa Zerolacto Frutilla 1 L,1.0,L,2250,2250,
+2026-12-08,Jumbo,6625,,Crema de Leche Colun 200 ml,0.2,L,1250,1250,
+2026-12-08,Jumbo,44073,,Pack 12 un. Leche Soprole Semidescremada Frutilla 1 L,12.0,L,23390,23390,
+2026-12-08,Jumbo,44072,,Pack 6 un. Leche Soprole Semidescremada Chocolate Requetepatitas 200 ml,1.2,L,3890,3890,
+2026-12-08,Jumbo,164380,,Leche Surlat Whey Protein Natural Descremada 1 L,1.0,L,2690,2690,
+2026-12-08,Jumbo,8729,,Leche en Polvo Calo Entera 850 g,0.85,kg,7690,7690,
+2026-12-08,Jumbo,167791,,Leche en Polvo Nido 5+ 800 g,0.8,kg,9690,9690,
+2026-12-08,Jumbo,88332,,Leche en Polvo Loncoleche Proteína Semidescremada 550 g,0.55,kg,9990,9990,
+2026-12-08,Jumbo,113919,,Leche en Polvo Nido Entera 800 g,0.8,kg,10290,10290,
+2026-12-08,Jumbo,97649,,Leche Condensada Doypack 200 g,0.2,kg,1390,1390,
+2026-12-08,Jumbo,156698,,Leche Descremada Surlat Whey Protein Chocolate 1 L,1.0,L,2690,2690,
+2026-12-08,Jumbo,144537,,Pack 12 un. Leche Soprole Descremada Sin Lactosa 1 L,12.0,L,15000,15000,
+2026-12-08,Jumbo,127058,,Bebida Láctea Milo Sin Lactosa Chocolate 200 ml,0.2,L,740,740,
+2026-12-08,Jumbo,122904,,Leche Evaporada Loncoleche 200 ml,0.2,L,1050,1050,
+2026-12-08,Jumbo,136024,,Leche Condensada Nestlé Clásica Doypack 180 g,0.18,kg,1490,1490,
+2026-12-08,Jumbo,137438,,Leche Semidescremada Soprole con Avena 200 ml,0.2,L,650,650,
+2026-12-08,Jumbo,93754,,Leche en Polvo Colun Descremada 350 g,0.35,kg,4030,4030,
+2026-12-08,Jumbo,63066,,Pack 12 un. Leche Loncoleche Extra Proteína 1 L,12.0,L,31920,31920,
+2026-12-08,Jumbo,16499,,Leche en Polvo Colun Entera 1440 g,1.44,kg,14990,14990,
+2026-12-08,Jumbo,134754,,Pack 12 un. Leche Surlat Descremada 1 L,12.0,L,12840,12840,
+2026-12-08,Jumbo,56705,,Pack 12 un. Leche Colun Vainilla 1 L,12.0,L,20280,20280,
+2026-12-08,Jumbo,45791,,Leche Colun Capuccino Light Sin Lactosa 330 cc,0.33,L,1190,1190,
+2026-12-08,Jumbo,143186,,Leche en Polvo Soprole Entera 800 g,0.8,kg,7490,7490,
+2026-12-08,Jumbo,45789,,Leche Colun Café Caramelo Light Sin Lactosa 330 cc,0.33,L,1190,1190,
+2026-12-08,Jumbo,148733,,Crema de Leche Loncoleche 250 g,0.25,kg,1550,1550,
+2026-12-08,Jumbo,1574,,Arroz Grado 1 Banquete Premium Grano Largo y Ancho 1 kg,1.0,kg,1790,1790,
+2026-12-08,Jumbo,1621,,Arroz Grado 1 Tucapel Gran Selección Grano Largo y Ancho 1 kg,1.0,kg,2390,2390,
+2026-12-08,Jumbo,97942,,Arroz Grado 1 Cuisine & Co Grano Largo y Delgado 1 kg,1.0,kg,1550,1550,
+2026-12-08,Jumbo,92628,,Arroz Grado 2 Cuisine & Co Largo y Delgado 1 kg,1.0,kg,1430,1430,
+2026-12-08,Jumbo,1626,,Arroz Grado 2 Tucapel Blue Grano Largo y Delgado 1 kg,1.0,kg,1890,1890,
+2026-12-08,Jumbo,1628,,Arroz Grado 2 Tucapel Gran Selección Grano Largo y Ancho 1 kg,1.0,kg,2130,2130,
+2026-12-08,Jumbo,1622,,Arroz Grado 1 Tucapel Pregraneado Grano Largo 1 kg,1.0,kg,2630,2630,
+2026-12-08,Jumbo,1575,,Arroz Grado 1 Banquete Premium Grano Largo 2 kg,2.0,kg,4730,4730,
+2026-12-08,Jumbo,122390,,Arroz Basmati Tucapel 400 g,0.4,kg,2670,2670,
+2026-12-08,Jumbo,44534,,Arroz Grado 1 Tucapel Grano Largo Delgado 1 kg,1.0,kg,1950,1950,
+2026-12-08,Jumbo,147530,,Arroz Basmati Cuisine & Co 400 g,0.4,kg,1590,1590,
+2026-12-08,Jumbo,1573,,Arroz Grado 1 Banquete Grano Largo Pregraneado 1 kg,1.0,kg,2290,2290,
+2026-12-08,Jumbo,1623,,Arroz Grado 1 Tucapel Grano Largo y Ancho 3 kg,3.0,kg,7790,7790,
+2026-12-08,Jumbo,1576,,Arroz Grado 2 Banquete Premium Grano Largo y Ancho 1 kg,1.0,kg,2330,2330,
+2026-12-08,Jumbo,1629,,Arroz Grado 2 Tucapel Grano Largo y Ancho Graneado 1 kg,1.0,kg,2130,2130,
+2026-12-08,Jumbo,111151,,Arroz Pregraneado Cuisine & Co 1 kg,1.0,kg,1890,1890,
+2026-12-08,Jumbo,122560,,Arroz Risotto Tucapel Italiano 400 g,0.4,kg,2330,2330,
+2026-12-08,Jumbo,105304,,Arroz Integral Grado 1 Cuisine & Co Largo y Ancho 1 kg,1.0,kg,1890,1890,
+2026-12-08,Jumbo,1634,,Arroz Especial Yang's Brand Aroma Jazmín 1 kg,1.0,kg,4480,4480,
+2026-12-08,Jumbo,1577,,Arroz Integral Banquete Multigrano 400 g,0.4,kg,1340,1340,
+2026-12-08,Jumbo,1631,,Arroz Grado 1 Tucapel Integral 1 kg,1.0,kg,2890,2890,
+2026-12-08,Jumbo,16110,,Arroz Especial Tucapel Grado 1 Paella Grano Corto 1 kg,1.0,kg,3530,3530,
+2026-12-08,Jumbo,43165,,Arroz Grado 2 Tucapel Grano Largo 3 kg,3.0,kg,6450,6450,
+2026-12-08,Jumbo,159836,,Arroz Basmati Doypack 1000 g,1.0,kg,5860,5860,
+2026-12-08,Jumbo,1617,,Arroz Risotto Tucapel Italiano 1 kg,1.0,kg,4390,4390,
+2026-12-08,Jumbo,16095,,Arroz Especial Tucapel Grado 1 para Sushi 400 g,0.4,kg,3330,3330,
+2026-12-08,Jumbo,151454,,Risotto Queso Cuisine & Co 175 g,0.175,kg,1790,1790,
+2026-12-08,Jumbo,159834,,Arroz Basmati Doypack 500 g,0.5,kg,3490,3490,
+2026-12-08,Jumbo,151453,,Risotto Champinón Cuisine & Co 175 g,0.175,kg,1790,1790,
+2026-12-08,Jumbo,16738,,Arroz Grado 1 Taj Mahal Basmati Grano Largo 1 kg,1.0,kg,6070,6070,
+2026-12-08,Jumbo,4290,,Harina de Arroz Tucapel 500 g,0.5,kg,1280,1280,
+2026-12-08,Jumbo,151455,,Risotto Espárragos Cuisine & Co 175 g,0.175,kg,1790,1790,
+2026-12-08,Jumbo,131440,,Puffs Kuna Foods Manzana Arándano 10 g,0.01,kg,990,990,
+2026-12-08,Jumbo,131447,,Puffs Kuna Foods Frutilla Betarraga 10 g,0.01,kg,990,990,
+2026-12-08,Jumbo,124131,,Puffs Kuna Foods Manzana Arándano 50 g,0.05,kg,3890,3890,
+2026-12-08,Jumbo,124133,,Puffs Kuna Foods Plátano Zapallo 50 g,0.05,kg,3790,3790,
+2026-12-08,Jumbo,46381,,Cereal Infantil Nestum Arroz 250 g,0.25,kg,2950,2950,
+2026-12-08,Jumbo,124127,,Puffs Kuna Foods Plátano Zapallo 10 g,0.01,kg,990,990,
+2026-12-08,Jumbo,124121,,Puffs Kuna Foods Frutilla Betarraga 50 g,0.05,kg,3850,3850,
+2026-12-08,Jumbo,138138,,Puffs Kuna Foods Pera Espinaca Individual 10 g,0.01,kg,990,990,
+2026-12-08,Jumbo,4063,,Galletas McKay Criollitas 100 g,0.1,kg,1000,1000,
+2026-12-08,Jumbo,165898,,Galletas Dulces Oreo Rollo Sabor Frutilla 108 g,0.108,kg,900,900,
+2026-12-08,Jumbo,150646,,Pack 2 un. Galleta Tritón Sabor Vainilla 95 g,0.19,kg,1000,1000,
+2026-12-08,Jumbo,3949,,Galletas Obsesión Clásica 85 g,0.085,kg,1000,1000,
+2026-12-08,Jumbo,4085,,Galletas Oblea Alteza Bocado 140 g,0.14,kg,1550,1550,
+2026-12-08,Jumbo,148185,,Galleta McKay Museo 150 g,0.15,kg,1000,1000,
+2026-12-08,Jumbo,153706,,Galletas Oblea Alteza Choco Vainilla 140 g,0.14,kg,1550,1550,
+2026-12-08,Jumbo,4087,,Galletas Oblea Alteza Helado 140 g,0.14,kg,1550,1550,
+2026-12-08,Jumbo,4078,,Galletas Bañada Morocha 50 g,0.05,kg,450,450,
+2026-12-08,Jumbo,3961,,Galletas Gretel Chocolate 85 g,0.085,kg,1190,1190,
+2026-12-08,Jumbo,4074,,Galletas Chips Kuky Mini 40 g,0.04,kg,450,450,
+2026-12-08,Jumbo,118265,,Galletas de Navidad Costa 180 g,0.18,kg,1490,1490,
+2026-12-08,Jumbo,3936,,Galletas Donuts Orange Bitter 100 g,0.1,kg,1100,1100,
+2026-12-08,Jumbo,148184,,Galletas McKay Museo Retro 35 g,0.035,kg,380,380,
+2026-12-08,Jumbo,134522,,Galleta Mini Ecovida Chip Chocolate Sin Azúcar 30 g,0.03,kg,425,425,
+2026-12-08,Jumbo,73027,,Galletas Mini Donuts 40 g,0.04,kg,450,450,
+2026-12-08,Jumbo,119729,,Galletas Mini Mantequilla 35 g,0.035,kg,340,340,
+2026-12-08,Jumbo,4084,,Galletas Oblea Alteza Frutilla 140 g,0.14,kg,1550,1550,
+2026-12-08,Jumbo,3892,,Galletas Mini Conquista 35 g,0.035,kg,280,280,
+2026-12-08,Jumbo,146350,,Galletas Nik Chirimoya 71 g,0.071,kg,560,560,
+2026-12-08,Jumbo,3932,,Galletas Mantequilla 140 g,0.14,kg,900,900,
+2026-12-08,Jumbo,115865,,Galletas Oreo Rollo Sabor Cookies & Cream 108 g,0.108,kg,900,900,
+2026-12-08,Jumbo,3962,,Galletas Gretel Yogurt Frutilla 85 g,0.085,kg,1190,1190,
+2026-12-08,Jumbo,150647,,Pack 2 un. Galleta Tritón Sabor Chocolate 95 g,0.19,kg,1000,1000,
+2026-12-08,Jumbo,149000,,Galleta Milka Bis Bañada con Chocolate 105.6 g 16 un.,1.6896,kg,1690,1690,
+2026-12-08,Jumbo,3933,,Galletas Vino 160 g,0.16,kg,890,890,
+2026-12-08,Jumbo,4036,,Galletas Surtidas 400 g,0.4,kg,2650,2650,
+2026-12-08,Jumbo,122289,,Galletas Conquista Palmeritas 139 g,0.139,kg,910,910,
+2026-12-08,Jumbo,3929,,Galletas Costa Chocolate 140 g,0.14,kg,900,900,
+2026-12-08,Jumbo,171997,,Galletas de Navidad McKay Dulces con Mostacillas de Colores 120 g,0.12,kg,1000,1000,
+2026-12-08,Jumbo,4132,,Galletas Obsesión Menta 85 g,0.085,kg,1000,1000,
+2026-12-08,Jumbo,123103,,Galletas Maná Vainilla Tripack 408 g,0.408,kg,2850,2850,
+2026-12-08,Jumbo,134509,,Galletas Mini Ecovida Coco Sin Gluten 30 g,0.03,kg,425,425,
+2026-12-08,Jumbo,3931,,Galletas Costa Coco 125 g,0.125,kg,900,900,
+2026-12-08,Jumbo,164133,,Galletas Dulces Chips Ahoy 222 g,0.222,kg,1990,1990,
+2026-12-08,Jumbo,137474,,Galletas Wafers Cuisine & Co Vainilla 150 g,0.15,kg,1390,1390,
+2026-12-08,Jumbo,153251,,Galleta Triton Sabor Chocowhite 116 g,0.116,kg,850,850,
+2026-12-08,Jumbo,106292,,Galleta Rellena Chokita Bañada Chocolate 300 g 10 un.,3.0,kg,4670,4670,
+2026-12-08,Jumbo,80086,,Galletas Bañadas Super 8 - 232 g,0.232,kg,3930,3930,
+2026-12-08,Jumbo,144627,,Galletas Wafers Salted Caramel 150 g,0.15,kg,1390,1390,
+2026-12-08,Jumbo,144626,,Galletas Sin Azúcar Rellenas de Chocolate Elgorriaga 180 g,0.18,kg,2390,2390,
+2026-12-08,Jumbo,111281,,Galletas Caramel 150 g,0.15,kg,900,900,
+2026-12-08,Jumbo,74950,,Galletas Grill Clásica 140 g,0.14,kg,1790,1790,
+2026-12-08,Jumbo,122295,,Galletas Arcor Surtido 400 g,0.4,kg,2890,2890,
+2026-12-08,Jumbo,3927,,Galletas Champaña 140 g,0.14,kg,1900,1900,
+2026-12-08,Jumbo,3950,,Galletas Obsesión Maní 85 g,0.085,kg,1000,1000,
+2026-12-08,Jumbo,4062,,Galletas Chips Kuky Chocolate 120 g,0.12,kg,1250,1250,
+2026-12-08,Jumbo,144135,,Galletas Sin Azúcar Rellenas de Limón Elgorriaga 180 g,0.18,kg,2390,2390,
+2026-12-08,Jumbo,97898,,Galletas de Maíz Salmas Horneadas 216 g,0.216,kg,3090,3090,
+2026-12-08,Jumbo,168874,,Galleta Nik Chocolate 71 g,0.071,kg,580,580,
+2026-12-08,Jumbo,165714,,Galleta Bekys Almendra Caramelo y Chocolate 100 g,0.1,kg,4941,4941,
+2026-12-08,Jumbo,141153,,Galletas Triton Mini Chocolate 40 g,0.04,kg,490,490,
+2026-12-08,Jumbo,4041,,Galletas Jules Destrooper Mantequilla 100 g,0.1,kg,4490,4490,
+2026-12-08,Jumbo,82599,,Papas Fritas Lay's Stax Crema y Cebolla 134 g,0.134,kg,1590,1590,
+2026-12-08,Jumbo,126312,,Marshmallows Malva Choc Bañado Chocolate 196 g,0.196,kg,2750,2750,
+2026-12-08,Jumbo,169384,,Galleta de Arroz Mizos Choc Avellana 25 g,0.025,kg,580,580,
+2026-12-08,Jumbo,62150,,Galletas de Navidad Lambertz Schoko-Pfeffernüsse 200 g,0.2,kg,2590,2590,
+2026-12-08,Jumbo,142327,,Galletas Lambertz Lebkuchen Chocolate Blanco 250 g,0.25,kg,5790,5790,
+2026-12-08,Jumbo,149097,,Galletas Club Social Sabor Queso Pack 9 un. x 24 g,0.216,kg,1860,1860,
+2026-12-08,Jumbo,142824,,Galletas Cracker Cuisine & Co Unitaria 85 g,0.085,kg,420,420,
+2026-12-08,Jumbo,153346,,Galletas Dos en Uno Rigochoc Blanco/Negro 113 g,0.113,kg,1450,1450,
+2026-12-08,Jumbo,92857,,Galletas de Arroz Mizos Chocolate Naranja Familiar 150 g,0.15,kg,3890,3890,
+2026-12-08,Jumbo,146204,,Gretel Pie de Limón 85 g,0.085,kg,1190,1190,
+2026-12-08,Jumbo,97851,,Galletas María Gullón Sin Azúcar Dulces Secas 400 g,0.4,kg,4170,4170,
+2026-12-08,Jumbo,146205,,Crackelet Envases Individuales 137 g,0.137,kg,1100,1100,
+2026-12-08,Jumbo,171780,,Galleta Nestlé Chocobiscuit Leche 78 g,0.078,kg,1890,1890,
+2026-12-08,Jumbo,95566,,Galletas Poppies Pop'N Chocolate 125 g,0.125,kg,2790,2790,
+2026-12-08,Jumbo,4025,,Galletas Gullón Sándwich de Chocolate Sin Azúcar 250 g,0.25,kg,3930,3930,
+2026-12-08,Jumbo,169139,,Pasta de Galleta Creamy Cuisine & Co 400 g,0.4,kg,4990,4990,
+2026-12-08,Jumbo,47972,,Galletas Kelsen Ripensa Travel 454 g,0.454,kg,6690,6690,
+2026-12-08,Jumbo,169931,,Galleta Chips Ahoy Slug CL 111 g,0.111,kg,1100,1100,
+2026-12-08,Jumbo,4040,,Galletas Jules Destrooper Almendra 100 g,0.1,kg,4250,4250,
+2026-12-08,Jumbo,171718,,Galleta Choco Naranja Tika Mini Rice 22 g,0.022,kg,590,590,
+2026-12-08,Jumbo,26892,,Galletas Gullón Sándwich Yogurt 220 g,0.22,kg,3950,3950,
+2026-12-08,Jumbo,138692,,Galletas Ecovida Biscuits Chip Chocolate Blanco Sin Azúcar 145G,0.145,kg,1500,1500,
+2026-12-08,Jumbo,19251,,Galletas Biscoff Lotus Caramelo 124 g,0.124,kg,3290,3290,
