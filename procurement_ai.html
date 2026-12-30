@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProcuraAI — Plataforma de Compras</title>
+<style>
+:root{
+  --navy:#051c2c; --navy2:#0a2e44; --blue:#2251ff; --cyan:#00a9f4; --teal:#00b8a2;
+  --bg:#f4f6f8; --card:#ffffff; --ink:#051c2c; --muted:#5b6a75; --line:#e1e7ec;
+  --good:#00b8a2; --bad:#e5546c; --warn:#f5a623; --purple:#7b61ff;
+  --c1:#051c2c; --c2:#2251ff; --c3:#00a9f4; --c4:#00b8a2; --c5:#f5a623; --c6:#7b61ff; --c7:#e5546c;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Helvetica Neue',Arial,sans-serif}
+body{background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+header h1{font-size:20px;font-weight:600;display:flex;align-items:center;gap:9px}
+header h1 span{color:var(--cyan)}
+header .sub{font-size:12.5px;color:#9fb3c0;margin-top:4px;max-width:520px;line-height:1.5}
+.kpi-strip{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{background:var(--navy2);border-radius:8px;padding:9px 15px;min-width:124px}
+.kpi .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8fa5b3}
+.kpi .val{font-size:18px;font-weight:700;margin-top:2px}
+.kpi .val.good{color:var(--teal)} .kpi .val.bad{color:#ff7d92} .kpi .val.warn{color:#ffc760}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:0 32px;display:flex;gap:2px;overflow-x:auto;position:sticky;top:0;z-index:20}
+nav button{background:none;border:none;padding:13px 15px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button.active{color:var(--blue);border-bottom-color:var(--blue)}
+main{padding:24px 32px 60px;max-width:1400px;margin:0 auto}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:700;margin-bottom:4px}
+.card .hint{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:8px 10px;background:var(--navy);color:#fff;font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap;position:sticky;top:0}
+th:hover{background:var(--navy2)}
+td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:#eef2f6}
+tbody tr:hover{background:#f7fafc}
+tbody tr.clk{cursor:pointer}
+.scroll{overflow-x:auto}
+.scrollY{max-height:460px;overflow:auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700}
+.pill.good{background:#d9f4ef;color:#00806f}.pill.bad{background:#fde3e8;color:#c73050}
+.pill.warn{background:#fdf0d8;color:#b57900}.pill.info{background:#dbf0fd;color:#0071a8}
+.pill.n{background:#eef2f6;color:#5b6a75}
+.btn{background:var(--blue);color:#fff;border:none;border-radius:7px;padding:9px 17px;font-size:13px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.field{margin-bottom:11px}
+.field label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px;gap:8px}
+.field label .v{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+.field input[type=range]{width:100%;accent-color:var(--blue)}
+.field select,.field input[type=number],.field input[type=text]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;background:#fff}
+.field .why{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.filters .field{margin-bottom:0;min-width:170px}
+svg text{font-family:'Helvetica Neue',Arial,sans-serif}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.callout{border-left:4px solid var(--cyan);background:#eef7fd;padding:11px 15px;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.6;margin-bottom:14px}
+.callout.warn{border-left-color:var(--warn);background:#fdf7e9}
+.callout.good{border-left-color:var(--teal);background:#e9f8f5}
+.hero{background:linear-gradient(120deg,var(--navy),#123a56);color:#fff;border-radius:12px;padding:26px 30px;margin-bottom:18px}
+.hero h2{font-size:19px;margin-bottom:8px}
+.hero p{font-size:13px;color:#c3d2dc;line-height:1.65;max-width:860px}
+.bignum{font-size:28px;font-weight:800;line-height:1.1}
+.bignum small{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:5px}
+.tiny{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+h3.sec{font-size:14px;margin:22px 0 10px;border-bottom:2px solid var(--navy);padding-bottom:6px}
+ul.bul{margin:8px 0 8px 20px}ul.bul li{font-size:12.5px;line-height:1.6;margin-bottom:5px;color:var(--muted)}
+ul.bul li b{color:var(--ink)}
+/* agentes */
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:14px}
+.agent{border:1px solid var(--line);border-radius:11px;padding:15px 17px;background:#fff;transition:.15s;border-top:4px solid var(--line)}
+.agent.live{border-top-color:var(--teal);cursor:pointer}
+.agent.live:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(5,28,44,.09);border-color:var(--blue)}
+.agent.soon{opacity:.72;border-top-color:#c9d3db}
+.agent h4{font-size:13.5px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.agent .st{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:20px}
+.agent .st.on{background:#d9f4ef;color:#00806f}.agent .st.off{background:#eef2f6;color:#7d8b96}
+.agent ul{margin:0 0 0 16px}
+.agent li{font-size:11.5px;color:var(--muted);line-height:1.55}
+.orq{background:linear-gradient(120deg,#0a2e44,#12496b);color:#fff;border-radius:11px;padding:18px 22px;margin-bottom:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.orq .ic{font-size:34px}
+.orq h3{font-size:16px;margin-bottom:5px}
+.orq p{font-size:12.5px;color:#bdd0dc;line-height:1.6;max-width:760px}
+/* fases */
+.phase{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:12px;background:#fff}
+.phase.done{border-left-color:var(--teal);background:#f5fbfa}
+.phase h4{font-size:13.5px;margin-bottom:6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.phase h4 .tag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.phase p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.opp{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 9px 9px 0;padding:12px 15px;margin-bottom:10px;background:#fff}
+.opp h4{font-size:13px;margin-bottom:5px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.opp h4 .imp{color:var(--teal);font-weight:800;white-space:nowrap}
+.opp p{font-size:12px;color:var(--muted);line-height:1.55}
+.opp .meta{font-size:11px;margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+.bar-mini{height:7px;background:#eef2f6;border-radius:4px;overflow:hidden;min-width:70px}
+.bar-mini i{display:block;height:100%;background:var(--blue)}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:10px}
+.crumb b{color:var(--blue);cursor:pointer}
+.biblio li{font-size:12.5px;line-height:1.65;margin-bottom:9px}
+.biblio a{color:var(--blue)}
+@media(max-width:760px){main,header,nav{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🍫 Procura<span>AI</span> — Plataforma de Compras</h1>
+    <div class="sub">Chocolates Andina S.A. · Gasto externo consolidado, categorizado y accionable. Datos ilustrativos (24 meses, 3 plantas).</div>
+  </div>
+  <div class="kpi-strip" id="hdrKpis"></div>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+
+<!-- ============ HUB ============ -->
+<section class="tab active" id="t-hub">
+  <div class="orq">
+    <div class="ic">🧠</div>
+    <div>
+      <h3>Orquestador ProcuraAI</h3>
+      <p>Un solo punto de entrada al gasto de la compañía. El orquestador reparte cada pregunta al subagente que corresponde: cuánto gasto y en qué (Spend Intelligence), a qué precio unitario y cómo evolucionó (Price &amp; PPV), qué debería costar (Clean Sheet), qué consolido (Long Tail), y qué hago mañana (Pipeline de oportunidades). Los agentes de la Fase 2 en adelante aparecen abajo en gris.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Estado hoy — Fases 1 y 2 operativas.</b> El motor lee <span id="hubRows"></span> líneas de compra de 24 meses, las clasifica en 4 niveles L1 / 55 categorías L2, calcula precio unitario por material, planta y proveedor, levanta un pipeline de oportunidades cuantificadas, y desde ahí arma la licitación: pliego, evaluación de ofertas a TCO, escenarios de adjudicación y subasta inversa. Lo que falta está diseñado y en cola (ver <b>Roadmap</b>).
+  </div>
+
+  <h3 class="sec">Subagentes</h3>
+  <div class="agents" id="agentGrid"></div>
+
+  <h3 class="sec">Roadmap de construcción</h3>
+  <div id="roadmap"></div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="tab" id="t-dash">
+  <div class="grid g4" id="dashTiles" style="margin-bottom:16px"></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>¿En qué se va el dinero?</h2>
+      <p class="hint">Gasto de los últimos 12 meses por nivel 1. La barra de abajo abre el detalle de categorías dentro de cada bloque.</p>
+      <div id="chWfL1"></div>
+    </div>
+    <div class="card">
+      <h2>Mapa de gasto por categoría (treemap)</h2>
+      <p class="hint">Cada rectángulo es una categoría L2; el área es el gasto anual. El color marca el nivel 1.</p>
+      <div id="chTree"></div>
+      <div class="legend" id="treeLeg"></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Evolución mensual del gasto</h2>
+      <p class="hint">24 meses. La línea gruesa es el total; el área muestra directos vs. resto.</p>
+      <div id="chTrend"></div>
+    </div>
+    <div class="card">
+      <h2>Concentración de proveedores (Pareto)</h2>
+      <p class="hint">Top 15 proveedores por gasto y curva acumulada sobre el total de <span id="nSupTxt"></span> proveedores activos.</p>
+      <div id="chPareto"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Matriz de Kraljic — dónde poner la energía</h2>
+    <p class="hint">Eje X: impacto en el resultado (gasto anual). Eje Y: riesgo/complejidad de suministro (concentración de oferta, criticidad, volatilidad de precio). El tamaño de la burbuja es el gasto. Estratégicos y cuellos de botella se gestionan con relación y contratos largos; apalancados con competencia y subasta; rutinarios con automatización y catálogo.</p>
+    <div id="chKraljic"></div>
+  </div>
+</section>
+
+<!-- ============ CUBO ============ -->
+<section class="tab" id="t-cubo">
+  <div class="card">
+    <h2>Cubo de gasto</h2>
+    <p class="hint">Filtra y navega. Haz clic en una fila para bajar un nivel: Nivel 1 → Categoría → Proveedor → Documentos.</p>
+    <div class="filters" style="margin-bottom:14px">
+      <div class="field"><label>Período</label><select id="fPer"><option value="12">Últimos 12 meses</option><option value="24">Últimos 24 meses</option><option value="prior">12 meses anteriores</option></select></div>
+      <div class="field"><label>Planta / unidad</label><select id="fPlanta"></select></div>
+      <div class="field"><label>Nivel 1</label><select id="fL1"></select></div>
+      <div class="field"><label>Contrato</label><select id="fCtr"><option value="">Todos</option><option value="1">Bajo contrato</option><option value="0">Fuera de contrato</option></select></div>
+      <div class="field"><label>Buscar proveedor / material</label><input type="text" id="fTxt" placeholder="ej: cacao, Barry, film"></div>
+      <div><button class="btn ghost sm" id="btnReset">Limpiar</button></div>
+    </div>
+    <div class="crumb" id="crumb"></div>
+    <div class="scroll"><div id="cuboTable"></div></div>
+    <div class="tiny" id="cuboFoot"></div>
+  </div>
+</section>
+
+<!-- ============ PRECIO ============ -->
+<section class="tab" id="t-precio">
+  <div class="card">
+    <h2>¿Pagué más caro o compré más? — Descomposición precio / volumen</h2>
+    <p class="hint">Comparación de los últimos 12 meses contra los 12 anteriores. Efecto precio = (P₁−P₀)×Q₁. Efecto volumen = (Q₁−Q₀)×P₀. La suma reconstruye exactamente la variación de gasto.</p>
+    <div id="chPVM"></div>
+    <div class="scroll" style="margin-top:16px"><div id="pvmTable"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Precio unitario y dispersión — el mismo material a distintos precios</h2>
+    <p class="hint">Para cada material comprado por más de un proveedor o planta: precio mínimo, percentil 25, promedio ponderado y máximo pagado en los últimos 12 meses. La brecha entre el <b>promedio ponderado</b> y el <b>P25</b> es dinero sobre la mesa: es lo que costaría comprar todo al precio del cuartil bueno (<i>best-of-best</i>).</p>
+    <div class="filters" style="margin-bottom:12px">
+      <div class="field"><label>Ordenar por</label><select id="dispSort"><option value="gap">Brecha USD (mayor primero)</option><option value="pct">Brecha % (mayor primero)</option><option value="spend">Gasto</option></select></div>
+      <div class="field"><label>Nivel 1</label><select id="dispL1"></select></div>
+    </div>
+    <div id="chDisp"></div>
+    <div class="scroll" style="margin-top:14px"><div id="dispTable"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Evolución del precio unitario vs. índice de mercado</h2>
+    <p class="hint">Índice base 100. Si tu precio sube más rápido que el insumo de referencia, la fórmula de indexación del contrato te está jugando en contra: eso es una renegociación, no un ahorro de compra.</p>
+    <div class="field" style="max-width:340px"><label>Categoría</label><select id="idxCat"></select></div>
+    <div id="chIdx"></div>
+  </div>
+</section>
+
+<!-- ============ LONG TAIL ============ -->
+<section class="tab" id="t-tail">
+  <div class="grid g4" id="tailTiles" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>La cola larga del gasto</h2>
+    <p class="hint">Proveedores ordenados por gasto anual. La cola son los proveedores que en conjunto explican el último 20% del gasto pero la mayor parte del trabajo administrativo. No se negocian uno a uno: se atacan con catálogo, marketplace, tarjeta de compra y agregación por categoría.</p>
+    <div id="chTail"></div>
+    <div class="scroll scrollY" style="margin-top:14px"><div id="tailTable"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Fragmentación por categoría — candidatos a consolidación</h2>
+    <p class="hint">Número de proveedores por categoría y concentración (HHI). Categorías con muchos proveedores y baja concentración son las de mayor retorno al consolidar: menos interlocutores, más volumen por proveedor, mejor precio. El ahorro estimado usa la brecha contra el precio del cuartil bueno, capturada parcialmente.</p>
+    <div id="chFrag"></div>
+    <div class="scroll" style="margin-top:14px"><div id="fragTable"></div></div>
+  </div>
+</section>
+
+<!-- ============ CLEAN SHEET ============ -->
+<section class="tab" id="t-clean">
+  <div class="callout">
+    <b>Qué es un clean sheet.</b> En vez de partir del precio que te cotiza el proveedor y pedirle un descuento, se reconstruye desde cero cuánto <i>debería</i> costar producir y entregar ese material: materia prima, mano de obra, energía, merma, conversión, gastos generales, flete y un margen razonable. La conversación deja de ser "bájame un 5%" y pasa a ser "según mi modelo tu costo de conversión es X, ¿en qué me equivoco?".
+  </div>
+
+  <div class="filters" style="margin-bottom:14px">
+    <div class="field" style="max-width:420px"><label>Modelo</label><select id="csSel"></select></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Drivers del modelo</h2>
+      <p class="hint" id="csHint"></p>
+      <div id="csInputs"></div>
+      <button class="btn ghost sm" id="csReset" style="margin-top:6px">Restaurar supuestos base</button>
+    </div>
+    <div class="card">
+      <h2>Construcción del should-cost</h2>
+      <p class="hint">Cada bloque suma sobre el anterior hasta llegar al precio que el proveedor debería poder ofrecer. La barra final es lo que estás pagando hoy.</p>
+      <div id="csChart"></div>
+    </div>
+  </div>
+
+  <div class="grid g3" id="csTiles"></div>
+
+  <div class="card">
+    <h2>Guion de negociación generado</h2>
+    <p class="hint">Argumentos ordenados de mayor a menor impacto, con el número que los sostiene.</p>
+    <div id="csScript"></div>
+  </div>
+</section>
+
+<!-- ============ OPORTUNIDADES ============ -->
+<section class="tab" id="t-opp">
+  <div class="hero">
+    <h2>Pipeline de ahorro identificado</h2>
+    <p>Todo lo que los agentes encontraron, cuantificado en USD por año y ordenado. Cada oportunidad nace de un cálculo concreto sobre las transacciones, no de un porcentaje de benchmark: brecha contra el cuartil bueno de precio, gasto fuera de contrato, fragmentación de proveedores, cola larga, brecha contra el clean sheet, plazos de pago e indexación.</p>
+  </div>
+
+  <div class="grid g4" id="oppTiles" style="margin-bottom:16px"></div>
+
+  <div class="card">
+    <h2>Del gasto actual al gasto objetivo</h2>
+    <p class="hint">Cascada por palanca sobre el gasto direccionable de los últimos 12 meses.</p>
+    <div id="chOppWf"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Impacto vs. facilidad</h2>
+      <p class="hint">Arriba a la derecha: mucho impacto y poca fricción — ahí parte la ola 1. El tamaño de la burbuja es el ahorro anual.</p>
+      <div id="chOppScatter"></div>
+    </div>
+    <div class="card">
+      <h2>Olas de implementación</h2>
+      <p class="hint">Secuencia sugerida según tiempo a impacto y dificultad.</p>
+      <div id="waves"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Detalle de oportunidades</h2>
+    <p class="hint">Ordenadas por ahorro anual. Cada una indica el agente responsable y el cálculo que la sostiene.</p>
+    <div class="filters" style="margin-bottom:12px">
+      <div class="field"><label>Palanca</label><select id="oppLever"></select></div>
+      <div class="field"><label>Dificultad</label><select id="oppDif"><option value="">Todas</option><option value="1">Baja</option><option value="2">Media</option><option value="3">Alta</option></select></div>
+    </div>
+    <div id="oppList"></div>
+  </div>
+</section>
+
+<!-- ============ SOURCING ============ -->
+<section class="tab" id="t-sourcing">
+  <div class="callout">
+    <b>De la oportunidad al contrato.</b> Las pestañas anteriores dicen <i>dónde</i> está el dinero. Esta dice <i>cómo</i> se captura: armar la licitación, comparar ofertas que no son comparables entre sí, decidir a quién adjudicar bajo restricciones reales, y cerrar el último tramo con una subasta inversa. Todo sobre la categoría que elijas.
+  </div>
+
+  <div class="card">
+    <div class="filters">
+      <div class="field" style="min-width:280px"><label>Categoría a licitar</label><select id="srcCat"></select></div>
+      <div class="field"><label>Lotes</label><select id="srcLotes"><option value="1">Lote único</option><option value="2">2 lotes</option><option value="3" selected>3 lotes (por planta)</option></select></div>
+      <div class="field"><label>Mínimo de proveedores adjudicados</label><select id="srcMinProv"><option value="1">1 — sin restricción</option><option value="2" selected>2 — dual sourcing</option><option value="3">3</option></select></div>
+      <div class="field"><label>Tope de share por proveedor</label><select id="srcCap"><option value="1">100%</option><option value="0.7" selected>70%</option><option value="0.5">50%</option></select></div>
+    </div>
+    <div class="grid g4" id="srcTiles" style="margin-top:16px"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Criterios de evaluación</h2>
+      <p class="hint">Los pesos que definas acá se usan de verdad: alimentan el score de cada oferta y el escenario de adjudicación por mejor evaluado. La suma se normaliza a 100%.</p>
+      <div id="srcPesos"></div>
+      <div class="callout" id="srcPesoNota" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>Pliego generado</h2>
+      <p class="hint">Alcance, estructura de lotes, a quién invitar y qué pedir. Listo para copiar al documento de licitación.</p>
+      <div id="srcPliego" style="font-size:12.5px;line-height:1.7"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ofertas recibidas</h2>
+    <p class="hint">Precios editables: cambia cualquier celda y todo el análisis se recalcula. El score combina precio y los criterios no-precio según los pesos de arriba. <b>TCO</b> incorpora el flete, el efecto del plazo de pago sobre el capital de trabajo y el costo de la merma declarada — que es lo que hace que la oferta más barata no siempre sea la mejor.</p>
+    <div class="scroll"><div id="srcTabla"></div></div>
+    <div class="legend"><span>▲ Incumbente</span><span>★ Challenger invitado</span><span>Editable: precio, capacidad, plazo de pago</span></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Escenarios de adjudicación</h2>
+      <p class="hint">El mismo set de ofertas repartido con cuatro lógicas distintas. La diferencia entre el primero y el último es lo que cuesta —o vale— cada restricción.</p>
+      <div id="srcEscenarios"></div>
+    </div>
+    <div class="card">
+      <h2>Del precio actual al adjudicado</h2>
+      <p class="hint">Cascada del escenario recomendado sobre el gasto anual de la categoría.</p>
+      <div id="srcWf"></div>
+      <div id="srcAward"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Subasta inversa — el último tramo</h2>
+    <p class="hint">Una vez que las ofertas técnicas están calificadas, la subasta captura lo que queda sin desgaste de reuniones. Subasta inglesa inversa: parte del mejor precio recibido y los proveedores se descuelgan cuando llegan a su precio de reserva (su costo más el margen mínimo que aceptan). El simulador usa el clean sheet como piso técnico donde existe.</p>
+    <div class="filters" style="margin-bottom:14px">
+      <div class="field"><label>Decremento mínimo por puja <span class="v" id="vDec">0,8%</span></label><input type="range" id="srcDec" min="0.2" max="3" step="0.1" value="0.8"></div>
+      <div class="field"><label>Rondas máximas <span class="v" id="vRon">10</span></label><input type="range" id="srcRon" min="3" max="20" step="1" value="10"></div>
+      <div class="field"><label>Agresividad de los proveedores <span class="v" id="vAgr">media</span></label><input type="range" id="srcAgr" min="0" max="2" step="1" value="1"></div>
+      <div><button class="btn" id="srcRun">Simular subasta</button></div>
+    </div>
+    <div id="srcAuction"></div>
+  </div>
+
+  <div class="card">
+    <h2>Ficha de negociación</h2>
+    <p class="hint">Para la conversación cara a cara con el proveedor adjudicado: dónde está tu piso, dónde el suyo, y con qué llegas a la mesa.</p>
+    <div id="srcNego"></div>
+  </div>
+</section>
+
+<!-- ============ BENCHMARK ============ -->
+<section class="tab" id="t-bib">
+  <div class="card">
+    <h2>Contra qué se compara esto</h2>
+    <p class="hint">Qué hacen las plataformas comerciales de procurement, qué de eso ya está acá y qué falta. Sirve para decidir en qué orden seguimos construyendo.</p>
+    <div class="scroll"><div id="benchTable"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Metodología usada en los cálculos</h2>
+    <div id="methodology"></div>
+  </div>
+
+  <div class="card">
+    <h2>Bibliografía y fuentes</h2>
+    <ul class="biblio" id="biblio"></ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ==================================================================
+   0. UTILIDADES
+================================================================== */
+const $ = s => document.querySelector(s);
+const fmtM = v => (v/1e6).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})+' M';
+const usdM = v => 'US$ '+fmtM(v);
+const usdK = v => 'US$ '+(v/1e3).toLocaleString('es-CL',{maximumFractionDigits:0})+' k';
+const usdAuto = v => Math.abs(v)>=1e6 ? usdM(v) : usdK(v);
+const num = (v,d=0) => v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = (v,d=1) => (v*100).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const RND = mulberry32(20260803);
+const rnd = (a,b)=>a+(b-a)*RND();
+const pick = arr => arr[Math.floor(RND()*arr.length)];
+const sum = (arr,f=x=>x) => arr.reduce((s,x)=>s+f(x),0);
+function quantile(sorted,q){if(!sorted.length)return 0;const p=(sorted.length-1)*q,b=Math.floor(p),r=p-b;return sorted[b+1]!==undefined?sorted[b]+r*(sorted[b+1]-sorted[b]):sorted[b];}
+
+/* ==================================================================
+   1. DATOS MAESTROS — empresa de chocolates (dummy)
+================================================================== */
+const EMPRESA = {nombre:'Chocolates Andina S.A.', ventas:345e6, ebitdaPct:.146, wacc:.09};
+const PLANTAS = ['Planta Santiago','Planta Valparaíso','Planta Talca'];
+const MESES = [];
+(function(){ // 24 meses terminando en 2026-07
+  let y=2024,m=8;
+  for(let i=0;i<24;i++){MESES.push({i,key:y+'-'+String(m).padStart(2,'0'),y,m});m++;if(m>12){m=1;y++;}}
+})();
+const M_ACT = MESES.slice(12), M_PRE = MESES.slice(0,12);
+
+// l1, l2, uom, precio base USD/uom, gasto anual objetivo USD, tendencia anual precio, nº proveedores, % bajo contrato, riesgo suministro 1-5, cola?, multi-planta?
+const CAT_RAW = [
+ ['Materias primas','Licor de cacao','ton',10600,22.0e6,.11,3,.85,4.6,0,1],
+ ['Materias primas','Manteca de cacao','ton',15500,18.0e6,.14,3,.80,4.8,0,1],
+ ['Materias primas','Cacao en polvo','ton',6000,6.0e6,.09,4,.70,4.0,0,1],
+ ['Materias primas','Granos de cacao','ton',7800,4.0e6,.13,2,.60,4.7,0,1],
+ ['Materias primas','Azúcar refinada','ton',780,9.0e6,.04,4,.75,2.6,0,1],
+ ['Materias primas','Jarabe de glucosa','ton',620,2.2e6,.03,3,.55,2.2,0,1],
+ ['Materias primas','Maltitol y polioles','ton',2900,1.4e6,.02,3,.45,3.1,0,1],
+ ['Materias primas','Leche en polvo entera','ton',4200,12.0e6,.06,4,.72,3.4,0,1],
+ ['Materias primas','Suero lácteo','ton',1450,2.4e6,.05,3,.40,2.8,0,1],
+ ['Materias primas','Grasa láctea anhidra','ton',6800,3.2e6,.08,2,.50,3.6,0,1],
+ ['Materias primas','Almendra','ton',8900,3.6e6,.07,5,.35,3.2,0,1],
+ ['Materias primas','Avellana','ton',9800,2.8e6,.10,4,.30,3.5,0,1],
+ ['Materias primas','Maní','ton',2300,1.6e6,.03,5,.25,2.0,0,1],
+ ['Materias primas','Arroz crocante e inclusiones','ton',2100,0.9e6,.02,4,.20,1.9,0,1],
+ ['Materias primas','Grasas vegetales / CBE','ton',1900,2.6e6,.06,3,.55,2.9,0,1],
+ ['Materias primas','Lecitina de soya','ton',2600,1.1e6,.04,3,.45,2.4,0,1],
+ ['Materias primas','Vainillina y aromas','ton',18000,0.9e6,.03,4,.35,3.0,0,1],
+ ['Materias primas','Saborizantes','ton',12500,1.3e6,.03,5,.30,3.1,0,1],
+ ['Materias primas','Colorantes naturales','ton',9000,0.6e6,.05,4,.25,2.7,0,1],
+
+ ['Envases y embalaje','Film BOPP metalizado','ton',4300,6.2e6,.04,4,.65,3.0,0,1],
+ ['Envases y embalaje','Laminado PET/PE','ton',4900,4.4e6,.05,3,.60,3.2,0,1],
+ ['Envases y embalaje','Foil de aluminio','ton',7200,2.6e6,.07,2,.55,3.8,0,1],
+ ['Envases y embalaje','Estuche cartulina plegadiza','millar',70,5.8e6,.03,6,.45,2.2,0,1],
+ ['Envases y embalaje','Caja corrugada','millar',420,3.4e6,.02,5,.50,1.8,0,1],
+ ['Envases y embalaje','Bandeja PET termoformada','millar',95,1.9e6,.02,4,.35,2.0,0,1],
+ ['Envases y embalaje','Pote y tapa PP','millar',180,1.1e6,.01,3,.30,2.1,0,1],
+ ['Envases y embalaje','Etiqueta autoadhesiva','millar',22,0.9e6,.02,7,.20,1.6,1,1],
+ ['Envases y embalaje','Stretch, cinta y flejes','ton',2400,0.7e6,.03,6,.15,1.5,1,1],
+ ['Envases y embalaje','Pallet de madera','unidad',11,1.0e6,.06,5,.25,1.7,1,1],
+
+ ['Indirectos','Transporte primario','viaje',480,3.4e6,.07,4,.60,2.6,0,0],
+ ['Indirectos','Transporte de distribución','viaje',260,4.1e6,.08,6,.45,2.8,0,0],
+ ['Indirectos','Almacenaje 3PL','pallet-mes',9.5,1.8e6,.05,3,.70,2.4,0,0],
+ ['Indirectos','Flete internacional','contenedor',3200,2.9e6,.09,4,.40,3.6,0,0],
+ ['Indirectos','Energía eléctrica','MWh',118,3.6e6,.06,2,.90,3.9,0,0],
+ ['Indirectos','Gas natural','MMBtu',11.5,1.5e6,.05,2,.85,3.7,0,0],
+ ['Indirectos','Agua y tratamiento','m³',1.9,0.4e6,.04,2,.80,2.5,0,0],
+ ['Indirectos','Repuestos y MRO','unidad',145,1.6e6,.05,14,.20,1.9,1,0],
+ ['Indirectos','Mantención contratada','HH',26,2.1e6,.06,8,.35,2.6,1,0],
+ ['Indirectos','Químicos y lubricantes','ton',3100,0.8e6,.04,6,.30,2.2,1,0],
+ ['Indirectos','Medios y publicidad','proyecto',42000,3.2e6,.05,5,.40,2.0,0,0],
+ ['Indirectos','Material POP','millar',310,1.1e6,.03,9,.15,1.5,1,0],
+ ['Indirectos','Agencias creativas','proyecto',28000,0.9e6,.04,6,.25,1.8,1,0],
+ ['Indirectos','Consultoría y legal','HH',85,1.2e6,.05,10,.20,1.6,1,0],
+ ['Indirectos','Licencias de software','usuario-año',640,1.4e6,.09,8,.55,2.3,1,0],
+ ['Indirectos','Hardware TI','unidad',980,0.5e6,.02,6,.30,1.7,1,0],
+ ['Indirectos','Telecomunicaciones','línea-mes',22,0.3e6,.01,3,.75,1.6,0,0],
+ ['Indirectos','Servicios temporales','HH',9.2,1.7e6,.07,7,.45,2.1,1,0],
+ ['Indirectos','Aseo y sanitización','HH',7.5,0.7e6,.06,4,.55,1.7,0,0],
+ ['Indirectos','Seguridad y vigilancia','HH',8.1,0.6e6,.05,3,.70,1.8,0,0],
+ ['Indirectos','Casino y alimentación','ración',4.6,0.8e6,.06,3,.65,1.6,0,0],
+ ['Indirectos','Viajes y hotelería','pasaje',620,0.75e6,.08,9,.20,1.4,1,0],
+ ['Indirectos','Arriendos e instalaciones','m²-mes',12,0.9e6,.04,5,.80,1.9,0,0],
+ ['Indirectos','Seguros','póliza',55000,0.7e6,.07,3,.85,2.4,0,0],
+
+ ['Inversiones (CapEx)','Maquinaria y equipos','equipo',160000,3.2e6,.04,5,.60,3.4,0,1],
+ ['Inversiones (CapEx)','Obras civiles y montaje','proyecto',300000,1.8e6,.05,4,.50,2.8,0,1],
+];
+
+const L1_COLORS = {'Materias primas':'#051c2c','Envases y embalaje':'#2251ff','Indirectos':'#00a9f4','Inversiones (CapEx)':'#7b61ff'};
+
+const CATS = CAT_RAW.map((r,i)=>({
+  id:i, l1:r[0], l2:r[1], uom:r[2], p0:r[3], spend:r[4], trend:r[5],
+  nSup:r[6], ctr:r[7], risk:r[8], tail:!!r[9], multiPlanta:!!r[10]
+}));
+
+/* --- nombres de proveedores --- */
+const SUP_POOL = {
+ 'Materias primas':['Barry Callebaut','Olam Cocoa','Cargill Cocoa','ECOM Agroindustrial','Blommer','Guan Chong','Sucden','Touton','Iberchem Andina','Nutrisur','AgroPacífico','Sudamérica Foods','Ingredion Andina','Roquette Sur','Prolacsa','Colún Industrial','Soprole Ingredientes','Nutrivalle','Alimentos del Maule','Frutos del Sur','Andes Nuts','Almendras del Valle','Aromas Chile','Givaudan Andina','Firmenich Sur','IFF Latam','Naturex Andes'],
+ 'Envases y embalaje':['Amcor Flexibles','Constantia Andina','Coextrusiones del Pacífico','Envases Impresa','Cartulinas CMPC','Smurfit Kappa','Sonoco Andina','Bopack','Alusa','Tetra Recart','Plásticos del Sur','Envaflex','Etiquetas Premium','Rótulos Andinos','Pallets del Maule','Maderas Reunidas','Flexo Print','Grupo Vera'],
+ 'Indirectos':['Transportes Cordillera','Andes Logística','TW Logística','Sotraser','Agunsa','Ultramar','DHL Supply Chain','Kuehne+Nagel','Enel Distribución','Colbún Comercial','Metrogas Industrial','Lipigas Industrial','Aguas Andinas','SKF Chile','Motion Industries','Ferretería Industrial Ltda.','Servicios Mecánicos Del Sur','MantePro','Ecolab Chile','Diversey Andina','Publicis Andina','Ogilvy Chile','Wavemaker','BBDO Sur','POP Solutions','Impresos Rápidos','EY Consultores','PwC Chile','Estudio Jurídico Vergara','Microsoft Chile','SAP Andina','Oracle Chile','Adexus','Entel Empresas','Movistar Empresas','Manpower Chile','Randstad Andina','Adecco','Servicios Integrales SIL','Prosegur','Securitas','Sodexo Chile','Compass Group','LATAM Airlines','Despegar Corporativo','Inmobiliaria Los Nogales','Chubb Seguros','HDI Seguros'],
+ 'Inversiones (CapEx)':['Bühler Group','Sollich Andina','Aasted Latam','Sacmi Ibérica','Montajes Industriales SPA','Constructora Andes','Ingeniería y Montaje SUR','Tecnimont Chile']
+};
+const TAIL_SUFFIX = ['SPA','Ltda.','y Cía.','Servicios','Comercial','Industrial','Distribuidora','Group','Asociados','Chile'];
+const TAIL_ROOT = ['Alfa','Beta','Andina','Austral','Central','Cordillera','Delta','Elqui','Ferro','Global','Hualpén','Ibérica','Kappa','Lircay','Maipo','Nevado','Omega','Pacífico','Quilín','Rapel','Sigma','Tinguiririca','Uno','Vértice','Wilson','Ximena','Yumbel','Zeta','Aconcagua','Biobío','Curicó','Duqueco'];
+
+const supPool = {}; Object.keys(SUP_POOL).forEach(k=>supPool[k]=[...SUP_POOL[k]]);
+function takeSupplier(l1){ const p=supPool[l1]; if(p.length) return p.splice(Math.floor(RND()*p.length),1)[0];
+  return TAIL_ROOT[Math.floor(RND()*TAIL_ROOT.length)]+' '+TAIL_SUFFIX[Math.floor(RND()*TAIL_SUFFIX.length)]; }
+function tailName(){ return TAIL_ROOT[Math.floor(RND()*TAIL_ROOT.length)]+' '+TAIL_SUFFIX[Math.floor(RND()*TAIL_SUFFIX.length)]; }
+
+/* --- generación de transacciones --- */
+const SUPPLIERS = {}; // nombre -> {nombre, plazo, l1}
+function regSup(n,l1){ if(!SUPPLIERS[n]) SUPPLIERS[n]={nombre:n,l1,plazo:[30,30,45,45,60,60,60,90][Math.floor(RND()*8)]}; return SUPPLIERS[n]; }
+
+const TX = [];
+CATS.forEach(cat=>{
+  // proveedores principales y sus shares
+  const shares=[]; let rest=1;
+  for(let s=0;s<cat.nSup;s++){
+    const base = s===0 ? rnd(.42,.62) : (s===cat.nSup-1 ? rest : rest*rnd(.35,.65));
+    const sh = Math.min(rest, base); shares.push(sh); rest=Math.max(0,rest-sh);
+  }
+  if(rest>0) shares[0]+=rest;
+  const sups = shares.map(sh=>{ const n=takeSupplier(cat.l1); regSup(n,cat.l1); return {n,sh,prem:rnd(.90,1.14)}; });
+  const plantas = cat.multiPlanta ? PLANTAS : ['Corporativo'];
+  const plantaW = plantas.map(()=>rnd(.6,1.4)); const pwSum=sum(plantaW);
+  const plantaFac = plantas.map(()=>rnd(.965,1.055));
+  const qtyYear = cat.spend/cat.p0;
+
+  MESES.forEach(mo=>{
+    const t = mo.i/12;
+    // estacionalidad chocolate: peaks abril (pascua) y sept-nov (pre-navidad)
+    const seas = 1 + .22*Math.cos((mo.m-10)/12*2*Math.PI) + .10*Math.cos((mo.m-4)/12*2*Math.PI);
+    const growth = 1 + .035*t;
+    sups.forEach((sp,si)=>{
+      plantas.forEach((pl,pi)=>{
+        const q = qtyYear/12 * seas * growth * sp.sh * (plantaW[pi]/pwSum) * rnd(.88,1.12);
+        if(q<=0) return;
+        const underCtr = RND() < cat.ctr;
+        const price = cat.p0 * Math.pow(1+cat.trend,t) * sp.prem * plantaFac[pi] * rnd(.98,1.02) * (underCtr?0.975:1.03);
+        TX.push({m:mo.i,mk:mo.key,l1:cat.l1,l2:cat.l2,cid:cat.id,uom:cat.uom,sup:sp.n,planta:pl,
+                 qty:q,price,amt:q*price,ctr:underCtr?1:0,tail:0});
+      });
+    });
+  });
+
+  // cola larga: proveedores pequeños esporádicos
+  if(cat.tail){
+    const nTail = 8+Math.floor(RND()*16);
+    for(let k=0;k<nTail;k++){
+      const n=tailName(); regSup(n,cat.l1);
+      const nMonths = 1+Math.floor(RND()*5);
+      for(let j=0;j<nMonths;j++){
+        const mo = MESES[Math.floor(RND()*24)];
+        const q = (cat.spend*rnd(.0008,.006))/cat.p0;
+        const price = cat.p0*Math.pow(1+cat.trend,mo.i/12)*rnd(1.05,1.38);
+        TX.push({m:mo.i,mk:mo.key,l1:cat.l1,l2:cat.l2,cid:cat.id,uom:cat.uom,sup:n,
+                 planta: cat.multiPlanta?pick(PLANTAS):'Corporativo',
+                 qty:q,price,amt:q*price,ctr:0,tail:1});
+      }
+    }
+  }
+});
+
+const CAT_BY_L2 = {}; CATS.forEach(c=>CAT_BY_L2[c.l2]=c);
+const L1S = [...new Set(CATS.map(c=>c.l1))];
+
+/* ==================================================================
+   2. AGREGACIONES
+================================================================== */
+const txAct = TX.filter(t=>t.m>=12), txPre = TX.filter(t=>t.m<12);
+const SPEND_ACT = sum(txAct,t=>t.amt), SPEND_PRE = sum(txPre,t=>t.amt);
+
+function group(rows,keyFn){
+  const m=new Map();
+  rows.forEach(r=>{const k=keyFn(r); if(!m.has(k))m.set(k,{key:k,amt:0,qty:0,rows:0,ctr:0,tail:0});
+    const g=m.get(k); g.amt+=r.amt; g.qty+=r.qty; g.rows++; g.ctr+=r.ctr?r.amt:0; g.tail+=r.tail?r.amt:0;});
+  return [...m.values()].sort((a,b)=>b.amt-a.amt);
+}
+const byL1 = group(txAct,t=>t.l1);
+const byL2 = group(txAct,t=>t.l2);
+const bySup = group(txAct,t=>t.sup);
+const byMonth = MESES.map(mo=>({mo, amt:sum(TX.filter(t=>t.m===mo.i),t=>t.amt),
+  dir:sum(TX.filter(t=>t.m===mo.i&&t.l1==='Materias primas'),t=>t.amt)}));
+
+const N_SUP = bySup.length;
+const CTR_PCT = sum(txAct,t=>t.ctr?t.amt:0)/SPEND_ACT;
+const TAIL_LIMIT = SPEND_ACT*0.0015; // proveedor de cola: <0,15% del gasto anual
+const tailSups = bySup.filter(s=>s.amt<TAIL_LIMIT);
+const TAIL_SPEND = sum(tailSups,s=>s.amt);
+const TOP10_PCT = sum(bySup.slice(0,10),s=>s.amt)/SPEND_ACT;
+
+// direccionable: se excluyen energía regulada, seguros, arriendos, agua, telecom (poco negociables a corto plazo)
+const NO_ADDR = new Set(['Energía eléctrica','Agua y tratamiento','Arriendos e instalaciones','Seguros','Telecomunicaciones']);
+const ADDRESSABLE = sum(txAct.filter(t=>!NO_ADDR.has(t.l2)),t=>t.amt);
+
+/* --- precio unitario ponderado y dispersión por material --- */
+const PRICE = CATS.map(c=>{
+  const rows = txAct.filter(t=>t.cid===c.id);
+  if(!rows.length) return null;
+  const q=sum(rows,r=>r.qty), a=sum(rows,r=>r.amt);
+  const wavg=a/q;
+  // precio por proveedor-planta (ponderado) para la dispersión
+  const combos = group(rows,r=>r.sup+'||'+r.planta).map(g=>({key:g.key,p:g.amt/g.qty,qty:g.qty,amt:g.amt}));
+  const ps = combos.map(x=>x.p).sort((a,b)=>a-b);
+  const p25=quantile(ps,.25), pmin=ps[0], pmax=ps[ps.length-1];
+  const rowsPre = txPre.filter(t=>t.cid===c.id);
+  const qPre=sum(rowsPre,r=>r.qty), aPre=sum(rowsPre,r=>r.amt);
+  const pPre = qPre? aPre/qPre : wavg;
+  const gapUsd = Math.max(0,(wavg-p25))*q;
+  return {c,qty:q,amt:a,wavg,p25,pmin,pmax,combos,pPre,qPre,aPre,
+          dPrice:(wavg-pPre)*q, dVol:(q-qPre)*pPre, gapUsd, gapPct:(wavg-p25)/wavg, nCombos:combos.length};
+}).filter(Boolean);
+const PRICE_BY_L2 = {}; PRICE.forEach(p=>PRICE_BY_L2[p.c.l2]=p);
+
+/* --- fragmentación / HHI por categoría --- */
+const FRAG = CATS.map(c=>{
+  const rows=txAct.filter(t=>t.cid===c.id); if(!rows.length) return null;
+  const g=group(rows,r=>r.sup); const tot=sum(g,x=>x.amt);
+  const hhi=sum(g,x=>Math.pow(x.amt/tot,2));
+  const p=PRICE_BY_L2[c.l2];
+  return {c,n:g.length,hhi,amt:tot,top1:g[0].amt/tot,gap:p?p.gapUsd:0};
+}).filter(Boolean).sort((a,b)=>b.amt-a.amt);
+
+/* ==================================================================
+   3. GRÁFICOS SVG
+================================================================== */
+function svg(w,h,inner,extra=''){return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;overflow:visible" ${extra}>${inner}</svg>`}
+function txt(x,y,s,o={}){return `<text x="${x}" y="${y}" font-size="${o.fs||11}" fill="${o.fill||'#5b6a75'}" text-anchor="${o.a||'start'}" font-weight="${o.fw||400}" ${o.rot?`transform="rotate(${o.rot} ${x} ${y})"`:''}>${esc(s)}</text>`}
+
+function chWaterfall(items,{w=640,h=340,fmt=usdAuto}={}){
+  const pad={l:10,r:10,t:24,b:64};
+  const n=items.length, bw=(w-pad.l-pad.r)/n*0.66, gap=(w-pad.l-pad.r)/n;
+  let cum=0; const pts=[];
+  items.forEach(it=>{
+    if(it.type==='total'){pts.push({...it,y0:0,y1:it.value});cum=it.value;}
+    else{pts.push({...it,y0:cum,y1:cum+it.value});cum+=it.value;}
+  });
+  const maxV=Math.max(...pts.map(p=>Math.max(p.y0,p.y1)))*1.08, minV=Math.min(0,...pts.map(p=>Math.min(p.y0,p.y1)));
+  const sc=v=>pad.t+(h-pad.t-pad.b)*(1-(v-minV)/(maxV-minV));
+  let s='';
+  pts.forEach((p,i)=>{
+    const x=pad.l+i*gap+(gap-bw)/2;
+    const y=sc(Math.max(p.y0,p.y1)), hh=Math.max(2,Math.abs(sc(p.y0)-sc(p.y1)));
+    const col=p.color||(p.type==='total'?'#051c2c':(p.value<0?'#00b8a2':'#e5546c'));
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${hh}" fill="${col}" rx="2"/>`;
+    s+=txt(x+bw/2,y-6,fmt(p.type==='total'?p.value:p.value),{a:'middle',fs:10.5,fw:700,fill:'#051c2c'});
+    const words=String(p.label).split(' '); let line='',lines=[];
+    words.forEach(wd=>{ if((line+' '+wd).trim().length>13){lines.push(line.trim());line=wd;} else line+=' '+wd; });
+    lines.push(line.trim());
+    lines.slice(0,3).forEach((ln,li)=>{ s+=txt(x+bw/2,h-pad.b+16+li*11,ln,{a:'middle',fs:10}); });
+    if(i<pts.length-1&&p.type!=='total'){const yc=sc(p.y1);s+=`<line x1="${x+bw}" y1="${yc}" x2="${x+gap}" y2="${yc}" stroke="#c9d3db" stroke-dasharray="3 3"/>`;}
+  });
+  s+=`<line x1="${pad.l}" y1="${sc(0)}" x2="${w-pad.r}" y2="${sc(0)}" stroke="#c9d3db"/>`;
+  return svg(w,h,s);
+}
+
+function chBarsH(items,{w=640,rowH=22,fmt=usdAuto,labelW=190,color='#2251ff',pareto=false}={}){
+  const h=items.length*rowH+42, max=Math.max(...items.map(i=>i.value));
+  const x0=labelW, x1=w-70;
+  let s='',cum=0,tot=sum(items,i=>i.value);
+  const line=[];
+  items.forEach((it,i)=>{
+    const y=24+i*rowH, bw=(x1-x0)*it.value/max;
+    s+=txt(x0-8,y+rowH*0.68,it.label.length>30?it.label.slice(0,29)+'…':it.label,{a:'end',fs:11,fill:'#051c2c'});
+    s+=`<rect x="${x0}" y="${y+3}" width="${Math.max(1,bw)}" height="${rowH-8}" fill="${it.color||color}" rx="2"/>`;
+    s+=txt(x0+bw+6,y+rowH*0.68,fmt(it.value),{fs:10.5,fw:700,fill:'#051c2c'});
+    cum+=it.value; line.push([x0+bw,y+rowH/2,cum/tot]);
+  });
+  if(pareto){
+    const pl=items.map((it,i)=>{let c=0;for(let k=0;k<=i;k++)c+=items[k].value;return `${x0+(x1-x0)*c/(sum(items,z=>z.value))},${24+i*rowH+rowH/2}`});
+    s+=`<polyline points="${pl.join(' ')}" fill="none" stroke="#f5a623" stroke-width="2"/>`;
+  }
+  return svg(w,h,s);
+}
+
+function chLine(series,labels,{w=640,h=280,fmt=usdAuto,area=null,min=0}={}){
+  const pad={l:52,r:14,t:16,b:34};
+  const raw=Math.max(...series.flatMap(s=>s.data));
+  const max=min>0 ? raw+(raw-min)*0.18 : raw*1.12;
+  const X=i=>pad.l+(w-pad.l-pad.r)*i/Math.max(1,labels.length-1);
+  const Y=v=>pad.t+(h-pad.t-pad.b)*(1-(v-min)/((max-min)||1));
+  let s='';
+  for(let g=0;g<=4;g++){const v=min+(max-min)*g/4;s+=`<line x1="${pad.l}" y1="${Y(v)}" x2="${w-pad.r}" y2="${Y(v)}" stroke="#eef2f6"/>`+txt(pad.l-6,Y(v)+3,fmt(v),{a:'end',fs:10});}
+  series.forEach(se=>{
+    if(se.fill){s+=`<polygon points="${se.data.map((v,i)=>X(i)+','+Y(v)).join(' ')} ${X(labels.length-1)},${Y(min)} ${X(0)},${Y(min)}" fill="${se.fill}" opacity=".18"/>`;}
+    s+=`<polyline points="${se.data.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${se.color}" stroke-width="${se.wdt||2.4}"/>`;
+  });
+  labels.forEach((l,i)=>{ if(i%3===0) s+=txt(X(i),h-pad.b+16,l,{a:'middle',fs:9.5}); });
+  return svg(w,h,s);
+}
+
+function chScatter(pts,{w=640,h=400,xlab='',ylab='',quad=null,fmtX=usdAuto,fmtY=v=>num(v,1)}={}){
+  const pad={l:58,r:20,t:18,b:46};
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const xMax=Math.max(...xs)*1.1, yMax=Math.max(...ys)*1.12, yMin=Math.min(...ys)*0.9;
+  const X=v=>pad.l+(w-pad.l-pad.r)*v/xMax, Y=v=>pad.t+(h-pad.t-pad.b)*(1-(v-yMin)/(yMax-yMin));
+  const rMax=Math.max(...pts.map(p=>p.r||1));
+  let s='';
+  s+=`<rect x="${pad.l}" y="${pad.t}" width="${w-pad.l-pad.r}" height="${h-pad.t-pad.b}" fill="#fafbfc"/>`;
+  if(quad){
+    s+=`<line x1="${X(quad.x)}" y1="${pad.t}" x2="${X(quad.x)}" y2="${h-pad.b}" stroke="#c9d3db" stroke-dasharray="4 4"/>`;
+    s+=`<line x1="${pad.l}" y1="${Y(quad.y)}" x2="${w-pad.r}" y2="${Y(quad.y)}" stroke="#c9d3db" stroke-dasharray="4 4"/>`;
+    (quad.labels||[]).forEach(q=>{s+=txt(q.x*(w-pad.l-pad.r)+pad.l,q.y*(h-pad.t-pad.b)+pad.t,q.t,{fs:10.5,fw:700,fill:'#93a3ae',a:q.a||'start'});});
+  }
+  pts.forEach(p=>{
+    const r=6+16*Math.sqrt((p.r||1)/rMax);
+    s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${r}" fill="${p.color||'#2251ff'}" opacity=".62" stroke="#fff"/>`;
+    if(p.label) s+=txt(X(p.x),Y(p.y)-r-4,p.label,{a:'middle',fs:9.5,fill:'#051c2c',fw:600});
+  });
+  s+=txt(w/2,h-8,xlab,{a:'middle',fs:10.5,fw:700});
+  s+=txt(14,h/2,ylab,{a:'middle',fs:10.5,fw:700,rot:-90});
+  for(let g=0;g<=4;g++){const v=xMax*g/4;s+=txt(X(v),h-pad.b+15,fmtX(v),{a:'middle',fs:9.5});}
+  for(let g=0;g<=4;g++){const v=yMin+(yMax-yMin)*g/4;s+=txt(pad.l-6,Y(v)+3,fmtY(v),{a:'end',fs:9.5});}
+  return svg(w,h,s);
+}
+
+function chTreemap(items,{w=640,h=420}={}){
+  const tot=sum(items,i=>i.value);
+  const nodes=[];
+  (function squarify(list,x,y,dw,dh){
+    if(!list.length)return;
+    if(list.length===1){nodes.push({...list[0],x,y,w:dw,h:dh});return;}
+    const total=sum(list,i=>i.value); let acc=0,idx=0;
+    const target=total/2;
+    while(idx<list.length-1 && acc+list[idx].value<target){acc+=list[idx].value;idx++;}
+    const a=list.slice(0,idx||1), b=list.slice(idx||1);
+    const sa=sum(a,i=>i.value)/total;
+    if(dw>=dh){squarify(a,x,y,dw*sa,dh);squarify(b,x+dw*sa,y,dw*(1-sa),dh);}
+    else{squarify(a,x,y,dw,dh*sa);squarify(b,x,y+dh*sa,dw,dh*(1-sa));}
+  })([...items].sort((a,b)=>b.value-a.value),0,0,w,h);
+  let s='';
+  nodes.forEach(n=>{
+    s+=`<rect x="${n.x+1}" y="${n.y+1}" width="${Math.max(0,n.w-2)}" height="${Math.max(0,n.h-2)}" fill="${n.color}" rx="2" opacity=".92"><title>${esc(n.label)} — ${usdAuto(n.value)}</title></rect>`;
+    if(n.w>70&&n.h>32){
+      const words=n.label.split(' ');let line='',lines=[];
+      words.forEach(wd=>{if((line+' '+wd).trim().length>Math.floor(n.w/6.2)){lines.push(line.trim());line=wd;}else line+=' '+wd;});
+      lines.push(line.trim());
+      lines.slice(0,2).forEach((ln,i)=>{s+=txt(n.x+6,n.y+16+i*11,ln,{fs:9.8,fill:'#fff',fw:700});});
+      if(n.h>46) s+=txt(n.x+6,n.y+16+Math.min(2,lines.length)*11+2,usdAuto(n.value),{fs:9.5,fill:'#ffffffcc'});
+    }
+  });
+  return svg(w,h,s);
+}
+
+function chDumbbell(rows,{w=660,rowH=24,labelW=210}={}){
+  const h=rows.length*rowH+40;
+  const allMax=Math.max(...rows.map(r=>r.max)), allMin=Math.min(...rows.map(r=>r.min));
+  let s='';
+  rows.forEach((r,i)=>{
+    const y=22+i*rowH+rowH/2;
+    const X=v=>labelW+(w-labelW-58)*(v-allMin)/((allMax-allMin)||1);
+    // escala relativa por fila para que se lea (normalizada al máx de la fila)
+    const x0=labelW, x1=w-58;
+    const XX=v=>x0+(x1-x0)*(v-r.min)/((r.max-r.min)||1);
+    s+=txt(labelW-8,y+3.5,r.label.length>32?r.label.slice(0,31)+'…':r.label,{a:'end',fs:10.5,fill:'#051c2c'});
+    s+=`<line x1="${XX(r.min)}" y1="${y}" x2="${XX(r.max)}" y2="${y}" stroke="#dde4ea" stroke-width="5" stroke-linecap="round"/>`;
+    s+=`<line x1="${XX(r.p25)}" y1="${y}" x2="${XX(r.avg)}" y2="${y}" stroke="#e5546c" stroke-width="5" stroke-linecap="round"/>`;
+    s+=`<circle cx="${XX(r.p25)}" cy="${y}" r="5" fill="#00b8a2" stroke="#fff" stroke-width="1.4"><title>P25: ${num(r.p25,2)}</title></circle>`;
+    s+=`<circle cx="${XX(r.avg)}" cy="${y}" r="5" fill="#051c2c" stroke="#fff" stroke-width="1.4"><title>Promedio ponderado: ${num(r.avg,2)}</title></circle>`;
+    s+=txt(w-52,y+3.5,'−'+pct(r.gapPct,1).replace('-',''),{fs:10,fw:700,fill:'#c73050'});
+  });
+  return svg(w,h,s);
+}
+
+/* ==================================================================
+   4. MOTOR DE OPORTUNIDADES
+================================================================== */
+const AGENTES = {
+  spend:'Spend Intelligence', price:'Price & PPV', tail:'Tail Spend', clean:'Clean Sheet',
+  ctr:'Compliance & Contratos', cash:'Working Capital', idx:'Índices y fórmulas', demand:'Demand Management'
+};
+const OPPS = [];
+function addOpp(o){OPPS.push(o)}
+
+// 1. Armonización de precios (best-of-best) — top categorías
+PRICE.filter(p=>p.nCombos>=3 && p.gapUsd>60e3).forEach(p=>{
+  const capt=0.55;
+  addOpp({cat:p.c.l2,l1:p.c.l1,lever:'Armonización de precios',agente:'price',
+    usd:p.gapUsd*capt, dif:2, meses:6, base:p.amt,
+    desc:`Se paga ${num(p.wavg,2)} USD/${p.c.uom} en promedio ponderado, mientras el cuartil bueno de proveedores y plantas compra a ${num(p.p25,2)}. Llevar todo el volumen (${num(p.qty,0)} ${p.c.uom}) al precio del P25 vale ${usdAuto(p.gapUsd)}; se asume capturar ${pct(capt,0)}.`});
+});
+
+// 2. Consolidación por fragmentación
+FRAG.filter(f=>f.n>=4 && f.hhi<0.34 && f.amt>500e3).forEach(f=>{
+  const saving = f.amt * (0.028 + 0.055*(1-f.hhi/0.34)) * 0.7;
+  addOpp({cat:f.c.l2,l1:f.c.l1,lever:'Consolidación de proveedores',agente:'spend',
+    usd:saving, dif:2, meses:9, base:f.amt,
+    desc:`${f.n} proveedores activos para ${usdAuto(f.amt)} de gasto, con HHI de ${num(f.hhi,2)} (muy fragmentado). Reducir a 2–3 proveedores y licitar el volumen agregado. Ahorro estimado por mayor volumen unitario y menor costo de gestión.`});
+});
+
+// 3. Cola larga
+(function(){
+  const saving = TAIL_SPEND*0.085;
+  addOpp({cat:'Transversal',l1:'Indirectos',lever:'Tail spend',agente:'tail',
+    usd:saving, dif:1, meses:4, base:TAIL_SPEND,
+    desc:`${tailSups.length} proveedores concentran solo ${usdAuto(TAIL_SPEND)} (${pct(TAIL_SPEND/SPEND_ACT)} del gasto) pero generan la mayor parte de las órdenes de compra. Canalizarlos por catálogo cerrado, marketplace y tarjeta de compra, con precios pre-negociados. Ahorro típico 6–10% sobre la cola más liberación de horas de gestión.`});
+})();
+
+// 4. Compras fuera de contrato (maverick)
+(function(){
+  const off = txAct.filter(t=>!t.ctr && !NO_ADDR.has(t.l2));
+  const offAmt = sum(off,t=>t.amt);
+  const saving = offAmt*0.035;
+  addOpp({cat:'Transversal',l1:'Indirectos',lever:'Cumplimiento de contratos',agente:'ctr',
+    usd:saving, dif:1, meses:3, base:offAmt,
+    desc:`${usdAuto(offAmt)} (${pct(offAmt/SPEND_ACT)} del gasto) se compró fuera de contrato marco. En la muestra, la línea fuera de contrato paga en promedio ~5% más que la misma categoría bajo contrato. Canalizar por contrato vigente con bloqueo en el ERP.`});
+})();
+
+// 5. Plazos de pago
+(function(){
+  const wAvg = sum(txAct,t=>t.amt*SUPPLIERS[t.sup].plazo)/SPEND_ACT;
+  const target = 60;
+  const delta = Math.max(0,target-wAvg);
+  const cash = SPEND_ACT*delta/365;
+  addOpp({cat:'Transversal',l1:'Indirectos',lever:'Capital de trabajo',agente:'cash',
+    usd:cash*EMPRESA.wacc, dif:2, meses:6, base:SPEND_ACT, cashOnce:cash,
+    desc:`Plazo de pago promedio ponderado de ${num(wAvg,0)} días contra un objetivo de ${target}. Homologar libera ${usdAuto(cash)} de caja por una vez; el beneficio recurrente es el costo financiero de esa caja al ${pct(EMPRESA.wacc,0)}.`});
+})();
+
+// 6. Indexación: categorías cuyo precio subió más que su tendencia de mercado de referencia
+PRICE.filter(p=>{
+  const infl=(p.wavg/p.pPre-1); return infl > p.c.trend+0.02 && p.amt>800e3;
+}).forEach(p=>{
+  const exceso=(p.wavg/p.pPre-1)-p.c.trend;
+  addOpp({cat:p.c.l2,l1:p.c.l1,lever:'Fórmula de indexación',agente:'idx',
+    usd:p.amt*exceso*0.6, dif:3, meses:10, base:p.amt,
+    desc:`El precio unitario subió ${pct(p.wavg/p.pPre-1)} interanual mientras el índice de referencia de la categoría se movió ${pct(p.c.trend)}. Exceso de ${pct(exceso)} sin justificación de mercado: renegociar la fórmula de ajuste y pedir apertura de costos.`});
+});
+
+// 7. Demand management sobre categorías de política
+['Viajes y hotelería','Material POP','Consultoría y legal','Licencias de software','Repuestos y MRO','Agencias creativas'].forEach(l2=>{
+  const p=PRICE_BY_L2[l2]; if(!p) return;
+  addOpp({cat:l2,l1:p.c.l1,lever:'Gestión de la demanda',agente:'demand',
+    usd:p.amt*0.09, dif:1, meses:3, base:p.amt,
+    desc:`Categoría gobernada por política, no por precio: el ahorro viene de comprar menos, no de comprar más barato. Reglas de aprobación, clases de servicio, revisión de licencias sin uso y estandarización de especificación. Se asume 9% de reducción de consumo.`});
+});
+
+/* --- clean sheets (se completan tras definir los modelos) --- */
+let CS_OPPS_DONE=false;
+
+const LEVER_COLOR = {'Armonización de precios':'#2251ff','Consolidación de proveedores':'#00a9f4',
+ 'Tail spend':'#00b8a2','Cumplimiento de contratos':'#f5a623','Capital de trabajo':'#7b61ff',
+ 'Fórmula de indexación':'#e5546c','Gestión de la demanda':'#0a8f7f','Clean sheet':'#c73050'};
+
+/* ==================================================================
+   5. CLEAN SHEETS
+================================================================== */
+const CLEAN_SHEETS = [
+{
+  id:'licor', cat:'Licor de cacao', uom:'ton',
+  hint:'Molienda de grano de cacao a licor. El grano es más del 70% del costo, así que la discusión real es el rendimiento de molienda y el margen de conversión, no el precio final.',
+  inputs:[
+    {k:'grano',   l:'Precio grano de cacao',      u:'USD/t',  v:7800, min:4000, max:12000, step:100},
+    {k:'yield',   l:'Rendimiento grano→licor',    u:'%',      v:80,   min:70,   max:88,    step:.5},
+    {k:'energia', l:'Energía por tonelada',       u:'kWh/t',  v:210,  min:120,  max:340,   step:5},
+    {k:'pEner',   l:'Precio energía',             u:'USD/kWh',v:.118, min:.06,  max:.20,   step:.002},
+    {k:'mo',      l:'Mano de obra directa',       u:'USD/t',  v:145,  min:60,   max:300,   step:5},
+    {k:'dep',     l:'Depreciación y mantención',  u:'USD/t',  v:180,  min:80,   max:400,   step:10},
+    {k:'sga',     l:'Gastos generales (SG&A)',    u:'% costo',v:6,    min:2,    max:14,    step:.5},
+    {k:'margen',  l:'Margen del proveedor',       u:'% costo',v:7,    min:2,    max:18,    step:.5},
+    {k:'flete',   l:'Flete a planta',             u:'USD/t',  v:120,  min:40,   max:320,   step:10}
+  ],
+  calc(v){
+    const mat = v.grano/(v.yield/100);
+    const ener = v.energia*v.pEner;
+    const conv = ener+v.mo+v.dep;
+    const costo = mat+conv;
+    const sga = costo*v.sga/100;
+    const margen = (costo+sga)*v.margen/100;
+    return [
+      {label:'Materia prima (grano ajustado por rendimiento)',v:mat,color:'#051c2c'},
+      {label:'Energía',v:ener,color:'#2251ff'},
+      {label:'Mano de obra',v:v.mo,color:'#2251ff'},
+      {label:'Depreciación y mantención',v:v.dep,color:'#2251ff'},
+      {label:'Gastos generales',v:sga,color:'#00a9f4'},
+      {label:'Margen proveedor',v:margen,color:'#00b8a2'},
+      {label:'Flete a planta',v:v.flete,color:'#f5a623'}
+    ];
+  }
+},
+{
+  id:'estuche', cat:'Estuche cartulina plegadiza', uom:'millar',
+  hint:'Estuche impreso a 4 colores. La cartulina manda; después vienen la merma y el costo hora-máquina de impresión, troquelado y pegado.',
+  inputs:[
+    {k:'gsm',    l:'Gramaje de la cartulina',     u:'g/m²',      v:300, min:200, max:400, step:10},
+    {k:'area',   l:'Área desarrollada por estuche',u:'m²',       v:.085,min:.04, max:.20, step:.005},
+    {k:'pCart',  l:'Precio cartulina',            u:'USD/t',     v:1150,min:700, max:1900,step:25},
+    {k:'merma',  l:'Merma de conversión',         u:'%',         v:8,   min:3,   max:18,  step:.5},
+    {k:'tinta',  l:'Tinta y barniz',              u:'USD/millar',v:6.5, min:2,   max:18,  step:.5},
+    {k:'hh',     l:'Costo hora-máquina',          u:'USD/h',     v:78,  min:40,  max:160, step:2},
+    {k:'vel',    l:'Velocidad efectiva',          u:'millar/h',  v:7.5, min:3,   max:14,  step:.5},
+    {k:'cliche', l:'Amortización cliché y troquel',u:'USD/millar',v:3.2,min:0,   max:12,  step:.2},
+    {k:'sga',    l:'Gastos generales (SG&A)',     u:'% costo',   v:9,   min:3,   max:18,  step:.5},
+    {k:'margen', l:'Margen del proveedor',        u:'% costo',   v:8,   min:2,   max:20,  step:.5},
+    {k:'flete',  l:'Flete a planta',              u:'USD/millar',v:4.0, min:1,   max:14,  step:.5}
+  ],
+  calc(v){
+    const kgMillar = v.gsm*v.area*1000/1000; // kg por millar
+    const mat = kgMillar/1000*v.pCart*(1+v.merma/100);
+    const conv = v.hh/v.vel;
+    const costo = mat+v.tinta+conv+v.cliche;
+    const sga = costo*v.sga/100;
+    const margen = (costo+sga)*v.margen/100;
+    return [
+      {label:'Cartulina (con merma)',v:mat,color:'#051c2c'},
+      {label:'Tinta y barniz',v:v.tinta,color:'#2251ff'},
+      {label:'Conversión (hora-máquina)',v:conv,color:'#2251ff'},
+      {label:'Cliché y troquel',v:v.cliche,color:'#2251ff'},
+      {label:'Gastos generales',v:sga,color:'#00a9f4'},
+      {label:'Margen proveedor',v:margen,color:'#00b8a2'},
+      {label:'Flete a planta',v:v.flete,color:'#f5a623'}
+    ];
+  }
+},
+{
+  id:'film', cat:'Film BOPP metalizado', uom:'ton',
+  hint:'Film metalizado impreso. La resina se indexa al petróleo: si el contrato no tiene fórmula, el proveedor se queda con la bajada y te pasa la subida.',
+  inputs:[
+    {k:'resina', l:'Precio resina BOPP',          u:'USD/t',  v:1750, min:1100, max:2800, step:25},
+    {k:'merma',  l:'Merma total del proceso',     u:'%',      v:11,   min:4,    max:22,   step:.5},
+    {k:'metal',  l:'Metalizado (aluminio + proceso)',u:'USD/t',v:420, min:150,  max:900,  step:10},
+    {k:'tinta',  l:'Tinta y solventes',           u:'USD/t',  v:310,  min:120,  max:700,  step:10},
+    {k:'conv',   l:'Extrusión, impresión, laminado',u:'USD/t', v:560,  min:250,  max:1200, step:20},
+    {k:'sga',    l:'Gastos generales (SG&A)',     u:'% costo',v:8,    min:3,    max:16,   step:.5},
+    {k:'margen', l:'Margen del proveedor',        u:'% costo',v:9,    min:2,    max:20,   step:.5},
+    {k:'flete',  l:'Flete a planta',              u:'USD/t',  v:150,  min:50,   max:400,  step:10}
+  ],
+  calc(v){
+    const mat = v.resina*(1+v.merma/100);
+    const costo = mat+v.metal+v.tinta+v.conv;
+    const sga = costo*v.sga/100;
+    const margen = (costo+sga)*v.margen/100;
+    return [
+      {label:'Resina BOPP (con merma)',v:mat,color:'#051c2c'},
+      {label:'Metalizado',v:v.metal,color:'#2251ff'},
+      {label:'Tinta y solventes',v:v.tinta,color:'#2251ff'},
+      {label:'Conversión',v:v.conv,color:'#2251ff'},
+      {label:'Gastos generales',v:sga,color:'#00a9f4'},
+      {label:'Margen proveedor',v:margen,color:'#00b8a2'},
+      {label:'Flete a planta',v:v.flete,color:'#f5a623'}
+    ];
+  }
+},
+{
+  id:'transporte', cat:'Transporte de distribución', uom:'viaje',
+  hint:'Costo de un viaje de reparto. Ojo con el factor de retorno vacío: es la palanca que casi nadie negocia y suele valer más que la tarifa por kilómetro.',
+  inputs:[
+    {k:'km',     l:'Kilómetros por viaje',        u:'km',     v:145,  min:40,  max:600, step:5},
+    {k:'rend',   l:'Rendimiento del camión',      u:'km/L',   v:2.9,  min:1.8, max:4.5, step:.1},
+    {k:'diesel', l:'Precio del diésel',           u:'USD/L',  v:1.12, min:.6,  max:1.9, step:.02},
+    {k:'vacio',  l:'Retorno vacío',               u:'% km',   v:35,   min:0,   max:70,  step:5},
+    {k:'chofer', l:'Costo chofer por viaje',      u:'USD',    v:52,   min:25,  max:140, step:2},
+    {k:'neum',   l:'Neumáticos y mantención',     u:'USD/km', v:.16,  min:.06, max:.40, step:.01},
+    {k:'capital',l:'Depreciación y financiamiento',u:'USD/viaje',v:38, min:12,  max:110, step:2},
+    {k:'peaje',  l:'Peajes y permisos',           u:'USD/viaje',v:14,  min:0,   max:60,  step:1},
+    {k:'sga',    l:'Gastos generales (SG&A)',     u:'% costo',v:11,   min:4,   max:22,  step:.5},
+    {k:'margen', l:'Margen del transportista',    u:'% costo',v:8,    min:2,   max:20,  step:.5}
+  ],
+  calc(v){
+    const kmT = v.km*(1+v.vacio/100);
+    const comb = kmT/v.rend*v.diesel;
+    const mant = kmT*v.neum;
+    const costo = comb+mant+v.chofer+v.capital+v.peaje;
+    const sga = costo*v.sga/100;
+    const margen = (costo+sga)*v.margen/100;
+    return [
+      {label:'Combustible (incl. retorno vacío)',v:comb,color:'#051c2c'},
+      {label:'Neumáticos y mantención',v:mant,color:'#2251ff'},
+      {label:'Chofer',v:v.chofer,color:'#2251ff'},
+      {label:'Depreciación y financiamiento',v:v.capital,color:'#2251ff'},
+      {label:'Peajes',v:v.peaje,color:'#2251ff'},
+      {label:'Gastos generales',v:sga,color:'#00a9f4'},
+      {label:'Margen transportista',v:margen,color:'#00b8a2'}
+    ];
+  }
+}];
+CLEAN_SHEETS.forEach(cs=>{cs.base={};cs.inputs.forEach(i=>cs.base[i.k]=i.v);cs.val={...cs.base};});
+
+function csResult(cs){
+  const parts = cs.calc(cs.val);
+  const should = sum(parts,p=>p.v);
+  const p = PRICE_BY_L2[cs.cat];
+  const actual = p ? p.wavg : should;
+  return {parts, should, actual, gapPct:(actual-should)/actual, gapUsd:Math.max(0,(actual-should))*(p?p.qty:0), qty:p?p.qty:0, spend:p?p.amt:0};
+}
+
+// oportunidades de clean sheet
+CLEAN_SHEETS.forEach(cs=>{
+  const r=csResult(cs);
+  if(r.gapUsd>50e3){
+    addOpp({cat:cs.cat,l1:PRICE_BY_L2[cs.cat].c.l1,lever:'Clean sheet',agente:'clean',
+      usd:r.gapUsd*0.4, dif:3, meses:8, base:r.spend,
+      desc:`El modelo de costos reconstruido da un should-cost de ${num(r.should,2)} USD/${cs.uom} contra ${num(r.actual,2)} pagados: ${pct(r.gapPct)} de brecha sobre ${num(r.qty,0)} ${cs.uom}/año. Se asume capturar 40% en la negociación con apertura de costos.`});
+  }
+});
+OPPS.sort((a,b)=>b.usd-a.usd);
+const OPP_TOTAL = sum(OPPS,o=>o.usd);
+
+/* ==================================================================
+   6. RENDER — cabecera y navegación
+================================================================== */
+const TABS=[['hub','🧠 Hub'],['dash','📊 Dashboard'],['cubo','🧊 Cubo de gasto'],['precio','💲 Precio & PPV'],
+            ['tail','🐘 Long tail'],['clean','🧾 Clean sheet'],['opp','🎯 Oportunidades'],
+            ['sourcing','🤝 Sourcing & Licitación'],['bib','📚 Benchmark']];
+$('#nav').innerHTML = TABS.map(([id,l],i)=>`<button data-t="${id}" class="${i===0?'active':''}">${l}</button>`).join('');
+$('#nav').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); $('#t-'+b.dataset.t).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+function goTab(id){document.querySelector(`nav button[data-t="${id}"]`).click();}
+
+$('#hdrKpis').innerHTML = [
+  ['Gasto externo 12M',usdM(SPEND_ACT),''],
+  ['% de las ventas',pct(SPEND_ACT/EMPRESA.ventas),''],
+  ['Proveedores activos',num(N_SUP),''],
+  ['Bajo contrato',pct(CTR_PCT),CTR_PCT<.7?'warn':'good'],
+  ['Ahorro identificado',usdM(OPP_TOTAL),'good']
+].map(([l,v,c])=>`<div class="kpi"><div class="lbl">${l}</div><div class="val ${c}">${v}</div></div>`).join('');
+
+/* ==================================================================
+   7. HUB
+================================================================== */
+$('#hubRows').textContent = num(TX.length);
+const AGENT_CARDS=[
+ {n:'Spend Intelligence',ic:'📊',live:1,tab:'cubo',b:['Clasificación automática en L1/L2/L3','Cubo de gasto por categoría, proveedor y planta','Detección de duplicados y fragmentación']},
+ {n:'Price & PPV',ic:'💲',live:1,tab:'precio',b:['Precio unitario ponderado por material','Descomposición precio vs. volumen','Dispersión entre plantas y proveedores']},
+ {n:'Tail Spend',ic:'🐘',live:1,tab:'tail',b:['Identificación de la cola larga','Candidatos a catálogo y marketplace','Racionalización de base de proveedores']},
+ {n:'Clean Sheet',ic:'🧾',live:1,tab:'clean',b:['Should-cost por drivers editables','Brecha contra precio pagado','Guion de negociación automático']},
+ {n:'Opportunity & Pipeline',ic:'🎯',live:1,tab:'opp',b:['Pipeline cuantificado por palanca','Priorización impacto vs. dificultad','Olas de implementación']},
+ {n:'Negotiation Assistant',ic:'🤝',live:1,tab:'sourcing',b:['Piso técnico, objetivo y BATNA','Guion de apertura por categoría','Contraprestaciones y flancos a cerrar']},
+ {n:'Tender / RFP Builder',ic:'📄',live:1,tab:'sourcing',b:['Pliego por categoría con lotes y cronograma','Matriz de evaluación ponderada editable','Comparación de ofertas a TCO, no a precio de lista']},
+ {n:'eAuction',ic:'🔨',live:1,tab:'sourcing',b:['Subasta inversa inglesa con precio de reserva','Piso técnico tomado del clean sheet','Ahorro capturado vs. mejor oferta escrita']},
+ {n:'Supplier Discovery',ic:'🔍',live:0,b:['Búsqueda de proveedores alternativos','Mapa de oferta por región','Prescreening de capacidad']},
+ {n:'Contract Assistant',ic:'📑',live:0,b:['Extracción de cláusulas clave','Alertas de vencimiento y renovación','Chequeo de fórmula de indexación']},
+ {n:'Supplier Performance',ic:'⭐',live:0,b:['OTIF, calidad y reclamos','Scorecard trimestral','Plan de mejora conjunto']},
+ {n:'Risk & Compliance',ic:'🛡️',live:0,b:['Riesgo financiero y de continuidad','Trazabilidad de cacao (EUDR)','Cumplimiento y conflicto de interés']},
+ {n:'Buying Agent (P2P)',ic:'🛒',live:0,b:['Intake de requerimientos','Ruteo a contrato o catálogo','Aprobaciones y orden de compra']},
+ {n:'Invoice Matching',ic:'🧮',live:0,b:['Conciliación a tres vías','Detección de sobrefacturación','Recuperación de descuentos no aplicados']},
+ {n:'Savings Tracker',ic:'📈',live:0,b:['Ahorro identificado → firmado → en P&L','Conciliación con Finanzas','Alertas de fuga de ahorro']}
+];
+$('#agentGrid').innerHTML = AGENT_CARDS.map(a=>`
+ <div class="agent ${a.live?'live':'soon'}" ${a.live?`data-go="${a.tab}"`:''}>
+   <h4>${a.ic} ${esc(a.n)} <span class="st ${a.live?'on':'off'}">${a.live?'activo':'fase 2+'}</span></h4>
+   <ul>${a.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ </div>`).join('');
+$('#agentGrid').addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c)goTab(c.dataset.go);});
+
+const FASES=[
+ {n:'Fase 1 — Ver el gasto y encontrar la plata',done:1,tag:'Listo',
+  d:'Ingesta y clasificación del gasto, cubo navegable, precio unitario y descomposición precio/volumen, cola larga y fragmentación, clean sheets de las cuatro categorías más grandes, y pipeline de oportunidades cuantificado. Es lo que estás viendo.'},
+ {n:'Fase 2 — Preparar y ejecutar la negociación',done:1,tag:'Listo',
+  d:'Pestaña Sourcing & Licitación: pliego generado por categoría con lotes y cronograma, criterios de evaluación ponderados que alimentan de verdad el score, tabla de ofertas editable comparada a TCO (flete, merma y plazo de pago) en vez de precio de lista, cuatro escenarios de adjudicación con restricciones de capacidad y dual sourcing, simulador de subasta inversa con precio de reserva anclado al clean sheet, y ficha de negociación con piso, objetivo y BATNA.'},
+ {n:'Fase 3 — Cerrar el ciclo con el proveedor',done:0,tag:'Siguiente',
+  d:'Contratos: extracción de cláusulas, calendario de vencimientos, control de la fórmula de indexación. Scorecard de desempeño (OTIF, calidad, reclamos) y plan de mejora. Riesgo: continuidad, financiero y trazabilidad de cacao.'},
+ {n:'Fase 4 — Compra guiada y control',done:0,tag:'Después',
+  d:'Intake de requerimientos con ruteo automático a contrato, catálogo o licitación. Conciliación de facturas a tres vías. Savings tracker que persigue el ahorro desde identificado hasta el P&L, conciliado con Finanzas.'},
+ {n:'Fase 5 — Datos reales',done:0,tag:'Cuando quieras',
+  d:'Reemplazar la data dummy por la real: carga de Excel/CSV del ERP, clasificador de descripciones a taxonomía, y refresco periódico. El motor de análisis ya queda hecho.'}
+];
+$('#roadmap').innerHTML = FASES.map(f=>`
+ <div class="phase ${f.done?'done':''}"><h4>${esc(f.n)}<span class="tag">${f.tag}</span></h4><p>${esc(f.d)}</p></div>`).join('');
+
+/* ==================================================================
+   8. DASHBOARD
+================================================================== */
+(function(){
+  const yoy = SPEND_ACT/SPEND_PRE-1;
+  const pvPrice = sum(PRICE,p=>p.dPrice), pvVol = sum(PRICE,p=>p.dVol);
+  const tiles=[
+    ['Gasto externo 12M',usdM(SPEND_ACT),`${pct(SPEND_ACT/EMPRESA.ventas)} de las ventas`,''],
+    ['Variación interanual',(yoy>0?'+':'')+pct(yoy),`${usdAuto(pvPrice)} por precio · ${usdAuto(pvVol)} por volumen`,yoy>0?'bad':'good'],
+    ['Gasto direccionable',usdM(ADDRESSABLE),`${pct(ADDRESSABLE/SPEND_ACT)} del total`,''],
+    ['Ahorro identificado',usdM(OPP_TOTAL),`${pct(OPP_TOTAL/ADDRESSABLE)} del direccionable · ${pct(OPP_TOTAL/(EMPRESA.ventas*EMPRESA.ebitdaPct))} del EBITDA`,'good']
+  ];
+  $('#dashTiles').innerHTML = tiles.map(([l,v,s,c])=>`<div class="card" style="margin:0"><div class="bignum" style="color:${c==='good'?'var(--teal)':c==='bad'?'var(--bad)':'var(--ink)'}">${v}<small>${l}</small></div><div class="tiny">${s}</div></div>`).join('');
+
+  const wf = byL1.map(g=>({label:g.key,value:g.amt,color:L1_COLORS[g.key]}));
+  wf.push({label:'Gasto total',value:SPEND_ACT,type:'total'});
+  $('#chWfL1').innerHTML = chWaterfall(wf,{w:620,h:330});
+
+  $('#chTree').innerHTML = chTreemap(byL2.map(g=>({label:g.key,value:g.amt,color:L1_COLORS[CAT_BY_L2[g.key].l1]})),{w:620,h:400});
+  $('#treeLeg').innerHTML = L1S.map(l=>`<span><i class="dot" style="background:${L1_COLORS[l]}"></i>${esc(l)}</span>`).join('');
+
+  $('#chTrend').innerHTML = chLine([
+    {data:byMonth.map(m=>m.amt),color:'#051c2c',wdt:2.6,fill:'#051c2c'},
+    {data:byMonth.map(m=>m.dir),color:'#2251ff',wdt:2}
+  ],MESES.map(m=>m.key.slice(2)),{w:620,h:270});
+  $('#chTrend').insertAdjacentHTML('beforeend',
+    `<div class="legend"><span><i class="dot" style="background:#051c2c"></i>Gasto total</span><span><i class="dot" style="background:#2251ff"></i>Materias primas</span></div>`);
+
+  $('#nSupTxt').textContent = num(N_SUP);
+  $('#chPareto').innerHTML = chBarsH(bySup.slice(0,15).map(s=>({label:s.key,value:s.amt})),{w:620,labelW:186,pareto:false});
+  const top20 = bySup.slice(0,20), c20=sum(top20,s=>s.amt)/SPEND_ACT;
+  $('#chPareto').insertAdjacentHTML('beforeend',
+   `<div class="callout" style="margin:12px 0 0">Los <b>20 proveedores más grandes</b> concentran <b>${pct(c20)}</b> del gasto; los 10 primeros, ${pct(TOP10_PCT)}. La otra cara: <b>${num(tailSups.length)}</b> proveedores explican solo ${pct(TAIL_SPEND/SPEND_ACT)}.</div>`);
+
+  const kr = FRAG.filter(f=>f.amt>350e3).map(f=>({
+    x:f.amt, y:f.c.risk, r:f.amt, color:L1_COLORS[f.c.l1],
+    label: f.amt>2.5e6? f.c.l2 : ''
+  }));
+  $('#chKraljic').innerHTML = chScatter(kr,{w:900,h:440,xlab:'Impacto en el resultado — gasto anual (USD)',ylab:'Riesgo / complejidad de suministro',
+    quad:{x:3.0e6,y:3.0,labels:[
+      {x:.03,y:.06,t:'CUELLOS DE BOTELLA — asegurar suministro'},
+      {x:.97,y:.06,t:'ESTRATÉGICOS — alianza y contrato largo',a:'end'},
+      {x:.03,y:.95,t:'RUTINARIOS — catálogo y automatización'},
+      {x:.97,y:.95,t:'APALANCADOS — competencia y subasta',a:'end'}]},
+    fmtY:v=>num(v,1)});
+  $('#chKraljic').insertAdjacentHTML('beforeend',
+    `<div class="legend">${L1S.map(l=>`<span><i class="dot" style="background:${L1_COLORS[l]}"></i>${esc(l)}</span>`).join('')}</div>`);
+})();
+
+/* ==================================================================
+   9. CUBO
+================================================================== */
+const cubo={drill:[],sortK:'amt',sortD:-1};
+function fillSel(sel,opts,all='Todos'){sel.innerHTML=`<option value="">${all}</option>`+opts.map(o=>`<option>${esc(o)}</option>`).join('');}
+fillSel($('#fPlanta'),[...PLANTAS,'Corporativo']);
+fillSel($('#fL1'),L1S);
+fillSel($('#dispL1'),L1S);
+$('#idxCat').innerHTML = CATS.filter(c=>c.spend>1.5e6).map(c=>`<option>${esc(c.l2)}</option>`).join('');
+
+function cuboRows(){
+  const per=$('#fPer').value, pl=$('#fPlanta').value, l1=$('#fL1').value, ctr=$('#fCtr').value, q=$('#fTxt').value.toLowerCase().trim();
+  let rows = per==='12'?txAct : per==='prior'?txPre : TX;
+  if(pl) rows=rows.filter(r=>r.planta===pl);
+  if(l1) rows=rows.filter(r=>r.l1===l1);
+  if(ctr!=='') rows=rows.filter(r=>String(r.ctr)===ctr);
+  if(q) rows=rows.filter(r=>(r.sup+' '+r.l2+' '+r.l1).toLowerCase().includes(q));
+  cubo.drill.forEach(d=>{rows=rows.filter(r=>r[d.dim]===d.val);});
+  return rows;
+}
+function renderCubo(){
+  const rows=cuboRows();
+  const lvl=cubo.drill.length;
+  const dim = lvl===0?'l1':lvl===1?'l2':lvl===2?'sup':null;
+  const tot=sum(rows,r=>r.amt);
+  $('#crumb').innerHTML = `<b data-i="-1">Todo el gasto</b>`+cubo.drill.map((d,i)=>` › <b data-i="${i}">${esc(d.val)}</b>`).join('');
+  let html='';
+  if(dim){
+    const g=group(rows,r=>r[dim]);
+    g.sort((a,b)=>cubo.sortD*((cubo.sortK==='key')?String(a.key).localeCompare(b.key):(a[cubo.sortK]-b[cubo.sortK])));
+    html=`<table><thead><tr>
+      <th data-s="key">${dim==='l1'?'Nivel 1':dim==='l2'?'Categoría':'Proveedor'}</th>
+      <th class="num" data-s="amt">Gasto</th><th class="num">% del total</th>
+      <th class="num" data-s="rows">Líneas</th><th class="num">% bajo contrato</th>
+      <th>Peso</th></tr></thead><tbody>`+
+      g.map(r=>`<tr class="clk" data-v="${esc(r.key)}">
+        <td>${esc(r.key)}</td><td class="num">${usdAuto(r.amt)}</td><td class="num">${pct(r.amt/tot)}</td>
+        <td class="num">${num(r.rows)}</td>
+        <td class="num">${r.amt?`<span class="pill ${r.ctr/r.amt>.6?'good':r.ctr/r.amt>.3?'warn':'bad'}">${pct(r.ctr/r.amt,0)}</span>`:'—'}</td>
+        <td><div class="bar-mini"><i style="width:${(r.amt/g[0].amt*100).toFixed(1)}%"></i></div></td></tr>`).join('')+
+      `<tr class="tot"><td>Total</td><td class="num">${usdAuto(tot)}</td><td class="num">100,0%</td><td class="num">${num(rows.length)}</td><td class="num">${pct(sum(rows,r=>r.ctr?r.amt:0)/tot,0)}</td><td></td></tr></tbody></table>`;
+  } else {
+    const g=[...rows].sort((a,b)=>b.amt-a.amt).slice(0,300);
+    html=`<div class="scrollY"><table><thead><tr><th>Mes</th><th>Categoría</th><th>Proveedor</th><th>Planta</th>
+      <th class="num">Cantidad</th><th>UOM</th><th class="num">Precio unitario</th><th class="num">Monto</th><th>Contrato</th></tr></thead><tbody>`+
+      g.map(r=>`<tr><td>${r.mk}</td><td>${esc(r.l2)}</td><td>${esc(r.sup)}</td><td>${esc(r.planta)}</td>
+        <td class="num">${num(r.qty,1)}</td><td>${r.uom}</td><td class="num">${num(r.price,2)}</td>
+        <td class="num">${usdK(r.amt)}</td><td>${r.ctr?'<span class="pill good">Sí</span>':'<span class="pill bad">No</span>'}</td></tr>`).join('')+
+      `</tbody></table></div>`;
+  }
+  $('#cuboTable').innerHTML=html;
+  $('#cuboFoot').textContent = `${num(rows.length)} líneas de compra · ${usdAuto(tot)} · ${num(group(rows,r=>r.sup).length)} proveedores`+(dim?'':' · mostrando las 300 líneas más grandes');
+  $('#cuboTable').querySelectorAll('tr.clk').forEach(tr=>tr.onclick=()=>{
+    cubo.drill.push({dim,val:tr.dataset.v}); renderCubo();});
+  $('#cuboTable').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{
+    if(cubo.sortK===th.dataset.s)cubo.sortD*=-1;else{cubo.sortK=th.dataset.s;cubo.sortD=-1;} renderCubo();});
+  $('#crumb').querySelectorAll('b').forEach(b=>b.onclick=()=>{cubo.drill=cubo.drill.slice(0,+b.dataset.i+1);renderCubo();});
+}
+['#fPer','#fPlanta','#fL1','#fCtr'].forEach(s=>$(s).onchange=()=>{cubo.drill=[];renderCubo();});
+$('#fTxt').oninput=()=>{cubo.drill=[];renderCubo();};
+$('#btnReset').onclick=()=>{['#fPlanta','#fL1','#fCtr','#fTxt'].forEach(s=>$(s).value='');$('#fPer').value='12';cubo.drill=[];renderCubo();};
+renderCubo();
+
+/* ==================================================================
+   10. PRECIO & PPV
+================================================================== */
+(function(){
+  const dP=sum(PRICE,p=>p.dPrice), dV=sum(PRICE,p=>p.dVol);
+  $('#chPVM').innerHTML = chWaterfall([
+    {label:'Gasto 12 meses anteriores',value:SPEND_PRE,type:'total'},
+    {label:'Efecto precio',value:dP,color:dP>0?'#e5546c':'#00b8a2'},
+    {label:'Efecto volumen',value:dV,color:'#00a9f4'},
+    {label:'Gasto últimos 12 meses',value:SPEND_ACT,type:'total'}
+  ],{w:620,h:320});
+  const infl = dP/SPEND_PRE;
+  $('#chPVM').insertAdjacentHTML('beforeend',
+   `<div class="callout ${infl>.05?'warn':''}" style="margin:12px 0 0">De los ${usdAuto(SPEND_ACT-SPEND_PRE)} adicionales, <b>${usdAuto(dP)}</b> son puro precio (${pct(infl)} de inflación de compra sobre la base) y <b>${usdAuto(dV)}</b> es volumen real. La inflación de compra es lo que compras tiene que defender; el volumen lo explica el negocio.</div>`);
+
+  const pvm=[...PRICE].sort((a,b)=>b.dPrice-a.dPrice);
+  $('#pvmTable').innerHTML = `<table><thead><tr><th>Categoría</th><th class="num">Gasto 12M</th>
+    <th class="num">Precio anterior</th><th class="num">Precio actual</th><th class="num">Δ precio %</th>
+    <th class="num">Efecto precio</th><th class="num">Efecto volumen</th></tr></thead><tbody>`+
+    pvm.map(p=>`<tr><td>${esc(p.c.l2)}</td><td class="num">${usdAuto(p.amt)}</td>
+      <td class="num">${num(p.pPre,2)}</td><td class="num">${num(p.wavg,2)}</td>
+      <td class="num"><span class="pill ${p.wavg/p.pPre-1>.08?'bad':p.wavg/p.pPre-1>0?'warn':'good'}">${(p.wavg>p.pPre?'+':'')+pct(p.wavg/p.pPre-1)}</span></td>
+      <td class="num">${usdAuto(p.dPrice)}</td><td class="num">${usdAuto(p.dVol)}</td></tr>`).join('')+
+    `<tr class="tot"><td>Total</td><td class="num">${usdAuto(SPEND_ACT)}</td><td></td><td></td><td></td>
+      <td class="num">${usdAuto(dP)}</td><td class="num">${usdAuto(dV)}</td></tr></tbody></table>`;
+
+  function renderDisp(){
+    const s=$('#dispSort').value, l1=$('#dispL1').value;
+    let rows=PRICE.filter(p=>p.nCombos>=3 && (!l1||p.c.l1===l1));
+    rows.sort((a,b)=> s==='gap'?b.gapUsd-a.gapUsd : s==='pct'?b.gapPct-a.gapPct : b.amt-a.amt);
+    const top=rows.slice(0,16);
+    $('#chDisp').innerHTML = chDumbbell(top.map(p=>({label:p.c.l2,min:p.pmin,max:p.pmax,p25:p.p25,avg:p.wavg,gapPct:p.gapPct})),{w:660});
+    $('#chDisp').insertAdjacentHTML('beforeend',
+      `<div class="legend"><span><i class="dot" style="background:#00b8a2;border-radius:50%"></i>Precio del cuartil bueno (P25)</span><span><i class="dot" style="background:#051c2c;border-radius:50%"></i>Promedio ponderado pagado</span><span><i class="dot" style="background:#dde4ea"></i>Rango mín–máx</span><span>Cada fila usa su propia escala</span></div>`);
+    $('#dispTable').innerHTML = `<table><thead><tr><th>Material</th><th>UOM</th><th class="num">Combinaciones proveedor×planta</th>
+      <th class="num">Mín</th><th class="num">P25</th><th class="num">Prom. ponderado</th><th class="num">Máx</th>
+      <th class="num">Brecha %</th><th class="num">Brecha USD/año</th></tr></thead><tbody>`+
+      rows.map(p=>`<tr><td>${esc(p.c.l2)}</td><td>${p.c.uom}</td><td class="num">${p.nCombos}</td>
+        <td class="num">${num(p.pmin,2)}</td><td class="num">${num(p.p25,2)}</td>
+        <td class="num"><b>${num(p.wavg,2)}</b></td><td class="num">${num(p.pmax,2)}</td>
+        <td class="num"><span class="pill ${p.gapPct>.08?'bad':p.gapPct>.04?'warn':'n'}">${pct(p.gapPct)}</span></td>
+        <td class="num">${usdAuto(p.gapUsd)}</td></tr>`).join('')+
+      `<tr class="tot"><td>Total brecha al P25</td><td colspan="7"></td><td class="num">${usdAuto(sum(rows,p=>p.gapUsd))}</td></tr></tbody></table>`;
+  }
+  $('#dispSort').onchange=renderDisp; $('#dispL1').onchange=renderDisp; renderDisp();
+
+  function renderIdx(){
+    const l2=$('#idxCat').value, c=CAT_BY_L2[l2];
+    const serie=MESES.map(mo=>{const r=TX.filter(t=>t.cid===c.id&&t.m===mo.i);const q=sum(r,x=>x.qty);return q?sum(r,x=>x.amt)/q:null;});
+    const b=serie[0];
+    const mine=serie.map(v=>v/b*100);
+    const idx=MESES.map(mo=>100*Math.pow(1+c.trend,mo.i/12)*(1+.02*Math.sin(mo.i/2.4)));
+    $('#chIdx').innerHTML = chLine([
+      {data:mine,color:'#051c2c',wdt:2.6},{data:idx,color:'#f5a623',wdt:2.2}
+    ],MESES.map(m=>m.key.slice(2)),{w:900,h:280,fmt:v=>num(v,0)});
+    const gap=mine[23]-idx[23];
+    $('#chIdx').insertAdjacentHTML('beforeend',
+      `<div class="legend"><span><i class="dot" style="background:#051c2c"></i>Precio pagado (base 100)</span><span><i class="dot" style="background:#f5a623"></i>Índice de referencia del insumo</span></div>
+       <div class="callout ${gap>3?'warn':'good'}" style="margin-top:10px">${gap>3
+        ?`Tu precio va <b>${num(gap,1)} puntos por sobre</b> el índice de referencia después de 24 meses. Sobre ${usdAuto(PRICE_BY_L2[l2].amt)} de gasto anual eso son <b>${usdAuto(PRICE_BY_L2[l2].amt*gap/100)}</b>. Pide la apertura de la fórmula de ajuste.`
+        :`Tu precio se movió en línea con el índice (${num(gap,1)} puntos de diferencia). Acá el ahorro no está en la fórmula sino en el margen o en la especificación.`}</div>`);
+  }
+  $('#idxCat').onchange=renderIdx; renderIdx();
+})();
+
+/* ==================================================================
+   11. LONG TAIL
+================================================================== */
+(function(){
+  const ordered=bySup;
+  let cum=0,n80=0;
+  for(const s of ordered){cum+=s.amt;n80++;if(cum>=SPEND_ACT*0.8)break;}
+  const tailRows = tailSups.length;
+  const ordersTail = sum(txAct.filter(t=>tailSups.some(s=>s.key===t.sup)),()=>1);
+  const tiles=[
+    ['Proveedores activos',num(N_SUP),'en los últimos 12 meses',''],
+    ['Explican el 80%',num(n80),`${pct(n80/N_SUP)} de los proveedores`,''],
+    ['Proveedores de cola',num(tailRows),`< ${usdK(TAIL_LIMIT)} al año cada uno`,'warn'],
+    ['Gasto en la cola',usdAuto(TAIL_SPEND),`${pct(TAIL_SPEND/SPEND_ACT)} del gasto total`,'']
+  ];
+  $('#tailTiles').innerHTML = tiles.map(([l,v,s,c])=>`<div class="card" style="margin:0"><div class="bignum" style="color:${c==='warn'?'var(--warn)':'var(--ink)'}">${v}<small>${l}</small></div><div class="tiny">${s}</div></div>`).join('');
+
+  // curva de Pareto de proveedores
+  (function(){
+    const w=900,h=320,pad={l:56,r:16,t:16,b:40};
+    const N=ordered.length; let acc=0;
+    const pts=ordered.map((s,i)=>{acc+=s.amt;return [i,acc/SPEND_ACT];});
+    const X=i=>pad.l+(w-pad.l-pad.r)*i/(N-1), Y=v=>pad.t+(h-pad.t-pad.b)*(1-v);
+    let g='';
+    for(let k=0;k<=4;k++){const v=k/4;g+=`<line x1="${pad.l}" y1="${Y(v)}" x2="${w-pad.r}" y2="${Y(v)}" stroke="#eef2f6"/>`+txt(pad.l-6,Y(v)+3,pct(v,0),{a:'end',fs:10});}
+    g+=`<polygon points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')} ${X(N-1)},${Y(0)} ${X(0)},${Y(0)}" fill="#2251ff" opacity=".13"/>`;
+    g+=`<polyline points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#2251ff" stroke-width="2.6"/>`;
+    g+=`<line x1="${pad.l}" y1="${Y(.8)}" x2="${w-pad.r}" y2="${Y(.8)}" stroke="#e5546c" stroke-dasharray="4 4"/>`;
+    g+=txt(w-pad.r,Y(.8)-6,'80% del gasto',{a:'end',fs:10.5,fw:700,fill:'#c73050'});
+    g+=`<line x1="${X(n80)}" y1="${pad.t}" x2="${X(n80)}" y2="${h-pad.b}" stroke="#e5546c" stroke-dasharray="4 4"/>`;
+    g+=txt(X(n80)+6,pad.t+14,`${n80} proveedores`,{fs:10.5,fw:700,fill:'#c73050'});
+    const xTail=X(N-tailRows);
+    g+=`<rect x="${xTail}" y="${pad.t}" width="${w-pad.r-xTail}" height="${h-pad.t-pad.b}" fill="#f5a623" opacity=".10"/>`;
+    g+=txt((xTail+w-pad.r)/2,h-pad.b-10,'cola larga',{a:'middle',fs:10.5,fw:700,fill:'#b57900'});
+    for(let k=0;k<=5;k++){const i=Math.round((N-1)*k/5);g+=txt(X(i),h-pad.b+16,num(i),{a:'middle',fs:10});}
+    g+=txt(w/2,h-6,'Proveedores ordenados de mayor a menor gasto',{a:'middle',fs:10.5,fw:700});
+    $('#chTail').innerHTML = svg(w,h,g);
+  })();
+
+  const tailByCat = group(txAct.filter(t=>tailSups.some(s=>s.key===t.sup)),r=>r.l2);
+  $('#tailTable').innerHTML = `<table><thead><tr><th>Categoría</th><th class="num">Gasto en la cola</th>
+    <th class="num">Proveedores de cola</th><th class="num">Líneas</th><th>Tratamiento sugerido</th></tr></thead><tbody>`+
+    tailByCat.map(g=>{
+      const sups=new Set(txAct.filter(t=>t.l2===g.key&&tailSups.some(s=>s.key===t.sup)).map(t=>t.sup));
+      const trat = ['Repuestos y MRO','Material POP','Hardware TI'].includes(g.key)?'Catálogo cerrado + tarjeta de compra'
+        :['Consultoría y legal','Agencias creativas','Mantención contratada'].includes(g.key)?'Panel de proveedores preaprobados con tarifario'
+        :['Viajes y hotelería'].includes(g.key)?'Política de viajes + agencia única'
+        :'Agregación de volumen en el proveedor principal';
+      return `<tr><td>${esc(g.key)}</td><td class="num">${usdAuto(g.amt)}</td><td class="num">${sups.size}</td>
+        <td class="num">${num(g.rows)}</td><td>${trat}</td></tr>`;
+    }).join('')+`</tbody></table>`;
+
+  const fr = FRAG.filter(f=>f.amt>400e3);
+  $('#chFrag').innerHTML = chScatter(fr.map(f=>({x:f.amt,y:f.n,r:f.gap||f.amt*.01,color:L1_COLORS[f.c.l1],
+    label: (f.n>=6&&f.amt>1.2e6)?f.c.l2:''})),
+    {w:900,h:400,xlab:'Gasto anual de la categoría (USD)',ylab:'Nº de proveedores',
+     quad:{x:2e6,y:5,labels:[{x:.97,y:.06,t:'CONSOLIDAR PRIMERO',a:'end'}]},fmtY:v=>num(v,0)});
+
+  $('#fragTable').innerHTML = `<table><thead><tr><th>Categoría</th><th class="num">Gasto 12M</th>
+    <th class="num">Proveedores</th><th class="num">HHI</th><th class="num">Share del nº 1</th>
+    <th class="num">Brecha de precio</th><th>Diagnóstico</th></tr></thead><tbody>`+
+    FRAG.map(f=>{
+      const d = f.hhi<0.25?'<span class="pill bad">Muy fragmentado</span>':f.hhi<0.4?'<span class="pill warn">Fragmentado</span>':
+                f.top1>0.85?'<span class="pill info">Dependencia de un proveedor</span>':'<span class="pill good">Concentración sana</span>';
+      return `<tr><td>${esc(f.c.l2)}</td><td class="num">${usdAuto(f.amt)}</td><td class="num">${f.n}</td>
+        <td class="num">${num(f.hhi,2)}</td><td class="num">${pct(f.top1,0)}</td>
+        <td class="num">${f.gap?usdAuto(f.gap):'—'}</td><td>${d}</td></tr>`;
+    }).join('')+`</tbody></table>`;
+})();
+
+/* ==================================================================
+   12. CLEAN SHEET
+================================================================== */
+$('#csSel').innerHTML = CLEAN_SHEETS.map((c,i)=>`<option value="${i}">${esc(c.cat)} (US$/${c.uom})</option>`).join('');
+let csIdx=0;
+function renderCS(){
+  const cs=CLEAN_SHEETS[csIdx];
+  $('#csHint').textContent = cs.hint;
+  $('#csInputs').innerHTML = cs.inputs.map(i=>`
+    <div class="field"><label>${esc(i.l)} <span class="v" id="v-${i.k}">${num(cs.val[i.k],i.step<1?(i.step<.05?3:2):0)} ${esc(i.u)}</span></label>
+    <input type="range" data-k="${i.k}" min="${i.min}" max="${i.max}" step="${i.step}" value="${cs.val[i.k]}"></div>`).join('');
+  $('#csInputs').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{
+    const i=cs.inputs.find(x=>x.k===inp.dataset.k);
+    cs.val[i.k]=+inp.value;
+    $('#v-'+i.k).textContent = num(+inp.value,i.step<1?(i.step<.05?3:2):0)+' '+i.u;
+    drawCS();
+  });
+  drawCS();
+}
+function drawCS(){
+  const cs=CLEAN_SHEETS[csIdx], r=csResult(cs);
+  const items=r.parts.map(p=>({label:p.label,value:p.v,color:p.color}));
+  items.push({label:'Should-cost',value:r.should,type:'total'});
+  items.push({label:'Precio pagado hoy',value:r.actual,type:'total',color:'#e5546c'});
+  $('#csChart').innerHTML = chWaterfall(items,{w:660,h:380,fmt:v=>num(v,v<50?2:0)});
+
+  const gapUnit=r.actual-r.should;
+  $('#csTiles').innerHTML = [
+    ['Should-cost',num(r.should,r.should<50?2:0)+' USD/'+cs.uom,'costo reconstruido desde los drivers',''],
+    ['Precio pagado',num(r.actual,r.actual<50?2:0)+' USD/'+cs.uom,'promedio ponderado últimos 12 meses',''],
+    ['Brecha',pct(r.gapPct)+' · '+num(gapUnit,gapUnit<50?2:0)+' USD/'+cs.uom,`${usdAuto(r.gapUsd)} al año sobre ${num(r.qty,0)} ${cs.uom}`,gapUnit>0?'bad':'good']
+  ].map(([l,v,s,c])=>`<div class="card" style="margin:0"><div class="bignum" style="color:${c==='bad'?'var(--bad)':c==='good'?'var(--teal)':'var(--ink)'}">${v}<small>${l}</small></div><div class="tiny">${s}</div></div>`).join('');
+
+  const big=[...r.parts].sort((a,b)=>b.v-a.v);
+  const p=PRICE_BY_L2[cs.cat];
+  const script=[];
+  script.push({t:`Partir por el hecho, no por la pedida`,d:`El promedio ponderado pagado en los últimos 12 meses es ${num(r.actual,2)} USD/${cs.uom} sobre ${num(r.qty,0)} ${cs.uom}. El modelo de costos reconstruido da ${num(r.should,2)}. La brecha es ${pct(r.gapPct)}, equivalente a ${usdAuto(r.gapUsd)} al año.`});
+  script.push({t:`${big[0].label} explica ${pct(big[0].v/r.should)} del costo`,d:`Con ${num(big[0].v,2)} USD/${cs.uom}, es donde se decide el precio. Pedir la referencia de índice y la fórmula de traspaso: si el insumo baja, el precio tiene que bajar en el mismo mes.`});
+  if(p&&p.nCombos>=2) script.push({t:`Ya existe alguien que lo hace más barato`,d:`Dentro de la propia base de compras el cuartil bueno paga ${num(p.p25,2)} USD/${cs.uom} contra ${num(p.wavg,2)} de promedio. No es una hipótesis: es un precio que la compañía ya obtuvo.`});
+  const marg=r.parts.find(x=>/[Mm]argen/.test(x.label));
+  if(marg) script.push({t:`El margen está sobre la mesa, pero es lo último`,d:`El modelo asume ${num(marg.v,2)} USD/${cs.uom} de margen. Atacar primero merma, rendimiento y velocidad de línea — ahí el proveedor gana también. El margen se discute al final y con volumen comprometido a cambio.`});
+  script.push({t:`Cerrar con una contraprestación`,d:`Ofrecer horizonte de volumen, plazo de pago o forecast compartido a cambio del precio. Un clean sheet sin algo que dar termina en una pelea de posiciones.`});
+  $('#csScript').innerHTML = script.map((s,i)=>`<div class="opp"><h4>${i+1}. ${esc(s.t)}</h4><p>${esc(s.d)}</p></div>`).join('');
+}
+$('#csSel').onchange=e=>{csIdx=+e.target.value;renderCS();};
+$('#csReset').onclick=()=>{const cs=CLEAN_SHEETS[csIdx];cs.val={...cs.base};renderCS();};
+renderCS();
+
+/* ==================================================================
+   13. OPORTUNIDADES
+================================================================== */
+(function(){
+  const byLever={};
+  OPPS.forEach(o=>{byLever[o.lever]=(byLever[o.lever]||0)+o.usd});
+  const levers=Object.entries(byLever).sort((a,b)=>b[1]-a[1]);
+
+  const quick = sum(OPPS.filter(o=>o.dif===1),o=>o.usd);
+  $('#oppTiles').innerHTML=[
+    ['Ahorro identificado',usdM(OPP_TOTAL),`${pct(OPP_TOTAL/ADDRESSABLE)} del gasto direccionable`,'good'],
+    ['Impacto en EBITDA','+'+pct(OPP_TOTAL/(EMPRESA.ventas*EMPRESA.ebitdaPct)),`sobre un EBITDA de ${usdM(EMPRESA.ventas*EMPRESA.ebitdaPct)}`,'good'],
+    ['Quick wins (dificultad baja)',usdM(quick),`${pct(quick/OPP_TOTAL)} del total, en menos de 6 meses`,''],
+    ['Oportunidades levantadas',num(OPPS.length),`en ${levers.length} palancas distintas`,'']
+  ].map(([l,v,s,c])=>`<div class="card" style="margin:0"><div class="bignum" style="color:${c==='good'?'var(--teal)':'var(--ink)'}">${v}<small>${l}</small></div><div class="tiny">${s}</div></div>`).join('');
+
+  const wf=[{label:'Gasto direccionable',value:ADDRESSABLE,type:'total'}]
+    .concat(levers.map(([l,v])=>({label:l,value:-v,color:LEVER_COLOR[l]||'#00b8a2'})))
+    .concat([{label:'Gasto objetivo',value:ADDRESSABLE-OPP_TOTAL,type:'total'}]);
+  $('#chOppWf').innerHTML = chWaterfall(wf,{w:900,h:380});
+
+  $('#chOppScatter').innerHTML = chScatter(OPPS.filter(o=>o.usd>80e3).map(o=>({
+    x:4-o.dif+ (o.meses<=4?.4:o.meses<=8?0:-.4), y:o.usd, r:o.usd, color:LEVER_COLOR[o.lever]||'#2251ff',
+    label:o.usd>700e3?(o.cat.length>18?o.cat.slice(0,17)+'…':o.cat):''
+  })),{w:620,h:400,xlab:'Facilidad de ejecución →',ylab:'Ahorro anual (USD)',
+      quad:{x:2.4,y:600e3},fmtX:v=>['','Difícil','','Medio','','Fácil'][Math.round(v)]||'',fmtY:usdAuto});
+
+  const waves=[
+    {n:'Ola 1 — meses 0 a 4',f:o=>o.meses<=4,d:'Sin renegociar contratos: cumplimiento, cola larga y gestión de la demanda. Se hace con reglas y con el ERP.'},
+    {n:'Ola 2 — meses 4 a 9',f:o=>o.meses>4&&o.meses<=8,d:'Armonización de precios y capital de trabajo. Requiere sentarse con los proveedores actuales, no cambiarlos.'},
+    {n:'Ola 3 — meses 9 a 18',f:o=>o.meses>8,d:'Consolidación, clean sheets y fórmulas de indexación. Licitación formal, cambio de proveedor y apertura de costos.'}
+  ];
+  $('#waves').innerHTML = waves.map(w=>{
+    const os=OPPS.filter(w.f), v=sum(os,o=>o.usd);
+    return `<div class="phase"><h4>${w.n}<span class="tag" style="color:var(--teal)">${usdM(v)}</span></h4>
+      <p>${w.d}</p><div class="tiny" style="margin-top:6px"><b>${os.length} oportunidades</b> · ${[...new Set(os.map(o=>o.lever))].join(' · ')}</div></div>`;
+  }).join('');
+
+  $('#oppLever').innerHTML = '<option value="">Todas</option>'+levers.map(([l])=>`<option>${esc(l)}</option>`).join('');
+  function renderOpps(){
+    const lv=$('#oppLever').value, df=$('#oppDif').value;
+    const rows=OPPS.filter(o=>(!lv||o.lever===lv)&&(!df||String(o.dif)===df));
+    $('#oppList').innerHTML = rows.map(o=>`
+      <div class="opp" style="border-left-color:${LEVER_COLOR[o.lever]||'#2251ff'}">
+        <h4><span>${esc(o.cat)} — ${esc(o.lever)}</span><span class="imp">${usdAuto(o.usd)}/año</span></h4>
+        <p>${esc(o.desc)}</p>
+        <div class="meta">
+          <span class="pill info">${esc(AGENTES[o.agente])}</span>
+          <span class="pill ${o.dif===1?'good':o.dif===2?'warn':'bad'}">Dificultad ${['','baja','media','alta'][o.dif]}</span>
+          <span class="pill n">${o.meses} meses a impacto</span>
+          <span class="pill n">${pct(o.usd/o.base)} del gasto de la base</span>
+          ${o.cashOnce?`<span class="pill info">+${usdAuto(o.cashOnce)} de caja por una vez</span>`:''}
+        </div></div>`).join('');
+  }
+  $('#oppLever').onchange=renderOpps; $('#oppDif').onchange=renderOpps; renderOpps();
+})();
+
+/* ==================================================================
+   13b. SOURCING & LICITACIÓN (Fase 2)
+================================================================== */
+const CS_BY_CAT = {}; CLEAN_SHEETS.forEach(cs=>{CS_BY_CAT[cs.cat]=csResult(cs).should;});
+const SRC = {cat:null, of:[], pesos:{precio:55,calidad:20,capacidad:15,sost:10}, auction:null};
+
+$('#srcCat').innerHTML = CATS.filter(c=>c.spend>400e3)
+  .sort((a,b)=>PRICE_BY_L2[b.l2].amt-PRICE_BY_L2[a.l2].amt)
+  .map(c=>`<option value="${c.id}">${esc(c.l2)} — ${usdAuto(PRICE_BY_L2[c.l2].amt)}</option>`).join('');
+
+function pisoTecnico(cat){
+  const p=PRICE_BY_L2[cat.l2];
+  return CS_BY_CAT[cat.l2] ? CS_BY_CAT[cat.l2]*1.03 : p.p25*0.96;
+}
+function genOfertas(cat){
+  const p=PRICE_BY_L2[cat.l2], r=mulberry32(cat.id*7919+13), piso=pisoTecnico(cat);
+  const g=group(txAct.filter(t=>t.cid===cat.id),t=>t.sup).slice(0,6);
+  const mk=(nombre,inc,share,precio)=>({
+    nombre, inc, shareHoy:share,
+    precio:+precio.toFixed(precio<50?3:2),
+    cap:+Math.min(1,Math.max(.28, inc? share*1.9+0.22+0.25*r() : 0.30+0.45*r())).toFixed(2),
+    calidad:+(inc?3.2+1.7*r():2.8+1.7*r()).toFixed(1),
+    servicio:+(inc?3.1+1.9*r():2.6+1.9*r()).toFixed(1),
+    sost:+(2.2+2.8*r()).toFixed(1),
+    plazo:[30,45,60,60,75,90][Math.floor(r()*6)],
+    merma:+(0.4+2.6*r()).toFixed(1),
+    flete:+(p.wavg*(0.006+0.032*r())).toFixed(p.wavg<50?3:2),
+    lead:Math.round(10+50*r())
+  });
+  const out=g.map(s=>mk(s.key,true,s.amt/p.amt,Math.max(piso*1.02,(s.amt/s.qty)*(0.93+0.06*r()))));
+  out.push(mk('Challenger Andino SPA',false,0,Math.max(piso*1.00,p.p25*(0.94+0.06*r()))));
+  out.push(mk('Global Sourcing Partners',false,0,Math.max(piso*1.015,p.p25*(0.96+0.07*r()))));
+  return out;
+}
+const DPO_ACT = sum(txAct,t=>t.amt*SUPPLIERS[t.sup].plazo)/SPEND_ACT;
+function baseTcoDe(cat,of){
+  const p=PRICE_BY_L2[cat.l2], inc=of.filter(o=>o.inc);
+  const fl=inc.length?sum(inc,o=>o.flete)/inc.length:0;
+  const me=inc.length?sum(inc,o=>o.merma)/inc.length:0;
+  return p.wavg + fl + p.wavg*me/100 - p.wavg*(DPO_ACT-30)/365*EMPRESA.wacc;
+}
+const tcoOf = o => o.precio + o.flete + o.precio*o.merma/100 - o.precio*(o.plazo-30)/365*EMPRESA.wacc;
+function scoreOf(o,all){
+  const w=SRC.pesos, sw=w.precio+w.calidad+w.capacidad+w.sost;
+  const minT=Math.min(...all.map(tcoOf));
+  return (w.precio*(minT/tcoOf(o)) + w.calidad*((o.calidad+o.servicio)/10) + w.capacidad*o.cap + w.sost*(o.sost/5))/sw;
+}
+const ESCENARIOS=[
+  {k:'costo', n:'Menor costo total (TCO)', d:'Adjudica al TCO más bajo, respetando capacidad y las restricciones que fijaste arriba.'},
+  {k:'precio',n:'Menor precio de lista',   d:'La trampa clásica: ordena solo por precio e ignora flete, merma y plazo de pago.'},
+  {k:'score', n:'Mejor evaluado',          d:'Ordena por el score ponderado con tus criterios. Es el que defiende una decisión ante auditoría.'},
+  {k:'inc',   n:'Prioriza incumbentes',    d:'Mantiene a los proveedores actuales adelante. Menos ahorro, pero cero riesgo de transición.'}
+];
+function adjudicar(esc){
+  const of=SRC.of.map(o=>({...o,tco:tcoOf(o),score:scoreOf(o,SRC.of)}));
+  const ord = esc==='costo' ? of.sort((a,b)=>a.tco-b.tco)
+            : esc==='precio'? of.sort((a,b)=>a.precio-b.precio)
+            : esc==='score' ? of.sort((a,b)=>b.score-a.score)
+            : of.sort((a,b)=>(b.inc-a.inc)||(a.tco-b.tco));
+  const tope=+$('#srcCap').value, minP=+$('#srcMinProv').value;
+  let rem=1; const al=[];
+  ord.forEach(o=>{
+    if(rem<=0.001) return;
+    const faltan=Math.max(0,minP-al.length-1);
+    const a=Math.min(o.cap,tope,rem-faltan*0.05);
+    if(a>0.005){al.push({...o,share:a}); rem-=a;}
+  });
+  for(const a of al){ if(rem<=0.001)break; const add=Math.min(Math.min(a.cap,tope)-a.share,rem); a.share+=add; rem-=add; }
+  if(rem>0.001&&al.length) al[0].share+=rem;
+  return al;
+}
+function evalEsc(esc){
+  const al=adjudicar(esc), p=PRICE_BY_L2[SRC.cat.l2];
+  const precio=sum(al,a=>a.share*p.qty*a.precio);
+  const flete =sum(al,a=>a.share*p.qty*a.flete);
+  const tco   =sum(al,a=>a.share*p.qty*a.tco);
+  const base=baseTcoDe(SRC.cat,SRC.of)*p.qty;
+  return {esc, al, precio, flete, tco, nprov:al.length, base, ahorro:base-tco};
+}
+function renderSourcing(){
+  SRC.cat = CATS.find(c=>c.id===+$('#srcCat').value);
+  if(!SRC.of.length || SRC.ofCat!==SRC.cat.id){ SRC.of=genOfertas(SRC.cat); SRC.ofCat=SRC.cat.id; SRC.auction=null; }
+  const c=SRC.cat, p=PRICE_BY_L2[c.l2], u=c.uom;
+  const dec = v => u==='unidad'||p.wavg<50 ? 3 : 2;
+
+  /* --- pesos --- */
+  const PL=[['precio','Costo total de propiedad'],['calidad','Calidad y servicio'],['capacidad','Capacidad y flexibilidad'],['sost','Sostenibilidad y trazabilidad']];
+  const swt=PL.reduce((s,[k])=>s+SRC.pesos[k],0);
+  $('#srcPesos').innerHTML = PL.map(([k,l])=>`
+    <div class="field"><label>${l} <span class="v">${pct(SRC.pesos[k]/swt,0)}</span></label>
+    <input type="range" data-w="${k}" min="0" max="80" step="5" value="${SRC.pesos[k]}"></div>`).join('');
+  $('#srcPesos').querySelectorAll('input').forEach(i=>i.oninput=()=>{SRC.pesos[i.dataset.w]=+i.value;renderSourcing();});
+  $('#srcPesoNota').innerHTML = SRC.pesos.precio/swt>0.7
+    ? `<b>Peso del precio en ${pct(SRC.pesos.precio/swt,0)}.</b> Con esto el proceso es prácticamente una subasta: te vas a quedar con el más barato aunque tenga la peor capacidad. Válido en categorías rutinarias, peligroso en ${c.risk>=3.5?'una como esta, con riesgo de suministro '+num(c.risk,1)+'/5':'materiales críticos'}.`
+    : c.risk>=3.5
+      ? `Riesgo de suministro <b>${num(c.risk,1)}/5</b>: bien que el precio no domine. En categorías críticas el criterio que más plata ahorra a 3 años es la capacidad, no el precio del año 1.`
+      : `Mezcla razonable. Regla práctica: el precio pesa 55–65% en categorías apalancadas y 40–50% en estratégicas.`;
+
+  /* --- tiles --- */
+  const bTco=baseTcoDe(c,SRC.of), rec=evalEsc('score'), mejor=Math.min(...SRC.of.map(tcoOf));
+  $('#srcTiles').innerHTML=[
+    ['Gasto anual en juego',usdAuto(p.amt),`${num(p.qty,1)} ${u} · precio actual ${num(p.wavg,dec())} USD/${u} (TCO ${num(bTco,dec())})`,''],
+    ['Oferentes',num(SRC.of.length),`${SRC.of.filter(o=>o.inc).length} incumbentes · ${SRC.of.filter(o=>!o.inc).length} challengers`,''],
+    ['Mejor oferta (TCO)',num(mejor,dec())+' USD/'+u,`${pct((bTco-mejor)/bTco)} bajo el TCO actual de ${num(bTco,dec())}`,mejor<bTco?'good':'bad'],
+    ['Ahorro del escenario recomendado',usdAuto(rec.ahorro),`${pct(rec.ahorro/rec.base)} sobre el costo total actual`,rec.ahorro>0?'good':'bad']
+  ].map(([l,v,s,cl])=>`<div class="card" style="margin:0"><div class="bignum" style="color:${cl==='good'?'var(--teal)':cl==='bad'?'var(--bad)':'var(--ink)'}">${v}<small>${l}</small></div><div class="tiny">${s}</div></div>`).join('');
+
+  /* --- pliego --- */
+  const nl=+$('#srcLotes').value;
+  $('#srcPliego').innerHTML=`
+   <b>Objeto.</b> Suministro de ${esc(c.l2)} para Chocolates Andina S.A., ${num(p.qty,1)} ${u}/año, entrega en ${nl===3?'Santiago, Valparaíso y Talca':'las 3 plantas'}.<br>
+   <b>Vigencia.</b> 24 meses, con revisión de fórmula semestral y precio firme el primer semestre.<br>
+   <b>Lotes.</b> ${nl===1?'Lote único.':nl===2?'2 lotes; se permite adjudicación parcial.':'3 lotes, uno por planta; se permite adjudicación parcial y oferta por lote o por el total.'} Tope de adjudicación por proveedor: ${pct(+$('#srcCap').value,0)}. Mínimo ${$('#srcMinProv').value} proveedor(es) adjudicado(s).<br>
+   <b>A quién invitar.</b> ${SRC.of.filter(o=>o.inc).length} incumbentes más 2 challengers. Sin un challenger creíble el proceso no mueve el precio.<br>
+   <b>Estructura de precio exigida.</b> USD/${u} abierto en materia prima indexada, conversión, logística y margen. Fórmula de indexación con índice público, frecuencia y <b>simetría</b>.<br>
+   <b>Además del precio se debe cotizar.</b> Flete a cada planta, plazo de pago, merma garantizada, lead time, mínimo de pedido y capacidad comprometida.<br>
+   ${CS_BY_CAT[c.l2]?`<b>Referencia interna (no compartir).</b> Should-cost del clean sheet: ${num(CS_BY_CAT[c.l2],dec())} USD/${u}. Cualquier oferta bajo ${num(CS_BY_CAT[c.l2]*0.97,dec())} merece revisión: o encontraron algo que tu modelo no ve, o no van a poder cumplir.<br>`:''}
+   <b>Criterio de adjudicación.</b> ${PL.map(([k,l])=>l+' '+pct(SRC.pesos[k]/swt,0)).join(' · ')}.<br>
+   <b>Cronograma.</b> S1-2 RFI y lista corta · S3 envío RFP · S5 preguntas · S7 ofertas · S8-9 evaluación contra clean sheet · S10-11 subasta y negociación · S12 adjudicación.`;
+
+  /* --- tabla de ofertas --- */
+  const ofs=SRC.of.map(o=>({...o,tco:tcoOf(o),score:scoreOf(o,SRC.of)})).sort((a,b)=>b.score-a.score);
+  const minT=Math.min(...ofs.map(o=>o.tco));
+  $('#srcTabla').innerHTML=`<table><thead><tr>
+    <th>Proveedor</th><th class="num">Precio USD/${u}</th><th class="num">Flete</th><th class="num">Merma %</th>
+    <th class="num">Plazo pago</th><th class="num">TCO USD/${u}</th><th class="num">vs mejor</th>
+    <th class="num">Capacidad</th><th class="num">Calidad</th><th class="num">Servicio</th><th class="num">Sost.</th>
+    <th class="num">Lead time</th><th class="num">Score</th></tr></thead><tbody>`+
+    ofs.map(o=>`<tr>
+      <td>${o.inc?'▲':'★'} ${esc(o.nombre)}</td>
+      <td class="num"><input type="number" data-e="precio" data-n="${esc(o.nombre)}" value="${o.precio}" step="${p.wavg<50?0.01:1}" style="width:88px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;text-align:right;font-size:12px"></td>
+      <td class="num">${num(o.flete,dec())}</td><td class="num">${num(o.merma,1)}</td>
+      <td class="num"><input type="number" data-e="plazo" data-n="${esc(o.nombre)}" value="${o.plazo}" step="15" style="width:58px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;text-align:right;font-size:12px"></td>
+      <td class="num"><b>${num(o.tco,dec())}</b></td>
+      <td class="num">${o.tco===minT?'<span class="pill good">mejor</span>':'<span class="pill n">+'+pct(o.tco/minT-1)+'</span>'}</td>
+      <td class="num"><input type="number" data-e="cap" data-n="${esc(o.nombre)}" value="${o.cap}" min="0.1" max="1" step="0.05" style="width:62px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;text-align:right;font-size:12px"></td>
+      <td class="num">${num(o.calidad,1)}</td><td class="num">${num(o.servicio,1)}</td><td class="num">${num(o.sost,1)}</td>
+      <td class="num">${o.lead} d</td>
+      <td class="num"><span class="pill ${o.score>=Math.max(...ofs.map(x=>x.score))-0.001?'good':o.score>0.75?'info':'n'}">${num(o.score*100,1)}</span></td></tr>`).join('')+
+    `</tbody></table>`;
+  $('#srcTabla').querySelectorAll('input').forEach(i=>i.onchange=()=>{
+    const o=SRC.of.find(x=>x.nombre===i.dataset.n); if(!o)return;
+    o[i.dataset.e]=+i.value; SRC.auction=null; renderSourcing();
+  });
+
+  /* --- escenarios --- */
+  const evs=ESCENARIOS.map(e=>({...e,...evalEsc(e.k)}));
+  const maxA=Math.max(...evs.map(e=>e.ahorro));
+  $('#srcEscenarios').innerHTML=evs.map(e=>`
+    <div class="opp" style="border-left-color:${e.k==='score'?'var(--teal)':'var(--blue)'}">
+      <h4><span>${e.n}${e.k==='score'?' <span class="pill good">recomendado</span>':''}</span>
+      <span class="imp">${usdAuto(e.ahorro)} · ${pct(e.ahorro/e.base)}</span></h4>
+      <p>${e.d}</p>
+      <div class="meta"><span class="pill n">${e.nprov} proveedor(es)</span>
+      <span class="pill n">TCO ${usdAuto(e.tco)}</span>
+      <div class="bar-mini" style="flex:1;min-width:110px;align-self:center"><i style="width:${Math.max(2,e.ahorro/maxA*100).toFixed(0)}%;background:${e.k==='score'?'var(--teal)':'var(--blue)'}"></i></div></div>
+      <div class="tiny">${e.al.map(a=>esc(a.nombre)+' '+pct(a.share,0)).join(' · ')}</div>
+    </div>`).join('');
+
+  /* --- waterfall + adjudicación --- */
+  const R=evalEsc('score');
+  const dPrecio=R.precio-p.amt, dOtros=R.tco-R.precio-(R.base-p.amt);
+  $('#srcWf').innerHTML=chWaterfall([
+    {label:'Costo total actual (TCO)',value:R.base,type:'total'},
+    {label:'Efecto precio adjudicado',value:dPrecio,color:dPrecio<0?'#00b8a2':'#e5546c'},
+    {label:'Flete, merma y plazo de pago',value:dOtros,color:dOtros<0?'#00b8a2':'#f5a623'},
+    {label:'Costo total adjudicado',value:R.tco,type:'total'}
+  ],{w:620,h:330});
+  $('#srcWf').insertAdjacentHTML('beforeend',
+    `<div class="tiny">Comparación a igual base: el costo actual incluye el flete y la merma promedio de los incumbentes y el beneficio del plazo de pago vigente (${num(DPO_ACT,0)} días). Comparar precio de lista contra TCO es la forma más común de creerse un ahorro que no existe.</div>`);
+  $('#srcAward').innerHTML=`<div class="scroll" style="margin-top:12px"><table><thead><tr>
+    <th>Adjudicado a</th><th class="num">Share</th><th class="num">Volumen</th><th class="num">TCO USD/${u}</th><th class="num">Costo anual</th></tr></thead><tbody>`+
+    R.al.map(a=>`<tr><td>${a.inc?'▲':'★'} ${esc(a.nombre)}</td><td class="num">${pct(a.share,0)}</td>
+      <td class="num">${num(a.share*p.qty,1)} ${u}</td><td class="num">${num(a.tco,dec())}</td>
+      <td class="num">${usdAuto(a.share*p.qty*a.tco)}</td></tr>`).join('')+
+    `<tr class="tot"><td>Total</td><td class="num">100%</td><td class="num">${num(p.qty,1)} ${u}</td>
+      <td class="num">${num(R.tco/p.qty,dec())}</td><td class="num">${usdAuto(R.tco)}</td></tr></tbody></table></div>`;
+
+  renderAuction();
+  renderNego(R);
+}
+function renderAuction(){
+  const c=SRC.cat, p=PRICE_BY_L2[c.l2], u=c.uom, dec=p.wavg<50?3:2;
+  if(!SRC.auction){
+    $('#srcAuction').innerHTML=`<div class="callout">Ajusta los parámetros y aprieta <b>Simular subasta</b> para ver hasta dónde bajan los proveedores calificados.</div>`;
+    return;
+  }
+  const A=SRC.auction;
+  $('#srcAuction').innerHTML=chLine([
+      {data:A.path,color:'#2251ff',wdt:2.8,fill:'#2251ff'},
+      {data:A.path.map(()=>A.piso),color:'#e5546c',wdt:1.6}],
+      A.path.map((_,i)=>'R'+i),{w:900,h:260,fmt:v=>num(v,dec),min:Math.min(A.piso,A.final)*0.97})+
+    `<div class="legend"><span><i class="dot" style="background:#e5546c"></i>Piso técnico (should-cost)</span></div>`+
+    `<div class="legend"><span><i class="dot" style="background:#2251ff"></i>Mejor precio vivo (USD/${u})</span></div>
+     <div class="grid g4" style="margin-top:14px">
+      ${[['Precio de partida',num(A.path[0],dec)+' USD/'+u,'la mejor oferta escrita recibida',''],
+         ['Precio de cierre',num(A.final,dec)+' USD/'+u,`${A.rondas} rondas, ${A.ganador}`,'good'],
+         ['Ahorro adicional',usdAuto((A.path[0]-A.final)*p.qty),`${pct((A.path[0]-A.final)/A.path[0])} sobre la mejor oferta`,'good'],
+         ['Piso técnico',num(A.piso,dec)+' USD/'+u,A.cs?'should-cost del clean sheet + 3%':'P25 interno − 4%','']]
+        .map(([l,v,s,cl])=>`<div class="card" style="margin:0"><div class="bignum" style="font-size:22px;color:${cl==='good'?'var(--teal)':'var(--ink)'}">${v}<small>${l}</small></div><div class="tiny">${s}</div></div>`).join('')}
+     </div>
+     <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Ronda</th><th class="num">Mejor precio</th><th class="num">Baja acumulada</th><th class="num">Oferentes vivos</th><th>Se retira</th></tr></thead><tbody>`+
+     A.log.map(r=>`<tr><td>Ronda ${r.i}</td><td class="num">${num(r.precio,dec)}</td>
+       <td class="num">${pct((A.path[0]-r.precio)/A.path[0])}</td><td class="num">${r.vivos}</td>
+       <td>${r.salen.length?esc(r.salen.join(', ')):'—'}</td></tr>`).join('')+
+     `</tbody></table></div>
+     <div class="callout ${A.final<=A.piso*1.02?'warn':'good'}" style="margin-top:12px">${
+       A.final<=A.piso*1.02
+       ? `El cierre quedó a <b>${pct(A.final/A.piso-1)}</b> del piso técnico. Ojo: por debajo del should-cost el proveedor o encontró una eficiencia que tu modelo no ve, o va a recuperar la diferencia por otro lado (merma, servicio, reclamos). Pide que expliquen la diferencia antes de firmar.`
+       : `Cierre a <b>${pct(A.final/A.piso-1)}</b> sobre el piso técnico: hay margen sano y el acuerdo es sostenible. Ese colchón es lo que evita que el proveedor pida reapertura en 6 meses.`}</div>`;
+}
+function correrSubasta(){
+  const c=SRC.cat, p=PRICE_BY_L2[c.l2];
+  const dec=+$('#srcDec').value/100, maxR=+$('#srcRon').value, agr=+$('#srcAgr').value;
+  const cs=CS_BY_CAT[c.l2];
+  const piso = pisoTecnico(c);
+  const r=mulberry32(c.id*104729+7);
+  const parts=SRC.of.map(o=>{
+    const t=tcoOf(o);
+    return {n:o.nombre, precio:t, reserva:Math.min(t*0.985, Math.max(piso*(1.00+0.05*r()), t*(0.86+0.08*r())))};
+  });
+  let best=Math.min(...parts.map(x=>x.precio));
+  const path=[best], log=[], vivos=new Set(parts.map(x=>x.n));
+  let ganador=parts.find(x=>x.precio===best).n;
+  for(let i=1;i<=maxR;i++){
+    const salen=[]; const target=best*(1-dec*(0.7+0.35*agr));
+    let nuevo=best;
+    parts.forEach(x=>{
+      if(!vivos.has(x.n))return;
+      if(x.reserva>target){ vivos.delete(x.n); salen.push(x.n); }
+      else if(target<nuevo){ nuevo=Math.max(target,x.reserva); ganador=x.n; }
+    });
+    if(vivos.size<2 || nuevo>=best-1e-9){ log.push({i,precio:best,vivos:vivos.size,salen}); break; }
+    best=nuevo; path.push(best); log.push({i,precio:best,vivos:vivos.size,salen});
+  }
+  SRC.auction={path,log,final:best,rondas:log.length,ganador,piso,cs:!!cs};
+  renderAuction();
+}
+function renderNego(R){
+  const c=SRC.cat, p=PRICE_BY_L2[c.l2], u=c.uom, dec=p.wavg<50?3:2;
+  const g=R.al[0], cs=CS_BY_CAT[c.l2];
+  const piso=cs?cs*1.03:p.p25*0.96;
+  const alt=SRC.of.filter(o=>o.nombre!==g.nombre).sort((a,b)=>tcoOf(a)-tcoOf(b))[0];
+  $('#srcNego').innerHTML=`
+   <div class="grid g3">
+     <div class="comp-card"><h4>Tu piso</h4><p>${cs?`Should-cost del clean sheet ${num(cs,dec)} + 3% de holgura = <b>${num(piso,dec)} USD/${u}</b>. Bajo eso el acuerdo no es sostenible.`:`No hay clean sheet de esta categoría. Usa el P25 interno menos 4%: <b>${num(piso,dec)} USD/${u}</b>. Vale menos que un modelo de costos — considera construirlo antes de la mesa.`}</p></div>
+     <div class="comp-card"><h4>Tu objetivo</h4><p><b>${num(g.tco,dec)} USD/${u}</b> de TCO, ya ofertado por ${esc(g.nombre)}. Sobre ${num(p.qty,1)} ${u} son <b>${usdAuto(R.ahorro)}</b> al año contra lo que pagas hoy.</p></div>
+     <div class="comp-card"><h4>Tu BATNA</h4><p>${alt?`${esc(alt.nombre)} a ${num(tcoOf(alt),dec)} USD/${u} (${pct(tcoOf(alt)/g.tco-1)} más caro). ${tcoOf(alt)/g.tco-1<0.04?'Es una alternativa real y creíble: úsala.':'La alternativa es cara; no amenaces con irte, negocia con el clean sheet.'}`:'Sin alternativa viable. No amenaces con cambiar.'}</p></div>
+   </div>
+   <h3 class="sec">Cómo abrir la conversación</h3>
+   <div class="opp"><h4>1. Partir por el hecho, no por la pedida</h4><p>"Recibimos ${SRC.of.length} ofertas para ${num(p.qty,1)} ${u} al año. Hoy pagamos ${num(p.wavg,dec)} y la dispersión entre nuestras propias plantas va de ${num(p.pmin,dec)} a ${num(p.pmax,dec)}. Queremos un solo precio."</p></div>
+   <div class="opp"><h4>2. Mover la discusión del precio al costo</h4><p>${cs?`"Nuestro modelo dice que esto debería costar ${num(cs,dec)}. Está abierto línea por línea. ¿Dónde nos equivocamos?" — es una pregunta, no una exigencia, y por eso funciona.`:`Pide apertura de costos: materia prima, conversión, overhead, margen. Sin eso la negociación es un regateo.`}</p></div>
+   <div class="opp"><h4>3. Poner sobre la mesa lo que puedes dar</h4><p>Horizonte de volumen a 24 meses (${num(p.qty*2,1)} ${u}), forecast rodante compartido, plazo de pago${g.plazo<60?` — hoy te ofrece ${g.plazo} días y podrías pedir 60 a cambio de precio`:` de ${g.plazo} días ya favorable`}, y reducción de complejidad de especificación.</p></div>
+   <div class="opp"><h4>4. Cerrar el flanco que se olvida</h4><p>Fórmula de indexación simétrica por escrito, acuerdo de servicio (OTIF, calidad, lead time ${g.lead} días) y merma garantizada en ${num(g.merma,1)}%. Un precio bajo sin esto vuelve como sobrecosto en 6 meses.</p></div>`;
+}
+['#srcCat','#srcLotes','#srcMinProv','#srcCap'].forEach(s=>$(s).onchange=()=>{
+  if(s==='#srcCat'){SRC.ofCat=null;} renderSourcing();});
+$('#srcDec').oninput=e=>{$('#vDec').textContent=num(+e.target.value,1)+'%';};
+$('#srcRon').oninput=e=>{$('#vRon').textContent=e.target.value;};
+$('#srcAgr').oninput=e=>{$('#vAgr').textContent=['baja','media','alta'][+e.target.value];};
+$('#srcRun').onclick=correrSubasta;
+renderSourcing();
+
+/* ==================================================================
+   14. BENCHMARK Y BIBLIOGRAFÍA
+================================================================== */
+const BENCH=[
+ ['Clasificación del gasto a taxonomía (UNSPSC o propia)','Sievo, GEP Minerva, Coupa, Jaggaer, Ivalua','Taxonomía propia de 4 niveles ya aplicada','Clasificador automático de descripciones libres con ML — Fase 5'],
+ ['Cubo de gasto navegable y dashboards','Todos los grandes (Coupa, SAP Ariba, Ivalua)','Sí: drill L1→categoría→proveedor→documento','Guardado de vistas y alertas por umbral'],
+ ['Análisis precio / volumen / mix (PPV)','Sievo, Jaggaer (fuerte en directos)','Sí, descomposición exacta precio+volumen','Efecto mix a tres niveles y puente a P&L'],
+ ['Should-cost / clean sheet','Jaggaer, GEP, aPriori, Galorath','Sí: 4 modelos con drivers editables','Librería de modelos por categoría e índices de mercado en vivo'],
+ ['Gestión de tail spend','Fairmarkit, Globality, Amazon Business','Sí: identificación y tratamiento sugerido','Ruteo automático a catálogo/marketplace'],
+ ['Sourcing: RFI/RFP y evaluación','Ariba Sourcing, Jaggaer, Ivalua, Scanmarket','Sí: pliego generado y matriz ponderada editable','Portal para que el proveedor cargue su oferta'],
+ ['Subasta inversa (eAuction)','Scanmarket, Keelvar, Ariba','Sí: inglesa inversa con precio de reserva','Subasta japonesa y multi-lote simultánea'],
+ ['Sourcing optimization (adjudicación por escenarios)','Keelvar, Coupa Sourcing Optimization','Sí: 4 escenarios con capacidad, tope de share y dual sourcing','Optimizador exacto con restricciones de geografía y descuentos por volumen'],
+ ['Comparación de ofertas a TCO','Jaggaer, Ivalua, Coupa','Sí: flete, merma y plazo de pago normalizados','Costo de cambio y calidad histórica del proveedor'],
+ ['Gestión de contratos (CLM)','Icertis, Agiloft, Ironclad','No — Fase 3','Extracción de cláusulas y alertas de indexación'],
+ ['Desempeño y riesgo de proveedores','HICX, Riskmethods, EcoVadis','No — Fase 3','Scorecard OTIF/calidad y trazabilidad de cacao (EUDR)'],
+ ['Procure-to-Pay e intake','Coupa, Zip, Ariba Buying','No — Fase 4','Intake con ruteo a contrato/catálogo'],
+ ['Conciliación de facturas','Coupa, Basware, AppZen','No — Fase 4','Match a tres vías y detección de sobrefacturación'],
+ ['Savings tracker conciliado con Finanzas','Sievo, Per Angusta','No — Fase 4','Identificado → firmado → en P&L']
+];
+$('#benchTable').innerHTML=`<table><thead><tr><th>Capacidad</th><th>Quién lo hace en el mercado</th><th>Estado en ProcuraAI</th><th>Qué falta</th></tr></thead><tbody>`+
+ BENCH.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td>
+  <td>${r[2].startsWith('No')?`<span class="pill n">${esc(r[2])}</span>`:`<span class="pill good">${esc(r[2])}</span>`}</td>
+  <td style="white-space:normal">${esc(r[3])}</td></tr>`).join('')+`</tbody></table>`;
+
+$('#methodology').innerHTML=`
+<ul class="bul">
+<li><b>Gasto direccionable.</b> Se excluyen energía eléctrica regulada, agua, arriendos, seguros y telecomunicaciones: gasto real, pero no negociable en el horizonte de un plan de compras. Quedan ${usdM(ADDRESSABLE)} (${pct(ADDRESSABLE/SPEND_ACT)} del total).</li>
+<li><b>Precio unitario.</b> Promedio ponderado por cantidad (gasto ÷ cantidad), nunca promedio simple de precios: el promedio simple sobrepondera las compras chicas y esconde el precio real.</li>
+<li><b>Descomposición precio/volumen.</b> Efecto precio = (P₁−P₀)×Q₁; efecto volumen = (Q₁−Q₀)×P₀. La identidad P₁Q₁ − P₀Q₀ se cumple exactamente, así que los dos efectos suman la variación total sin residuo.</li>
+<li><b>Brecha al cuartil bueno (best-of-best).</b> Para cada material se calcula el precio ponderado de cada combinación proveedor×planta, se toma el percentil 25 de esa distribución y se valoriza llevar todo el volumen a ese precio. Es un techo del ahorro por armonización: se asume capturar 55%.</li>
+<li><b>HHI (índice Herfindahl-Hirschman).</b> Suma de los cuadrados de las participaciones de cada proveedor en la categoría. Bajo 0,25 la categoría está muy fragmentada; sobre 0,60 hay dependencia de un proveedor.</li>
+<li><b>Cola larga.</b> Proveedores con menos de 0,15% del gasto anual (${usdK(TAIL_LIMIT)}). El ahorro asumido es 8,5% sobre ese gasto, en el rango habitual de 6–10% que se observa al canalizar la cola por catálogo y marketplace.</li>
+<li><b>Clean sheet.</b> Costo reconstruido de abajo hacia arriba: materia prima ajustada por rendimiento y merma, conversión (energía, mano de obra, hora-máquina, depreciación), gastos generales como % del costo, margen del proveedor y flete. La brecha contra el precio pagado se captura al 40%, porque parte de la diferencia siempre es información que el proveedor tiene y el modelo no.</li>
+<li><b>Capital de trabajo.</b> El beneficio recurrente es la caja liberada por la extensión de plazo multiplicada por el costo de capital (${pct(EMPRESA.wacc,0)}), no la caja misma. Extender plazo sin compensar al proveedor termina volviendo como precio.</li>
+<li><b>No hay doble conteo entre palancas</b> dentro de una misma categoría en el sentido de que cada palanca actúa sobre una base distinta (precio unitario, número de proveedores, consumo, plazo). En un caso real, antes de comprometer las cifras con Finanzas hay que consolidar por categoría y descontar los solapamientos.</li>
+</ul>`;
+
+$('#biblio').innerHTML=[
+ ['Clean Sheet Costing for Procurement &amp; Suppliers — Umbrex','https://umbrex.com/resources/frameworks/supply-chain-frameworks/clean-sheet-costing/','Definición y pasos del clean sheet: reconstruir el costo desde drivers en vez de partir de la cotización.'],
+ ['Should-Cost Model Guide: Build, Calculate &amp; Negotiate — Precoro','https://precoro.com/blog/should-cost-model-how-to-build-calculate-and-negotiate/','Estructura del modelo should-cost y cómo se usa en la mesa de negociación.'],
+ ['Should-Cost Analysis — GEP','https://www.gep.com/strategy/procurement-consulting/strategic-cost-management/should-cost-analysis','Uso del should-cost en gestión estratégica de costos; rangos típicos de captura de 10–20%.'],
+ ['How Should-Cost Modelling Can Be Used To Optimize Procurement — Planergy','https://planergy.com/blog/should-cost-modelling/','Componentes del costo objetivo: materiales, mano de obra, overhead, logística y margen justo.'],
+ ['What Is Should-Cost Analysis? Methodology — Galorath','https://galorath.com/cost/should-cost-analysis/','Metodología formal de estimación de costo y su uso como palanca de diseño.'],
+ ['Comparing Spend Analysis Software — Suplari','https://suplari.com/blog/comparing-spend-analysis-software','Panorama de plataformas de spend analytics y qué diferencia a las suites de las herramientas dedicadas.'],
+ ['Spend Analysis Approaches and Software Explained — Art of Procurement','https://artofprocurement.com/blog/learn-spend-analysis-approaches-and-software-explained','Enfoques de clasificación del gasto y rol de la taxonomía UNSPSC frente a taxonomías propias.'],
+ ['Spend Analysis Tools in 2026 — Procurement360','https://procurement360.io/blog/spend-analysis-tools-2026/','Comparación de capacidades de Coupa, Ivalua, Sievo y Jaggaer; precisión de clasificación por vendor.'],
+ ['Procurement Automation Software Buying Guide — Ivalua','https://www.ivalua.com/blog/procurement-automation-software/','Alcance funcional esperable de una suite source-to-pay completa.'],
+ ['Cost Breakdown — Procurement Tactics','https://procurementtactics.com/cost-breakdown/','Técnica de apertura de costos como base de la negociación basada en hechos.']
+].map(b=>`<li><a href="${b[1]}" target="_blank" rel="noopener">${b[0]}</a><br><span style="color:var(--muted)">${b[2]}</span></li>`).join('');
+</script>
+</body>
+</html>
